@@ -89,6 +89,22 @@ class AiTransientRetryTest extends TestCase
         $job->assertReleased(60);
     }
 
+    public function test_the_retry_delays_come_from_the_configuration(): void
+    {
+        // Only the isolated browser E2E stack shortens them (docker/e2e/e2e.env); production keeps 30 and 60.
+        config(['ops.ai_retry_delays' => [1, 2]]);
+        $this->fakeLlm()->respond(new LlmException('overloaded', status: 503));
+
+        $first = $this->focalJob();
+        $first->handle(app(FocalIssueSuggestionService::class));
+        $first->assertReleased(1);
+
+        $this->fakeLlm()->respond(new LlmException('overloaded', status: 503));
+        $second = $this->focalJob(attempt: 2);
+        $second->handle(app(FocalIssueSuggestionService::class));
+        $second->assertReleased(2);
+    }
+
     public function test_the_last_attempt_fails_the_assist_with_the_reason(): void
     {
         $this->fakeLlm()->respond(new LlmException('overloaded', status: 503));

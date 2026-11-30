@@ -544,6 +544,17 @@ Request (via a peer session for the user): retry transient AI errors only, a rec
   - `vendor/` in the container is owned by root, so `composer install` was run as root.
   - `composer audit` now exits 0; the 5 ignored Laravel 11 advisories are unchanged (known-risks.md R-08).
   - Full PHPUnit after the update: **784 passed** (8,770 assertions, 445.74 s). PHP-FPM reloaded; queue and scheduler restarted.
+- **CI browser E2E D2 failure (2026-11-30), caused by this session's retry:**
+  - The scripted `[e2e-fail]` client throws `overloaded`, which is now transient. The assist only failed after retries 30 s and 60 s apart, beyond the test's 60 s wait.
+  - The failed state shows "Coba lagi" instead of the ask button, which the test still looked for.
+  - Fix:
+    - retry delays from `ops.ai_retry_delays` (`AI_RETRY_DELAYS`, default `30,60`); `docker/e2e/e2e.env` sets `1,2`;
+    - D2 now checks the automatic-retry note, the failure, "Diminta …", "Coba lagi", and "Tutup" bringing the ask button back.
+  - Verification:
+    - `test_the_retry_delays_come_from_the_configuration` seen red, then `AiTransientRetryTest` 12 passed;
+    - `bash scripts/e2e/run.sh`: **32 passed** (4.1 min), D2 in 20.7 s;
+    - Pint and Larastan (`app/Jobs`) OK; `npm run lint` OK.
+  - `npx eslint tests/browser/ai.spec.js` reports `URL` no-undef on line 37. That line existed before this change, and `tests/browser` is outside the lint scope.
 
 ### 2026-11-16 — Session 102 (AI status via Server-Sent Events instead of short polling)
 

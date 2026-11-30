@@ -66,11 +66,21 @@ test("D2. a failed generation explains itself and can be retried", async () => {
     await createExercise(`AI gagal ${stamp()}`, "Bagaimana pasar baterai berubah? [e2e-fail]");
     await askAi().click();
 
+    // A busy provider is retried automatically (AI_RETRY_DELAYS in docker/e2e/e2e.env) before the assist fails.
+    await expect(page.getByText(/sistem mencoba lagi otomatis/)).toBeVisible();
     await expect(page.getByText("Layanan AI sedang sibuk. Coba lagi sebentar lagi.")).toBeVisible({ timeout: 60_000 });
-    // Retry: the assist is offered again after the failure.
+    await expect(page.getByText(/^Diminta /)).toBeVisible();
+
+    // Retry: "Coba lagi" asks again.
+    const retry = page.getByRole("button", { name: "Coba lagi" });
+    await expect(retry).toBeEnabled();
+    await retry.click();
+    await expect(page.getByText("Layanan AI sedang sibuk. Coba lagi sebentar lagi.")).toBeVisible({ timeout: 60_000 });
+
+    // Dismiss: "Tutup" clears the failure, and the assist can be asked again.
+    await page.getByRole("button", { name: "Tutup", exact: true }).click();
+    await expect(page.getByText("Layanan AI sedang sibuk. Coba lagi sebentar lagi.")).toHaveCount(0);
     await expect(askAi()).toBeEnabled();
-    await askAi().click();
-    await expect(page.getByText("Layanan AI sedang sibuk. Coba lagi sebentar lagi.")).toBeVisible({ timeout: 60_000 });
 });
 
 test("D3. another organisation cannot trigger or read the assist of this exercise", async ({ browser }) => {

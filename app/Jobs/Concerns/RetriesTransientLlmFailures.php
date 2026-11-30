@@ -9,15 +9,13 @@ use Illuminate\Queue\Jobs\SyncJob;
 
 /**
  * Three attempts for an AI job; a transient provider failure (busy, slow, unreachable) puts the work
- * back in the queue and releases the job, 30 s and then 60 s later. The ShouldBeUnique lock stays held
- * while the job waits, so a second request cannot slip in. Needs InteractsWithQueue.
+ * back in the queue and releases the job, 30 s and then 60 s later (`ops.ai_retry_delays`). The
+ * ShouldBeUnique lock stays held while the job waits, so a second request cannot slip in. Needs
+ * InteractsWithQueue.
  */
 trait RetriesTransientLlmFailures
 {
     public int $tries = 3;
-
-    /** @var array<int, int> seconds before the second and the third attempt */
-    public array $retryDelays = [30, 60];
 
     /**
      * @param  Closure(): mixed  $work  the AI call through its service
@@ -34,7 +32,9 @@ trait RetriesTransientLlmFailures
                 throw $e;
             }
             $requeue();
-            $this->release($this->retryDelays[min($this->attempts(), count($this->retryDelays)) - 1]);
+            /** @var array<int, int> $delays */
+            $delays = array_values(config('ops.ai_retry_delays', [30, 60]));
+            $this->release($delays[min($this->attempts(), count($delays)) - 1]);
         }
     }
 }
