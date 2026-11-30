@@ -534,7 +534,16 @@ Request (via a peer session for the user): retry transient AI errors only, a rec
   - The extraction stream for a completed source sends `status` and then `end` at once.
   - Reloading the page produced no failed request.
   - Not checked in the browser: a live transient retry against a real provider, and a pending extraction or fetch following the stream to completion (covered by PHPUnit only).
-- **Not committed.**
+- Committed by the user's request: `748653c` (feature and tests), `38367af` (feature paper), `3b17c28` (this entry).
+- **CI `composer audit` failure (2026-11-30):** five Symfony advisories published 2026-11-25:
+  - http-kernel CVE-2026-133743;
+  - mailer CVE-2026-133751 and CVE-2026-133755;
+  - routing CVE-2026-133746 and CVE-2026-133754.
+
+  Fixed by `composer update 'symfony/*' --with-dependencies` inside the existing constraints: http-kernel and http-foundation 7.4.25, mailer and routing 7.4.24, plus the related Symfony and contracts patch releases and egulias/email-validator 4.0.5. Only `composer.lock` changed.
+  - `vendor/` in the container is owned by root, so `composer install` was run as root.
+  - `composer audit` now exits 0; the 5 ignored Laravel 11 advisories are unchanged (known-risks.md R-08).
+  - Full PHPUnit after the update: **784 passed** (8,770 assertions, 445.74 s). PHP-FPM reloaded; queue and scheduler restarted.
 
 ### 2026-11-16 — Session 102 (AI status via Server-Sent Events instead of short polling)
 
