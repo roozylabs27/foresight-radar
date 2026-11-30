@@ -43,6 +43,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/Components/ui/tabs";
 import { fromPaginator } from "@/hooks/use-server-table";
 import { useReturnFocus } from "@/hooks/use-return-focus";
+import { watchExtractions } from "@/lib/ai-status-stream";
 import { isPending, pollUntil, providerLabel } from "@/lib/llm";
 import { useIngestion } from "@/context/IngestionContext";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/Components/ui/tooltip";
@@ -379,8 +380,9 @@ function InspectDialog({ signal, open, onOpenChange }) {
 const RESULT_TOAST_MS = 12000;
 
 /**
- * One source whose signals are being extracted by a queued job. Polls its
- * status and calls `onDone(progress)` once, or `onDone(null)` when it gives up.
+ * One source whose signals are being extracted by a queued job. Follows its status through
+ * Server-Sent Events (polling only when the stream is unavailable, 2026-11-30) and calls
+ * `onDone(progress)` once, or `onDone(null)` when it gives up.
  */
 function ExtractionProgress({ source, label, onDone }) {
     const [status, setStatus] = useState(source.status);
@@ -389,23 +391,46 @@ function ExtractionProgress({ source, label, onDone }) {
 
     useEffect(() => {
         const controller = new AbortController();
-        pollUntil(
-            () =>
-                axios.get(route("signals.extraction", source.id), { signal: controller.signal }).then((response) => {
-                    setStatus(response.data.status);
-                    return response.data;
-                }),
-            (data) => !isPending(data.status),
-            { signal: controller.signal }
-        )
-            .then((data) => !controller.signal.aborted && done.current(data))
-            .catch((error) => {
-                if (!controller.signal.aborted) {
-                    toast.error("Status ekstraksi tidak dapat dimuat.", { description: errorMessage(error, error.message) });
-                    done.current(null);
-                }
-            });
-        return () => controller.abort();
+        let finished = false;
+        const finish = (data) => {
+            if (finished || controller.signal.aborted) return;
+            finished = true;
+            close();
+            done.current(data);
+        };
+        const poll = () =>
+            pollUntil(
+                () =>
+                    axios.get(route("signals.extraction", source.id), { signal: controller.signal }).then((response) => {
+                        setStatus(response.data.status);
+                        return response.data;
+                    }),
+                (data) => !isPending(data.status),
+                { signal: controller.signal }
+            )
+                .then((data) => finish(data))
+                .catch((error) => {
+                    if (!controller.signal.aborted) {
+                        toast.error("Status ekstraksi tidak dapat dimuat.", { description: errorMessage(error, error.message) });
+                        finish(null);
+                    }
+                });
+        const close = watchExtractions(
+            [source.id],
+            (list) => {
+                const progress = list.find((item) => item.id === source.id);
+                if (!progress) return;
+                setStatus(progress.status);
+                if (!isPending(progress.status)) finish(progress);
+            },
+            () => {
+                if (!finished) poll();
+            }
+        );
+        return () => {
+            close();
+            controller.abort();
+        };
     }, [source.id]);
 
     return (

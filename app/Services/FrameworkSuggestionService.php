@@ -12,6 +12,7 @@ use App\Rules\DifferentPole;
 use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\ScenarioFrameworkPrompt;
 use App\Services\Llm\StructuredLlmClient;
 use Illuminate\Support\Facades\DB;
@@ -61,6 +62,7 @@ class FrameworkSuggestionService
             $response = $llm->generateStructured(ScenarioFrameworkPrompt::request($framework));
         } catch (LlmException $e) {
             app(AiGenerationRecorder::class)->unsuccessful(AiGenerationRun::FAILED, 'scenario_framework', $llm, ScenarioFrameworkPrompt::VERSION, $inputRefs, $e->getMessage(), $userId, $project->id);
+            LlmRetry::rethrowIfRetryable($e);
             $this->fail($project, $e->userMessage());
 
             return;

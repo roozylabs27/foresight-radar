@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Enums\LlmJobStatus;
+use App\Jobs\Concerns\RetriesTransientLlmFailures;
 use App\Jobs\Middleware\RunInTenantContext;
 use App\Models\Source;
 use App\Services\SignalExtractionService;
@@ -17,16 +18,14 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
- * Extracts candidate signals from an ingested source. Runs once: an LLM
- * failure already marks the source failed inside the service (the analyst
- * retries it from the Signals page), so a failure here is a server error, and
- * an automatic retry would repeat a paid call.
+ * Extracts candidate signals from an ingested source. A transient provider failure (busy, slow,
+ * unreachable) requeues the source and retries up to three attempts (2026-11-30); any other LLM
+ * failure marks the source failed inside the service (the analyst retries it from the Signals page),
+ * so a failure here is a server error.
  */
 class ExtractSignals implements ShouldBeUnique, ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public int $tries = 1;
+    use Dispatchable, InteractsWithQueue, Queueable, RetriesTransientLlmFailures, SerializesModels;
 
     public int $timeout;
 
@@ -59,7 +58,12 @@ class ExtractSignals implements ShouldBeUnique, ShouldQueue
         // The service claims the source atomically: a duplicate job, or one for a source that
         // already failed or completed, does nothing.
         try {
-            $extraction->extract($this->source);
+            $this->retryingTransientFailures(
+                fn () => $extraction->extract($this->source),
+                fn () => Source::withoutGlobalScopes()->whereKey($this->source->id)
+                    ->where('extraction_status', LlmJobStatus::PROCESSING->value)
+                    ->update(['extraction_status' => LlmJobStatus::QUEUED->value, 'extraction_error' => null, 'updated_at' => now()]),
+            );
         } catch (Throwable $e) {
             $this->failed($e);
             throw $e;

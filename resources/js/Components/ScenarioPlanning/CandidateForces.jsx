@@ -16,6 +16,7 @@ export default function CandidateForces({ candidates, status, error, validationE
     return (
         <Panel title="Usulan driving force AI" description="Dari sinyal diterima yang belum menjadi dasar driving force di latihan ini. Ditinjau satu per satu.">
             <SuggestionControl
+                kind="force"
                 status={status}
                 error={error}
                 validationError={validationError}

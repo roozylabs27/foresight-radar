@@ -14,6 +14,7 @@ use App\Models\Signal;
 use App\Models\Source;
 use App\Models\TimeHorizon;
 use App\Models\User;
+use App\Services\Llm\AiStatusStream;
 use App\Services\SignalExtractionService;
 use App\Support\EvidenceVerifier;
 use App\Support\TableSort;
@@ -28,6 +29,7 @@ use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SignalIngestionController extends Controller
 {
@@ -215,6 +217,55 @@ class SignalIngestionController extends Controller
         $this->authorizeSource($source);
 
         return response()->json($this->extractionService->progress($source), Response::HTTP_OK);
+    }
+
+    /**
+     * Server-Sent Events with the progress of the extractions a page follows (`?ids=uuid,uuid`, at most
+     * 20), replacing the 3-second polling (2026-11-30). Only sources the user may see are followed; the
+     * stream ends when none is pending any more. Same short, capped streams as the AI status stream:
+     * no free slot gives 503 and the page polls.
+     */
+    public function extractionStream(Request $request, AiStatusStream $streams): StreamedResponse|JsonResponse
+    {
+        $user = Auth::user();
+        $uuids = collect(explode(',', (string) $request->query('ids', '')))
+            ->map(fn (string $id) => trim($id))->filter(fn (string $id) => Uuid::isValid($id))->unique()->take(20)->values();
+        $ids = Source::whereIn('uuid', $uuids)->get()
+            ->filter(fn (Source $source) => $user && ($source->created_by === $user->id || $user->hasAnyRole(['developer', 'super-admin', 'admin'])))
+            ->pluck('id');
+        if ($ids->isEmpty()) {
+            return response()->json(['message' => 'Tidak ada ekstraksi yang dapat diikuti.'], Response::HTTP_NOT_FOUND);
+        }
+
+        $slot = $streams->acquireSlot();
+        if (! $slot) {
+            return response()->json(['message' => 'Terlalu banyak koneksi status; halaman memakai pembaruan berkala.'], Response::HTTP_SERVICE_UNAVAILABLE, ['Retry-After' => '30']);
+        }
+
+        return response()->stream(function () use ($streams, $slot, $ids) {
+            try {
+                $streams->stream(
+                    // The ids were checked above (tenant scope and owner), so the loop reads them directly.
+                    fn () => Source::withoutGlobalScopes()->whereIn('id', $ids)->get()
+                        ->map(fn (Source $source) => $this->extractionService->progress($source))->values()->all(),
+                    function (string $chunk) {
+                        echo $chunk;
+                        if (ob_get_level() > 0) {
+                            @ob_flush();
+                        }
+                        flush();
+                    },
+                    fn (array $progress) => collect($progress)->every(fn (array $row) => ! in_array($row['status'], [LlmJobStatus::QUEUED->value, LlmJobStatus::PROCESSING->value], true)),
+                );
+            } finally {
+                $slot->release();
+            }
+        }, Response::HTTP_OK, [
+            'Content-Type' => 'text/event-stream; charset=UTF-8',
+            'Cache-Control' => 'no-cache, no-store',
+            'X-Accel-Buffering' => 'no',
+            'Connection' => 'keep-alive',
+        ]);
     }
 
     /**

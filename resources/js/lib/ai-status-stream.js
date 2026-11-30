@@ -35,3 +35,35 @@ export function watchAiStatus(projectId, onStatus, onUnavailable) {
 
     return () => source.close();
 }
+
+/**
+ * Server-Sent Events with the progress of signal extractions (2026-11-30): `onProgress(list)` gets
+ * the progress of every followed source (the same shape as `signals.extraction`). The server closes
+ * the stream when none is pending; the caller closes it once it has every result. When the stream
+ * cannot be used, `onUnavailable()` is called once and the caller polls instead.
+ */
+export function watchExtractions(sourceIds, onProgress, onUnavailable) {
+    if (typeof window === "undefined" || typeof window.EventSource === "undefined" || sourceIds.length === 0) {
+        onUnavailable();
+        return () => {};
+    }
+
+    let gaveUp = false;
+    const source = new window.EventSource(route("signals.extractions.stream", { ids: sourceIds.join(",") }));
+
+    source.addEventListener("status", (event) => {
+        try {
+            onProgress(JSON.parse(event.data));
+        } catch {
+            // A malformed event is ignored; the next one carries the full state again.
+        }
+    });
+    source.addEventListener("error", () => {
+        if (source.readyState === window.EventSource.CLOSED && !gaveUp) {
+            gaveUp = true;
+            onUnavailable();
+        }
+    });
+
+    return () => source.close();
+}

@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Enums\LlmJobStatus;
+use App\Jobs\Concerns\RetriesTransientLlmFailures;
 use App\Jobs\Middleware\RunInTenantContext;
 use App\Models\ScenarioPlanningProject;
 use App\Services\ForceCandidateService;
@@ -19,9 +20,7 @@ use Throwable;
 /** Roadmap R2.4: AI candidate forces for one exercise, one run at a time. */
 class SuggestForceCandidates implements ShouldBeUnique, ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public int $tries = 1;
+    use Dispatchable, InteractsWithQueue, Queueable, RetriesTransientLlmFailures, SerializesModels;
 
     public int $timeout;
 
@@ -54,7 +53,10 @@ class SuggestForceCandidates implements ShouldBeUnique, ShouldQueue
         }
         $this->project->update(['force_suggestion_status' => LlmJobStatus::PROCESSING->value]);
 
-        $candidates->generate($this->project, $this->userId);
+        $this->retryingTransientFailures(
+            fn () => $candidates->generate($this->project, $this->userId),
+            fn () => $this->project->update(['force_suggestion_status' => LlmJobStatus::QUEUED->value]),
+        );
     }
 
     public function failed(Throwable $e): void

@@ -42,7 +42,7 @@ export default function Assessment({ auth, title, project, steps, forces, thresh
                     {errors.scores && <p role="alert" className="m-0 mb-3 rounded-md bg-danger-soft p-3 text-sm text-danger">{errors.scores}</p>}
                     {errors.ai && <p role="alert" className="m-0 mb-3 rounded-md bg-danger-soft p-3 text-sm text-danger">{errors.ai}</p>}
                     <div className="mb-3">
-                        <SuggestionControl status={suggestionStatus} error={suggestionError} canManage={canManage} disabled={locked || forces.length === 0} busy={actions.busy} onSuggest={actions.suggest} />
+                        <SuggestionControl kind="score" status={suggestionStatus} error={suggestionError} canManage={canManage} disabled={locked || forces.length === 0} busy={actions.busy} onSuggest={actions.suggest} />
                     </div>
                     <ScoreList forces={forces} threshold={threshold} canManage={canManage && !locked} canScore={canScore && !locked} onEdit={(force, mode) => setEditing({ force, mode })} onWithdraw={locked ? null : (item) => actions.withdrawMine(item.id)} busy={actions.busy} onAcceptSuggestion={(item) => actions.acceptSuggestion(item.id)} onRejectSuggestion={(item) => actions.rejectSuggestion(item.id)} onKeepLibrary={(item) => actions.keepLibrary(item.id)} />
                     <Link href={route("scenario-planning.show", project.id)} className="mt-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">

@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\ForceClusterPrompt;
 use App\Services\Llm\StructuredLlmClient;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -77,6 +78,7 @@ class ForceCandidateService
             $response = $llm->generateStructured(ForceClusterPrompt::request($project, $categories, $offered));
         } catch (LlmException $e) {
             app(AiGenerationRecorder::class)->unsuccessful(AiGenerationRun::FAILED, 'force_cluster', $llm, ForceClusterPrompt::VERSION, $inputRefs, $e->getMessage(), $userId, $project->id);
+            LlmRetry::rethrowIfRetryable($e);
             $this->fail($project, $e->userMessage());
 
             return;

@@ -21,6 +21,7 @@ export default function FocalSuggestion({ projectId, suggestion, status, error, 
     return (
         <div className="mb-4 flex flex-col gap-2">
             <SuggestionControl
+                kind="focal"
                 status={status}
                 error={error}
                 validationError={validationError}

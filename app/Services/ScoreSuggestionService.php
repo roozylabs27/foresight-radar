@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\ForceAssessmentPrompt;
 use App\Services\Llm\StructuredLlmClient;
 use App\Support\Provenance;
@@ -95,6 +96,7 @@ class ScoreSuggestionService
             $response = $llm->generateStructured($request);
         } catch (LlmException $e) {
             app(AiGenerationRecorder::class)->unsuccessful(AiGenerationRun::FAILED, 'force_assessment', $llm, ForceAssessmentPrompt::VERSION, $inputRefs, $e->getMessage(), $userId, $project->id);
+            LlmRetry::rethrowIfRetryable($e);
             $this->fail($project, $e->userMessage());
 
             return;

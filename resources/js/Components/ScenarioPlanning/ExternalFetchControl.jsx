@@ -1,25 +1,30 @@
-import { useEffect } from "react";
 import { router } from "@inertiajs/react";
 import { AlertCircleIcon, LoaderCircleIcon, RefreshCwIcon } from "lucide-react";
 
 import { Button } from "@/Components/ui/button";
 import { EXTERNAL_SOURCES } from "@/domain/scenarioPlanning";
+import { useAiStatusStream } from "@/hooks/use-ai-status-stream";
 
 const PENDING = ["queued", "processing"];
 
 /**
  * Roadmap R3.6: where an external indicator gets its values, when they were last fetched, and a
- * button to fetch now. While the fetch runs the page reloads the indicators every few seconds.
+ * button to fetch now. While the fetch runs the page follows it through the exercise's status
+ * stream (2026-11-30; polling every few seconds only when the stream is unavailable) and reloads
+ * the indicators when its status changes.
  */
 export default function ExternalFetchControl({ indicator, canManage, busy, onFetch }) {
     const pending = PENDING.includes(indicator.fetch_status);
     const source = EXTERNAL_SOURCES[indicator.external_source];
 
-    useEffect(() => {
-        if (!pending) return undefined;
-        const timer = setInterval(() => router.reload({ only: ["indicators"] }), 5000);
-        return () => clearInterval(timer);
-    }, [pending]);
+    useAiStatusStream({
+        active: pending,
+        onChange: (statuses) => {
+            const status = statuses?.fetch?.[indicator.id];
+            // The stream reports every AI job of the exercise; reload only when this fetch moved on.
+            if (statuses === null || status !== indicator.fetch_status) router.reload({ only: ["indicators"] });
+        },
+    });
 
     if (!source) {
         return <p className="m-0 text-xs text-muted-foreground">Sumber eksternal belum diatur. Ubah indikator untuk memilih penyedia data.</p>;

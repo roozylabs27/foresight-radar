@@ -55,6 +55,7 @@ export default function Responses({ auth, title, project, steps, frameworkApprov
                     ) : (
                         <>
                             <SuggestionControl
+                                kind="response"
                                 status={responseStatus}
                                 error={responseError}
                                 validationError={errors.ai}

@@ -47,6 +47,7 @@ export default function Conditions({ auth, title, project, steps, framework, qua
                     ) : (
                         <>
                             <SuggestionControl
+                                kind="condition"
                                 status={conditionStatus}
                                 error={conditionError}
                                 validationError={errors.ai}

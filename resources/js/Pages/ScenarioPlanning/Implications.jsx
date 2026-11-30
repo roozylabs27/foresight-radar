@@ -48,6 +48,7 @@ export default function Implications({ auth, title, project, steps, framework, q
                     ) : (
                         <>
                             <SuggestionControl
+                                kind="implication"
                                 status={implicationStatus}
                                 error={implicationError}
                                 validationError={errors.ai}

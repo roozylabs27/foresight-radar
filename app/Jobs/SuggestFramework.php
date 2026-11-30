@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Enums\LlmJobStatus;
+use App\Jobs\Concerns\RetriesTransientLlmFailures;
 use App\Jobs\Middleware\RunInTenantContext;
 use App\Models\ScenarioPlanningProject;
 use App\Services\FrameworkSuggestionService;
@@ -19,9 +20,7 @@ use Throwable;
 /** Roadmap R2.5: AI pole labels and quadrant names for one exercise, one run at a time. */
 class SuggestFramework implements ShouldBeUnique, ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public int $tries = 1;
+    use Dispatchable, InteractsWithQueue, Queueable, RetriesTransientLlmFailures, SerializesModels;
 
     public int $timeout;
 
@@ -54,7 +53,10 @@ class SuggestFramework implements ShouldBeUnique, ShouldQueue
         }
         $this->project->update(['framework_suggestion_status' => LlmJobStatus::PROCESSING->value]);
 
-        $suggestions->generate($this->project, $this->userId);
+        $this->retryingTransientFailures(
+            fn () => $suggestions->generate($this->project, $this->userId),
+            fn () => $this->project->update(['framework_suggestion_status' => LlmJobStatus::QUEUED->value]),
+        );
     }
 
     public function failed(Throwable $e): void

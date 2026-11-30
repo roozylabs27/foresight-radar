@@ -109,6 +109,8 @@ Route::prefix('/')->middleware(['auth', 'verified', 'throttle:app'])->group(func
         Route::get('/{project}', 'show')->name('show')->can('view-scenario');
         // Server-Sent Events with the AI job statuses of the exercise (replaces short polling, 2026-11-16).
         Route::get('/{project}/ai-status/stream', [AiStatusStreamController::class, 'stream'])->name('ai-status.stream')->can('view-scenario');
+        // Clears the stored error of a failed AI assist, so an old failure stops showing (2026-11-30).
+        Route::post('/{project}/ai-status/{kind}/dismiss', [AiStatusStreamController::class, 'dismiss'])->name('ai-status.dismiss')->can('manage-scenario');
         Route::put('/{project}', 'update')->name('update')->can('manage-scenario');
         Route::post('/{project}/confirm', 'confirm')->name('confirm')->can('manage-scenario');
         Route::post('/{project}/status', 'status')->name('status')->can('manage-scenario');
@@ -264,6 +266,7 @@ Route::prefix('/')->middleware(['auth', 'verified', 'throttle:app'])->group(func
         Route::get('/fetch', 'fetch_signals')->name('fetch')->can('view-signal');
         Route::post('/ingest', 'ingest')->name('ingest')->can('create-signal')->middleware('throttle:15,1,signal-ingest');
         Route::get('/extractions/active', 'activeExtractions')->name('active-extractions')->can('view-signal');
+        Route::get('/extractions/stream', 'extractionStream')->name('extractions.stream')->can('view-signal');
         Route::get('/sources/{source}/extraction', 'extraction')->name('extraction')->can('view-signal');
         Route::post('/sources/{source}/extraction/retry', 'retryExtraction')->name('extraction.retry')->can('create-signal')->middleware('throttle:15,1,signal-ingest');
         Route::post('/{signal}/review', 'review')->name('review')->can('review-signal');
