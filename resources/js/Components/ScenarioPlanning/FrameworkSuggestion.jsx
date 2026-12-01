@@ -19,6 +19,7 @@ export default function FrameworkSuggestion({ framework, canManage, busy, valida
     return (
         <div className="flex flex-col gap-2">
             <SuggestionControl
+                kind="framework"
                 status={framework.suggestionStatus}
                 error={framework.suggestionError}
                 validationError={validationError}

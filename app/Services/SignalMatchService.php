@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\SignalMatchPrompt;
 use App\Services\Llm\StructuredLlmClient;
 use App\Support\Provenance;
@@ -82,6 +83,7 @@ class SignalMatchService
             $response = $llm->generateStructured(SignalMatchPrompt::request($project, $indicators, $signals));
         } catch (LlmException $e) {
             app(AiGenerationRecorder::class)->unsuccessful(AiGenerationRun::FAILED, 'indicator_signal_match', $llm, SignalMatchPrompt::VERSION, $inputRefs, $e->getMessage(), $userId, $project->id);
+            LlmRetry::rethrowIfRetryable($e);
             $this->fail($project, $e->userMessage());
 
             return;

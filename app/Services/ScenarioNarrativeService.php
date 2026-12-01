@@ -13,6 +13,7 @@ use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
 use App\Services\Llm\LlmResponse;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\ScenarioNarrativePrompt;
 use App\Services\Llm\StructuredLlmClient;
 use App\Support\Provenance;
@@ -113,6 +114,9 @@ class ScenarioNarrativeService
                 $run = app(AiGenerationRecorder::class)->completed('scenario_narrative', $response, ScenarioNarrativePrompt::VERSION, $refs, $userId, $scenario->project_id);
             } catch (LlmException $e) {
                 $record($response ? AiGenerationRun::REJECTED : AiGenerationRun::FAILED, $e->reason, $response);
+                if ($response === null) {
+                    LlmRetry::rethrowIfRetryable($e);
+                }
                 // A template would replace a narrative the AI already wrote, so a regeneration keeps it instead.
                 if ($scenario->quadrants->contains('is_ai_generated', true)) {
                     Log::warning('Scenario regeneration failed; previous narrative kept', ['reason' => $e->reason]);

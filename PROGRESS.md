@@ -506,6 +506,56 @@
 
 ## Session Log
 
+### 2026-11-30 — Session 103 (transient AI retry, failed-assist recovery, SSE for extraction and external fetch)
+
+Request (via a peer session for the user): retry transient AI errors only, a recoverable failed state in the UI, and SSE instead of polling for signal extraction and World Bank fetch. The legacy `/scenarios` page is untouched.
+- **Retry:**
+  - `LlmException::isTransient()` (timeout, overloaded, rate_limited, 5xx, connection errors);
+  - `LlmRetry` window, plus the `RetriesTransientLlmFailures` trait on the 9 suggest/match jobs, `GenerateScenarioNarrative` and `ExtractSignals`. It sets `tries = 3`, releases after 30 s and then 60 s, and requeues the status; the sync queue never retries;
+  - services rethrow a transient error inside the window after recording the AI run, instead of marking it failed.
+- **Recovery:**
+  - `POST scenario-planning/{project}/ai-status/{kind}/dismiss` (`manage-scenario`) through `SuggestionRecovery::dismiss()` (conditional update, failed only);
+  - `SuggestionControl` shows the error, "Diminta {waktu}" (taken from `suggestion_started_at`, which is when the assist was requested, not the exact failure time), "Coba lagi" and "Tutup".
+- **SSE:**
+  - `GET signals/extractions/stream?ids=` (`view-signal`; own sources, or admin; tenant-scoped; max 20 ids; ends when nothing is pending; 503 when no slot is free);
+  - the exercise status stream now carries `fetch` (external indicator `fetch_status`);
+  - `IngestionContext`, `Signals/Index` `ExtractionProgress` and `ExternalFetchControl` use the streams, and fall back to polling.
+- **Tests:** `tests/Unit/LlmExceptionTransientTest`, `tests/Feature/ScenarioPlanning/AiTransientRetryTest`, `tests/Feature/Signals/ExtractionStreamTest`, and `AiStatusStreamTest` (the `fetch` key). They were written before the implementation but first run after it, so they were not seen red.
+- **Verification** (Docker through Kiri, context `kiri`, stack on :8085):
+  - ESLint 0 warnings; `npm run build` OK; Pint on the changed files (host) fixed line endings only.
+  - Larastan L5 on the changed jobs, services and controllers (in `laravel_app`): `[OK] No errors`.
+  - New and affected tests: **36 passed** (73 assertions, 77.71 s).
+  - Full PHPUnit: **784 passed** (8,770 assertions, 611.64 s).
+  - PHP-FPM reloaded, `laravel_queue` restarted, dev DB has 38 users.
+- **Browser check** (built-in browser, `localhost:8085`, seed admin):
+  - The demo exercise's focal assist was set to failed temporarily. The alert shows the error, "Diminta 30 Nov 2026, 22.13", "Coba lagi" and "Tutup".
+  - "Tutup" POSTs `ai-status/focal/dismiss` (200, about 1.5 s on this stack), the alert disappears, and the DB status and error are null. The state was restored afterwards (`suggestion_started_at` null again).
+  - The exercise stream's first `status` event (about 1.7 s through nginx) carries the 9 assists, `narrative` and `fetch` (1 external indicator, `completed`).
+  - The extraction stream for a completed source sends `status` and then `end` at once.
+  - Reloading the page produced no failed request.
+  - Not checked in the browser: a live transient retry against a real provider, and a pending extraction or fetch following the stream to completion (covered by PHPUnit only).
+- Committed by the user's request: `748653c` (feature and tests), `38367af` (feature paper), `3b17c28` (this entry).
+- **CI `composer audit` failure (2026-11-30):** five Symfony advisories published 2026-11-25:
+  - http-kernel CVE-2026-133743;
+  - mailer CVE-2026-133751 and CVE-2026-133755;
+  - routing CVE-2026-133746 and CVE-2026-133754.
+
+  Fixed by `composer update 'symfony/*' --with-dependencies` inside the existing constraints: http-kernel and http-foundation 7.4.25, mailer and routing 7.4.24, plus the related Symfony and contracts patch releases and egulias/email-validator 4.0.5. Only `composer.lock` changed.
+  - `vendor/` in the container is owned by root, so `composer install` was run as root.
+  - `composer audit` now exits 0; the 5 ignored Laravel 11 advisories are unchanged (known-risks.md R-08).
+  - Full PHPUnit after the update: **784 passed** (8,770 assertions, 445.74 s). PHP-FPM reloaded; queue and scheduler restarted.
+- **CI browser E2E D2 failure (2026-11-30), caused by this session's retry:**
+  - The scripted `[e2e-fail]` client throws `overloaded`, which is now transient. The assist only failed after retries 30 s and 60 s apart, beyond the test's 60 s wait.
+  - The failed state shows "Coba lagi" instead of the ask button, which the test still looked for.
+  - Fix:
+    - retry delays from `ops.ai_retry_delays` (`AI_RETRY_DELAYS`, default `30,60`); `docker/e2e/e2e.env` sets `1,2`;
+    - D2 now checks the automatic-retry note, the failure, "Diminta …", "Coba lagi", and "Tutup" bringing the ask button back.
+  - Verification:
+    - `test_the_retry_delays_come_from_the_configuration` seen red, then `AiTransientRetryTest` 12 passed;
+    - `bash scripts/e2e/run.sh`: **32 passed** (4.1 min), D2 in 20.7 s;
+    - Pint and Larastan (`app/Jobs`) OK; `npm run lint` OK.
+  - `npx eslint tests/browser/ai.spec.js` reports `URL` no-undef on line 37. That line existed before this change, and `tests/browser` is outside the lint scope.
+
 ### 2026-11-16 — Session 102 (AI status via Server-Sent Events instead of short polling)
 
 User request: replace short polling of AI calls with SSE for a better UX. Decision: short, capped SSE with a polling fallback.

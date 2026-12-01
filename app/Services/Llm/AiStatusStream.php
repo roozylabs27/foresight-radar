@@ -9,8 +9,9 @@ use Illuminate\Contracts\Cache\Lock;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Server-Sent Events for the AI work of one exercise (2026-11-16): the nine assists
- * (`{kind}_suggestion_status`) and the narrative generation of its framework.
+ * Server-Sent Events for background work (2026-11-16): the AI work of one exercise (the nine assists,
+ * `{kind}_suggestion_status`, the narrative generation of its framework and, since 2026-11-30, the
+ * World Bank fetches of its indicators); `stream()` also serves the signal extractions a user follows.
  *
  * A stream holds a PHP-FPM worker while it is open. To keep the app responsive it is:
  * - short: it ends after `ops.sse.max_seconds` and the browser's EventSource reconnects by itself;
@@ -37,7 +38,7 @@ class AiStatusStream
     /**
      * The current status of every AI job of the exercise, read fresh from the database.
      *
-     * @return array<string, string|null>
+     * @return array<string, mixed>
      */
     public function snapshot(ScenarioPlanningProject $project): array
     {
@@ -49,6 +50,9 @@ class AiStatusStream
             $statuses[$kind] = $this->value($row?->getAttribute("{$kind}_suggestion_status"));
         }
         $statuses['narrative'] = $this->value($project->framework()->value('generation_status'));
+        // External indicators and their fetch status (World Bank), by indicator id (2026-11-30).
+        $statuses['fetch'] = (object) $project->indicators()->where('source_type', 'external')->pluck('fetch_status', 'uuid')
+            ->map(fn ($status) => $this->value($status))->all();
 
         return $statuses;
     }
@@ -61,6 +65,19 @@ class AiStatusStream
      */
     public function run(ScenarioPlanningProject $project, Closure $write): void
     {
+        $this->stream(fn () => $this->snapshot($project), $write);
+    }
+
+    /**
+     * The stream loop for any snapshot (2026-11-30: also signal extractions). With `$finished`, the
+     * stream ends as soon as a snapshot says there is nothing left to follow.
+     *
+     * @param  Closure(): mixed  $snapshot  the current state, read fresh each time
+     * @param  Closure(string): void  $write  sends a chunk to the client (and flushes it)
+     * @param  (Closure(mixed): bool)|null  $finished
+     */
+    public function stream(Closure $snapshot, Closure $write, ?Closure $finished = null): void
+    {
         $deadline = microtime(true) + (int) config('ops.sse.max_seconds', 25);
         $interval = max(10, (int) config('ops.sse.interval_ms', 1000)) * 1000;
         $lastPing = microtime(true);
@@ -68,12 +85,13 @@ class AiStatusStream
 
         $write("retry: 1500\n\n");
         while (true) {
-            $now = $this->snapshot($project);
+            $state = $snapshot();
+            $now = (string) json_encode($state);
             if ($now !== $last) {
-                $write('event: status'."\n".'data: '.json_encode($now)."\n\n");
+                $write('event: status'."\n".'data: '.$now."\n\n");
                 $last = $now;
             }
-            if (connection_aborted() || microtime(true) >= $deadline) {
+            if (connection_aborted() || microtime(true) >= $deadline || ($finished !== null && $finished($state))) {
                 break;
             }
             if (microtime(true) - $lastPing >= 10) {

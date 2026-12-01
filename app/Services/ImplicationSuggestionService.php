@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\ScenarioImplicationPrompt;
 use App\Services\Llm\StructuredLlmClient;
 use App\Support\Provenance;
@@ -76,6 +77,7 @@ class ImplicationSuggestionService
             $response = $llm->generateStructured(ScenarioImplicationPrompt::request($framework, $offered));
         } catch (LlmException $e) {
             app(AiGenerationRecorder::class)->unsuccessful(AiGenerationRun::FAILED, 'scenario_implications', $llm, ScenarioImplicationPrompt::VERSION, $inputRefs, $e->getMessage(), $userId, $project->id);
+            LlmRetry::rethrowIfRetryable($e);
             $this->fail($project, $e->userMessage());
 
             return;

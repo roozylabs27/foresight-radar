@@ -3,6 +3,7 @@ import { usePage, router } from "@inertiajs/react";
 import axios from "axios";
 import { toast } from "sonner";
 import { CheckCircle2Icon, AlertCircleIcon } from "lucide-react";
+import { watchExtractions } from "@/lib/ai-status-stream";
 import { isPending } from "@/lib/llm";
 
 const IngestionContext = createContext(null);
@@ -165,109 +166,128 @@ export function IngestionProvider({ children }) {
         setNotifications((prev) => [notif, ...prev.filter((n) => n.id !== notif.id)].slice(0, MAX_NOTIFICATIONS));
     }, []);
 
-    // Polling logic for pending extractions
+    // Follow pending extractions through Server-Sent Events (2026-11-30); poll every 3 s only when
+    // the stream is unavailable (no EventSource, every stream slot taken).
     const activeRef = useRef(activeExtractions);
     activeRef.current = activeExtractions;
+    const finishedRef = useRef(new Set());
+
+    const finishExtraction = useCallback((item, progress) => {
+        if (finishedRef.current.has(item.id)) return;
+        finishedRef.current.add(item.id);
+        setActiveExtractions((prev) => prev.map((e) => (e.id === item.id ? { ...e, ...progress, updatedAt: Date.now() } : e)));
+
+        const isSuccess = progress.status === "completed";
+        const signalsFound = progress.extraction?.signals ?? progress.extraction?.returned ?? 0;
+
+        // Create notification record
+        const notifRecord = {
+            id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+            sourceId: item.id,
+            title: item.title,
+            status: progress.status,
+            message: progress.message || (isSuccess
+                ? `Ekstraksi sinyal untuk "${item.title}" telah selesai.`
+                : `Ekstraksi sinyal "${item.title}" gagal.`),
+            signalsCount: signalsFound,
+            fallback: (progress.extraction?.fallback || progress.extraction?.irrelevant) ?? false,
+            fallbackNotice: progress.extraction?.notice ?? null,
+            provider: progress.extraction?.label ?? progress.extraction?.provider,
+            model: progress.extraction?.model,
+            timestamp: Date.now(),
+            read: false,
+        };
+        addNotification(notifRecord);
+
+        // Fire toast alert
+        if (isSuccess && progress.extraction?.irrelevant) {
+            toast.warning("Dokumen Tidak Relevan", {
+                description: progress.extraction.notice || progress.message,
+                icon: <AlertCircleIcon className="size-4 text-warning" />,
+                duration: 8000,
+            });
+        } else if (isSuccess) {
+            toast.success("Ekstraksi Sinyal Selesai", {
+                description: `${item.title}: ${signalsFound} sinyal ditemukan.`,
+                icon: <CheckCircle2Icon className="size-4 text-emerald-500" />,
+                action: {
+                    label: "Lihat Sinyal",
+                    onClick: () => router.visit(route("signals.index")),
+                },
+                duration: 8000,
+            });
+        } else {
+            toast.error("Ekstraksi Sinyal Gagal", {
+                description: progress.error || `Gagal memproses dokumen "${item.title}".`,
+                icon: <AlertCircleIcon className="size-4 text-rose-500" />,
+                duration: 8000,
+            });
+        }
+
+        // Auto-dismiss completed card from widget after 12 seconds
+        setTimeout(() => {
+            setActiveExtractions((prev) => prev.filter((e) => e.id !== item.id));
+        }, 12000);
+    }, [addNotification]);
+
+    const pendingKey = activeExtractions
+        .filter((item) => isPending(item.status))
+        .map((item) => item.id)
+        .sort()
+        .join(",");
 
     useEffect(() => {
-        const pendingItems = activeExtractions.filter((item) => isPending(item.status));
-        if (pendingItems.length === 0) return;
-
+        if (!pendingKey) return undefined;
+        const ids = pendingKey.split(",");
         const controller = new AbortController();
-        const pollInterval = setInterval(async () => {
-            const currentPending = activeRef.current.filter((item) => isPending(item.status));
-            if (currentPending.length === 0) {
-                clearInterval(pollInterval);
+        let timer = null;
+
+        const apply = (progress) => {
+            const item = activeRef.current.find((e) => e.id === progress?.id);
+            if (!item || !isPending(item.status)) return;
+            if (isPending(progress.status)) {
+                if (progress.status !== item.status) {
+                    setActiveExtractions((prev) => prev.map((e) => (e.id === item.id ? { ...e, status: progress.status } : e)));
+                }
                 return;
             }
+            finishExtraction(item, progress);
+        };
 
-            for (const item of currentPending) {
+        const poll = async () => {
+            for (const id of ids) {
                 try {
-                    const res = await axios.get(route("signals.extraction", item.id), {
-                        signal: controller.signal,
-                    });
-                    const progress = res.data;
-
-                    if (!isPending(progress.status)) {
-                        // Status changed to completed or failed!
-                        setActiveExtractions((prev) =>
-                            prev.map((e) =>
-                                e.id === item.id
-                                    ? { ...e, ...progress, updatedAt: Date.now() }
-                                    : e
-                            )
-                        );
-
-                        const isSuccess = progress.status === "completed";
-                        const signalsFound = progress.extraction?.signals ?? progress.extraction?.returned ?? 0;
-
-                        // Create notification record
-                        const notifRecord = {
-                            id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-                            sourceId: item.id,
-                            title: item.title,
-                            status: progress.status,
-                            message: progress.message || (isSuccess
-                                ? `Ekstraksi sinyal untuk "${item.title}" telah selesai.`
-                                : `Ekstraksi sinyal "${item.title}" gagal.`),
-                            signalsCount: signalsFound,
-                            fallback: (progress.extraction?.fallback || progress.extraction?.irrelevant) ?? false,
-                            fallbackNotice: progress.extraction?.notice ?? null,
-                            provider: progress.extraction?.label ?? progress.extraction?.provider,
-                            model: progress.extraction?.model,
-                            timestamp: Date.now(),
-                            read: false,
-                        };
-                        addNotification(notifRecord);
-
-                        // Fire toast alert
-                        if (isSuccess && progress.extraction?.irrelevant) {
-                            toast.warning("Dokumen Tidak Relevan", {
-                                description: progress.extraction.notice || progress.message,
-                                icon: <AlertCircleIcon className="size-4 text-warning" />,
-                                duration: 8000,
-                            });
-                        } else if (isSuccess) {
-                            toast.success("Ekstraksi Sinyal Selesai", {
-                                description: `${item.title}: ${signalsFound} sinyal ditemukan.`,
-                                icon: <CheckCircle2Icon className="size-4 text-emerald-500" />,
-                                action: {
-                                    label: "Lihat Sinyal",
-                                    onClick: () => router.visit(route("signals.index")),
-                                },
-                                duration: 8000,
-                            });
-                        } else {
-                            toast.error("Ekstraksi Sinyal Gagal", {
-                                description: progress.error || `Gagal memproses dokumen "${item.title}".`,
-                                icon: <AlertCircleIcon className="size-4 text-rose-500" />,
-                                duration: 8000,
-                            });
-                        }
-
-                        // Auto-dismiss completed card from widget after 12 seconds
-                        setTimeout(() => {
-                            setActiveExtractions((prev) => prev.filter((e) => e.id !== item.id));
-                        }, 12000);
-                    }
+                    const res = await axios.get(route("signals.extraction", id), { signal: controller.signal });
+                    apply(res.data);
                 } catch (error) {
                     // A source that is gone (404) or not ours to see (403) will never finish: stop tracking it.
                     // Anything else is a network glitch; the next interval retries.
                     if ([403, 404].includes(error?.response?.status)) {
-                        setActiveExtractions((prev) => prev.filter((e) => e.id !== item.id));
+                        setActiveExtractions((prev) => prev.filter((e) => e.id !== id));
                     }
                 }
             }
-        }, 3000);
+        };
+
+        const close = watchExtractions(
+            ids,
+            (list) => list.forEach(apply),
+            () => {
+                timer ??= setInterval(poll, 3000);
+            },
+        );
 
         return () => {
-            clearInterval(pollInterval);
+            close();
+            if (timer) clearInterval(timer);
             controller.abort();
         };
-    }, [activeExtractions, addNotification]);
+    }, [pendingKey, finishExtraction]);
 
     const startTracking = useCallback((source) => {
         if (!source || !source.id) return;
+        // A retried extraction is followed again until it finishes.
+        finishedRef.current.delete(source.id);
         setActiveExtractions((prev) => {
             const updatedItem = { ...source, updatedAt: Date.now() };
             if (prev.some((item) => item.id === source.id)) {

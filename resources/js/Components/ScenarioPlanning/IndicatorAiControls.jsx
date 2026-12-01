@@ -8,6 +8,7 @@ export default function IndicatorAiControls({ indicators, canManage, busy, valid
     return (
         <div className="flex flex-col gap-2">
             <SuggestionControl
+                kind="indicator"
                 status={indicatorStatus}
                 error={indicatorError}
                 validationError={validationError}
@@ -20,6 +21,7 @@ export default function IndicatorAiControls({ indicators, canManage, busy, valid
             />
             {indicators.length > 0 && (
                 <SuggestionControl
+                    kind="match"
                     status={matchStatus}
                     error={matchError}
                     canManage={canManage}

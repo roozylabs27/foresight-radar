@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\ScenarioPlanningProject;
 use App\Services\Llm\AiStatusStream;
+use App\Services\Llm\SuggestionRecovery;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -43,5 +45,14 @@ class AiStatusStreamController extends Controller
             'X-Accel-Buffering' => 'no',
             'Connection' => 'keep-alive',
         ]);
+    }
+
+    /** Hides the stored error of a failed AI assist (2026-11-30); the user can still ask again. */
+    public function dismiss(ScenarioPlanningProject $project, string $kind, SuggestionRecovery $recovery): RedirectResponse
+    {
+        $this->authorize('update', $project);
+        $recovery->dismiss($project, $kind);
+
+        return back();
     }
 }

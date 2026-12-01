@@ -26,7 +26,7 @@
     <p class="lead">Dokumen penjelasan fitur untuk pengguna dan pemangku kepentingan. Ditulis dalam bahasa non-teknis, mengikuti apa yang terlihat dan dapat dilakukan di dalam dashboard.</p>
   </div>
   <div class="meta">
-    <span>Oktober 2026</span>
+    <span>November 2026</span>
     <span>Versi: branch pengembangan terkini</span>
     <span class="foot">Foresight Radar — Penjelasan Fitur</span>
   </div>
@@ -36,27 +36,27 @@
 <section class="toc">
   <h1><span class="chap">Daftar Isi</span>Isi Dokumen</h1>
   <ol>
-    <li><span class="n">—</span><span class="t">Ringkasan Eksekutif</span><span class="pg">3</span></li>
-    <li><span class="n">1</span><span class="t">Pendahuluan: dari Sinyal ke Keputusan</span><span class="pg">4</span></li>
-    <li><span class="n">2</span><span class="t">Peta Aplikasi dan Kerangka Layar</span><span class="pg">6</span></li>
-    <li><span class="n">3</span><span class="t">Dashboard</span><span class="pg">9</span></li>
-    <li><span class="n">4</span><span class="t">Signal Ingestion</span><span class="pg">14</span></li>
-    <li><span class="n">5</span><span class="t">Driving Force</span><span class="pg">18</span></li>
-    <li><span class="n">6</span><span class="t">Time Horizon</span><span class="pg">21</span></li>
-    <li><span class="n">7</span><span class="t">Rating of Urgency</span><span class="pg">23</span></li>
-    <li><span class="n">8</span><span class="t">Status of Action</span><span class="pg">25</span></li>
-    <li><span class="n">9</span><span class="t">Approval Items dan Closed Items</span><span class="pg">27</span></li>
-    <li><span class="n">10</span><span class="t">Prioritizing</span><span class="pg">30</span></li>
-    <li><span class="n">11</span><span class="t">Registered List</span><span class="pg">31</span></li>
-    <li><span class="n">12</span><span class="t">Foresight Radar</span><span class="pg">33</span></li>
-    <li><span class="n">13</span><span class="t">Cross-Impact</span><span class="pg">36</span></li>
-    <li><span class="n">14</span><span class="t">Knowledge Graph</span><span class="pg">41</span></li>
-    <li><span class="n">15</span><span class="t">Scenarios</span><span class="pg">43</span></li>
-    <li><span class="n">16</span><span class="t">Mesin Penalaran dan Bantuan AI</span><span class="pg">46</span></li>
-    <li><span class="n">17</span><span class="t">Ruang Kerja, Anggota, dan Peran</span><span class="pg">48</span></li>
-    <li><span class="n">18</span><span class="t">Alur Kerja Lengkap dalam Satu Contoh</span><span class="pg">52</span></li>
-    <li><span class="n">19</span><span class="t">Pengembangan Berikutnya</span><span class="pg">54</span></li>
-    <li><span class="n">20</span><span class="t">Penutup dan Glosarium</span><span class="pg">55</span></li>
+    <li><span class="n">—</span><span class="t">Ringkasan Eksekutif</span></li>
+    <li><span class="n">1</span><span class="t">Pendahuluan: dari Sinyal ke Keputusan</span></li>
+    <li><span class="n">2</span><span class="t">Peta Aplikasi dan Kerangka Layar</span></li>
+    <li><span class="n">3</span><span class="t">Dashboard</span></li>
+    <li><span class="n">4</span><span class="t">Signal Ingestion</span></li>
+    <li><span class="n">5</span><span class="t">Driving Force</span></li>
+    <li><span class="n">6</span><span class="t">Time Horizon</span></li>
+    <li><span class="n">7</span><span class="t">Rating of Urgency</span></li>
+    <li><span class="n">8</span><span class="t">Status of Action</span></li>
+    <li><span class="n">9</span><span class="t">Approval Items dan Closed Items</span></li>
+    <li><span class="n">10</span><span class="t">Prioritizing</span></li>
+    <li><span class="n">11</span><span class="t">Registered List</span></li>
+    <li><span class="n">12</span><span class="t">Foresight Radar</span></li>
+    <li><span class="n">13</span><span class="t">Cross-Impact</span></li>
+    <li><span class="n">14</span><span class="t">Knowledge Graph</span></li>
+    <li><span class="n">15</span><span class="t">Scenario Planning: Latihan Sembilan Langkah</span></li>
+    <li><span class="n">16</span><span class="t">Mesin Penalaran dan Bantuan AI</span></li>
+    <li><span class="n">17</span><span class="t">Ruang Kerja, Anggota, dan Peran</span></li>
+    <li><span class="n">18</span><span class="t">Alur Kerja Lengkap dalam Satu Contoh</span></li>
+    <li><span class="n">19</span><span class="t">Pengembangan Berikutnya</span></li>
+    <li><span class="n">20</span><span class="t">Penutup dan Glosarium</span></li>
   </ol>
 </section>
 
@@ -64,9 +64,9 @@
 <section class="chapter">
   <h1><span class="chap">Ringkasan</span>Ringkasan Eksekutif</h1>
   <p>Foresight Radar adalah aplikasi untuk memantau perubahan lingkungan bisnis sebelum perubahan itu menjadi gangguan. Aplikasi ini membantu organisasi mengumpulkan sinyal perubahan, mengubahnya menjadi faktor pendorong (driving force) yang terdefinisi, menilai setiap faktor secara terstruktur, lalu menyajikannya dalam bentuk radar, matriks prioritas, dan skenario masa depan.</p>
-  <p>Seluruh fitur tersusun dalam satu alur yang runtut. Sinyal masuk melalui <strong>Signal Ingestion</strong>, baik dari dokumen yang ditempel analis maupun dari ekstraksi otomatis. Sinyal yang diterima menjadi <strong>Driving Force</strong>. Setiap driving force kemudian melewati empat tahap penilaian: <strong>Time Horizon</strong> (kapan dampaknya terasa), <strong>Rating of Urgency</strong> (seberapa besar dampak dan ketidakpastiannya), <strong>Status of Action</strong> (apa sikap organisasi), dan <strong>Approval Items</strong> (persetujuan untuk ditampilkan). Hasilnya tampil di <strong>Prioritizing</strong>, <strong>Registered List</strong>, <strong>Foresight Radar</strong>, dan <strong>Knowledge Graph</strong>. Analisis lanjutan tersedia melalui <strong>Cross-Impact</strong> dan <strong>Scenarios</strong>.</p>
-  <p>Tiga hal membedakan Foresight Radar dari pencatatan biasa. Pertama, <strong>bukti selalu melekat</strong>: setiap sinyal membawa kutipan yang dicek kata per kata ke dokumen sumbernya, dan asal-usulnya dicatat. Kedua, <strong>penalaran dapat dijelaskan</strong>: skor pada Dashboard dihitung dari aturan yang terbuka, bukan kotak hitam, dan bantuan kecerdasan buatan hanya dipakai pada dua titik yang jelas, yaitu ekstraksi sinyal dan penulisan narasi skenario. Ketiga, <strong>setiap organisasi bekerja di ruang kerjanya sendiri</strong>: data satu organisasi tidak terlihat oleh organisasi lain, dan anggota serta perannya dikelola dari halaman pengaturan.</p>
-  <p>Dokumen ini menjelaskan setiap fitur dengan pola yang sama: tujuannya, apa yang dilihat pengguna, apa yang bisa dilakukan, hubungannya dengan tahap lain, dan siapa yang berwenang. Bab 18 merangkai semuanya dalam satu contoh dari awal sampai akhir. Bab 19 memisahkan dengan tegas hal yang belum tersedia dan direncanakan untuk pengembangan berikutnya.</p>
+  <p>Seluruh fitur tersusun dalam satu alur yang runtut. Sinyal masuk melalui <strong>Signal Ingestion</strong>, baik dari dokumen yang ditempel analis maupun dari ekstraksi otomatis. Sinyal yang diterima menjadi <strong>Driving Force</strong>. Setiap driving force kemudian melewati empat tahap penilaian: <strong>Time Horizon</strong> (kapan dampaknya terasa), <strong>Rating of Urgency</strong> (seberapa besar dampak dan ketidakpastiannya), <strong>Status of Action</strong> (apa sikap organisasi), dan <strong>Approval Items</strong> (persetujuan untuk ditampilkan). Hasilnya tampil di <strong>Prioritizing</strong>, <strong>Registered List</strong>, <strong>Foresight Radar</strong>, dan <strong>Knowledge Graph</strong>. Analisis lanjutan tersedia melalui <strong>Cross-Impact</strong>. Di atas pustaka itu, <strong>Scenario Planning</strong> menjalankan latihan sembilan langkah untuk satu pertanyaan strategis (key focal issue): memilih driving force, memberi skor bersama, memilih dua critical uncertainty, menyusun empat skenario dengan narasi, peluang dan tantangan, respons strategis, sampai indikator peringatan dini yang dipantau terus-menerus.</p>
+  <p>Tiga hal membedakan Foresight Radar dari pencatatan biasa. Pertama, <strong>bukti selalu melekat</strong>: setiap sinyal membawa kutipan yang dicek kata per kata ke dokumen sumbernya, dan asal-usulnya dicatat. Kedua, <strong>penalaran dapat dijelaskan</strong>: skor pada Dashboard dihitung dari aturan yang terbuka, bukan kotak hitam, dan bantuan kecerdasan buatan selalu berupa usulan yang diterima atau ditolak manusia, dengan setiap panggilannya tercatat. Ketiga, <strong>setiap organisasi bekerja di ruang kerjanya sendiri</strong>: data satu organisasi tidak terlihat oleh organisasi lain, dan anggota serta perannya dikelola dari halaman pengaturan.</p>
+  <p>Dokumen ini menjelaskan setiap fitur dengan pola yang sama: tujuannya, apa yang dilihat pengguna, apa yang bisa dilakukan, hubungannya dengan tahap lain, dan siapa yang berwenang. Bab 15 menjelaskan latihan Scenario Planning sembilan langkah yang menyatukan seluruh pustaka menjadi keputusan. Bab 18 merangkai semuanya dalam satu contoh dari awal sampai akhir. Bab 19 memisahkan dengan tegas hal yang belum tersedia dan direncanakan untuk pengembangan berikutnya.</p>
 
   <div class="callout">
     <span class="label">Catatan pembaca</span>
@@ -163,8 +163,8 @@
       <line x1="300" y1="236" x2="328" y2="236" stroke="#0b8f8a" stroke-width="2" marker-end="url(#arr)"/>
       <g>
         <rect x="330" y="212" width="130" height="48" rx="6" fill="#1a5fd6"/>
-        <text x="395" y="232" fill="#fff" text-anchor="middle" font-weight="600">Scenarios</text>
-        <text x="395" y="248" fill="#dfe9ff" text-anchor="middle" font-size="10">matriks 2×2 + narasi</text>
+        <text x="395" y="232" fill="#fff" text-anchor="middle" font-weight="600">Scenario Planning</text>
+        <text x="395" y="248" fill="#dfe9ff" text-anchor="middle" font-size="10">9 langkah + early warning</text>
       </g>
       <g>
         <rect x="490" y="212" width="260" height="48" rx="6" fill="#f3f6fa" stroke="#d8dee9"/>
@@ -173,7 +173,7 @@
       </g>
       <text x="380" y="290" fill="#5b6577" text-anchor="middle" font-size="10">Semua tahap berjalan di dalam satu ruang kerja organisasi; data tidak bercampur antar organisasi.</text>
     </svg>
-    <figcaption>Diagram 1. Alur kerja Foresight Radar dari sinyal hingga skenario.</figcaption>
+    <figcaption>Diagram 1. Alur kerja Foresight Radar dari sinyal hingga latihan scenario planning.</figcaption>
   </figure>
 
   <h2>1.5 Kerangka penalaran yang melandasi urutan fitur</h2>
@@ -185,8 +185,8 @@
       <tr><th>Data Analysis</th><td>Memberi ukuran pada dugaan dan melihat sebarannya.</td><td>Time Horizon, Rating of Urgency, dan grafik eksploratif di Dashboard.</td></tr>
       <tr><th>Dashboard</th><td>Menyajikan gambaran menyeluruh yang mudah dibaca pengambil keputusan.</td><td>Dashboard, Prioritizing, Registered List, Foresight Radar.</td></tr>
       <tr><th>Pattern Recognition</th><td>Menemukan struktur hubungan yang tidak terlihat bila faktor dinilai sendiri-sendiri.</td><td>Cross-Impact (matriks, loop sebab-akibat, peran Vester) dan Knowledge Graph.</td></tr>
-      <tr><th>Causal Reasoning</th><td>Menjawab mengapa pola terjadi dan ke mana arahnya.</td><td>Scenarios (matriks 2×2 dengan narasi) dan Simulasi What-if dengan propagasi.</td></tr>
-      <tr><th>Framework Synthesis</th><td>Mengunci hasil penalaran menjadi keputusan, tindakan, dan siklus perbaikan.</td><td>Status of Action, Approval Items, Closed Items, dan indeks kesiapan strategis.</td></tr>
+      <tr><th>Causal Reasoning</th><td>Menjawab mengapa pola terjadi dan ke mana arahnya.</td><td>Scenario Planning (kerangka 2×2, kondisi, dan narasi) serta Simulasi What-if dengan propagasi.</td></tr>
+      <tr><th>Framework Synthesis</th><td>Mengunci hasil penalaran menjadi keputusan, tindakan, dan siklus perbaikan.</td><td>Scenario Planning langkah 7–9 (peluang, respons strategis, indikator), Status of Action, Approval Items, dan indeks kesiapan strategis.</td></tr>
     </tbody>
   </table>
   <p>Dengan pemetaan ini, aplikasi tidak sekadar menyimpan data foresight. Ia memandu pengguna menapaki tangga penalaran yang sama setiap kali, sehingga hasilnya konsisten dan dapat dipertanggungjawabkan.</p>
@@ -196,33 +196,36 @@
 <section class="chapter">
   <h1><span class="chap">Bab 2</span>Peta Aplikasi dan Kerangka Layar</h1>
 
-  <h2>2.1 Lima belas menu dalam empat kelompok</h2>
-  <p>Setelah masuk, pengguna melihat sidebar di sisi kiri berisi lima belas menu. Menu yang tampil mengikuti hak akses pengguna, sehingga seorang anggota Board of Directors melihat daftar yang lebih pendek daripada seorang Admin. Untuk memudahkan pembacaan, dokumen ini mengelompokkan menu ke dalam empat kelompok fungsi.</p>
+  <h2>2.1 Menu dalam empat kelompok</h2>
+  <p>Setelah masuk, pengguna melihat sidebar di sisi kiri. Menu dikelompokkan dengan judul kecil "SCENARIO PLANNING", "LIBRARY", "ANALYSIS", dan "GOVERNANCE", diapit "Dashboard" di atas dan "Settings" di bawah. Menu yang tampil mengikuti hak akses pengguna, sehingga seorang anggota Board of Directors melihat daftar yang lebih pendek daripada seorang Admin. Sidebar dapat diciutkan menjadi ikon saja dengan tombol di kiri judul halaman.</p>
 
   <table>
-    <thead><tr><th style="width:26%">Kelompok</th><th style="width:22%">Menu</th><th>Fungsi singkat</th><th style="width:20%">Siapa yang melihat</th></tr></thead>
+    <thead><tr><th style="width:22%">Kelompok</th><th style="width:22%">Menu</th><th>Fungsi singkat</th><th style="width:20%">Siapa yang melihat</th></tr></thead>
     <tbody>
-      <tr><th rowspan="2">Pemantauan Sinyal</th><td>"Dashboard"</td><td>Gambaran kesiapan strategis, indeks, simulasi, dan ringkasan visual.</td><td>Semua peran</td></tr>
-      <tr><td>"Signal Ingestion"</td><td>Memasukkan dokumen, mengekstrak sinyal kandidat, meninjau bukti, dan mengangkatnya menjadi driving force.</td><td>Semua peran; Board of Directors hanya melihat</td></tr>
-      <tr><th rowspan="6">Alur Penilaian Driving Force</th><td>"Driving Force"</td><td>Daftar dan pendaftaran faktor pendorong beserta tahap pipeline-nya.</td><td>Developer, Super Admin, Admin</td></tr>
-      <tr><td>"Time Horizon"</td><td>Menetapkan jangka waktu dampak: Short, Mid, atau Long Term.</td><td>Developer, Super Admin, Admin</td></tr>
-      <tr><td>"Rating of Urgency"</td><td>Memberi skor Impact dan Uncertainty 1–10; prioritas dihitung otomatis.</td><td>Developer, Super Admin, Admin</td></tr>
-      <tr><td>"Status of Action"</td><td>Menetapkan sikap organisasi: Monitoring atau Decided Plan, dengan alasan dan riwayat.</td><td>Developer, Super Admin, Admin</td></tr>
-      <tr><td>"Approval Items"</td><td>Menyetujui driving force agar tampil di laporan, atau mengeluarkannya.</td><td>Semua peran</td></tr>
-      <tr><td>"Closed Items"</td><td>Arsip driving force yang sudah ditutup, dengan opsi mengaktifkan kembali.</td><td>Semua peran</td></tr>
-      <tr><th rowspan="6">Visualisasi &amp; Analisis</th><td>"Prioritizing"</td><td>Matriks Impact × Uncertainty.</td><td>Semua peran</td></tr>
+      <tr><th>—</th><td>"Dashboard"</td><td>Gambaran kesiapan strategis, indeks, simulasi, dan ringkasan visual.</td><td>Semua peran</td></tr>
+      <tr><th>Scenario Planning</th><td>"Scenario Planning"</td><td>Latihan sembilan langkah untuk satu key focal issue, dari driving force sampai indikator peringatan dini (Bab 15).</td><td>Semua peran; Board of Directors hanya melihat</td></tr>
+      <tr><th rowspan="2">Library</th><td>"Signal Ingestion"</td><td>Memasukkan dokumen, mengekstrak sinyal kandidat, meninjau bukti, dan mengangkatnya menjadi driving force.</td><td>Semua peran; Board of Directors hanya melihat</td></tr>
+      <tr><td>"Driving Force"</td><td>Pustaka faktor pendorong organisasi beserta tahap pipeline-nya.</td><td>Developer, Super Admin, Admin</td></tr>
+      <tr><th rowspan="5">Analysis</th><td>"Prioritizing"</td><td>Matriks Impact × Uncertainty.</td><td>Semua peran</td></tr>
       <tr><td>"Registered List"</td><td>Daftar lengkap per dimensi dengan ekspor ke Excel.</td><td>Semua peran</td></tr>
       <tr><td>"Foresight Radar"</td><td>Radar 360° per dimensi dan horizon.</td><td>Semua peran</td></tr>
       <tr><td>"Cross-Impact"</td><td>Matriks dan jejaring saling pengaruh antar driving force.</td><td>Semua peran; Board of Directors hanya melihat</td></tr>
       <tr><td>"Knowledge Graph"</td><td>Peta hubungan dokumen, sinyal, dan driving force.</td><td>Semua peran</td></tr>
-      <tr><td>"Scenarios"</td><td>Skenario masa depan dalam matriks 2×2 dengan narasi berbasis bukti.</td><td>Semua peran; Board of Directors hanya melihat</td></tr>
-      <tr><th>Pengaturan &amp; Ruang Kerja</th><td>"Settings"</td><td>Mesin AI, organisasi, anggota tim, dan profil akun.</td><td>Semua pengguna</td></tr>
+      <tr><th rowspan="6">Governance</th><td>"Time Horizon"</td><td>Menetapkan jangka waktu dampak: Short, Mid, atau Long Term.</td><td>Developer, Super Admin, Admin</td></tr>
+      <tr><td>"Rating of Urgency"</td><td>Memberi skor Impact dan Uncertainty 1–10; prioritas dihitung otomatis.</td><td>Developer, Super Admin, Admin</td></tr>
+      <tr><td>"Status of Action"</td><td>Menetapkan sikap organisasi: Monitoring atau Decided Plan, dengan alasan dan riwayat.</td><td>Developer, Super Admin, Admin</td></tr>
+      <tr><td>"Approval Items"</td><td>Menyetujui driving force agar tampil di laporan, atau mengeluarkannya.</td><td>Semua peran</td></tr>
+      <tr><td>"Closed Items"</td><td>Arsip driving force yang sudah ditutup, dengan opsi mengaktifkan kembali.</td><td>Semua peran</td></tr>
+      <tr><td>"User Management"</td><td>Pengelolaan pengguna tingkat platform.</td><td>Operator platform</td></tr>
+      <tr><th>—</th><td>"Settings"</td><td>Mesin AI, organisasi, dimensi dan lingkungan, anggota tim, dan profil akun.</td><td>Semua pengguna</td></tr>
     </tbody>
   </table>
 
+  <p>Halaman laporan (Dashboard, Prioritizing, Registered List, dan Foresight Radar) menampilkan pustaka seluruh organisasi (<strong>FIRM</strong>) sebagai bawaan. Pilihan cakupan di halaman itu dapat dipersempit ke satu <strong>Key Focal Issue</strong>, sehingga laporan hanya memuat driving force dan skor dari latihan scenario planning tersebut.</p>
+
   <figure class="shot tall">
-    <img src="screenshots/01-sidebar.png" alt="Sidebar Foresight Radar dengan lima belas menu dan halaman Dashboard">
-    <figcaption>Gambar 1. Sidebar dengan lima belas menu, dilihat oleh pengguna dengan hak akses penuh.</figcaption>
+    <img src="screenshots/46-sp-workspace.png" alt="Sidebar Foresight Radar dengan empat kelompok menu dan ruang kerja latihan scenario planning">
+    <figcaption>Gambar 1. Sidebar dengan kelompok Scenario Planning, Library, Analysis, dan Governance.</figcaption>
   </figure>
 
   <h2>2.2 Kerangka layar yang sama di semua halaman</h2>
@@ -234,7 +237,7 @@
     <li><strong>Lonceng "Notifikasi".</strong> Lonceng menampilkan hasil ekstraksi sinyal: "Ekstraksi Selesai" atau "Ekstraksi Gagal", judul dokumen, waktu relatif, dan jumlah kandidat sinyal. Ada tombol "Tandai dibaca", "Bersihkan riwayat", dan "Buka Signal Review". Riwayat notifikasi tersimpan di browser yang dipakai, bukan di akun.</li>
     <li><strong>Pemilih bahasa "ID" / "EN".</strong> Pilihan bahasa saat ini hanya mengubah label kerangka layar, yaitu menu sidebar, menu pengguna, judul pengaturan, dan breadcrumb. Isi halaman tidak ikut berganti bahasa. Pilihan disimpan di browser dan berlaku untuk perangkat tersebut.</li>
     <li><strong>Menu pengguna.</strong> Berisi "Profil Pengguna", "Settings", sakelar "Mode gelap", dan "Keluar (Logout)".</li>
-    <li><strong>Filter standar.</strong> Hampir semua halaman memiliki filter "Periode" (bawaan: bulan berjalan) dan "Dimensi" (bawaan: "Semua Dimensi"). Tombol "Reset Filter" muncul bila ada yang diubah.</li>
+    <li><strong>Filter standar.</strong> Hampir semua halaman memiliki filter "Periode penilaian" (bawaan: dua belas bulan terakhir) dan "Dimensi" (bawaan: "Semua Dimensi"). Halaman laporan juga memiliki pilihan "Cakupan": FIRM (seluruh organisasi) atau satu Key Focal Issue. Tombol "Reset Filter" muncul bila ada yang diubah.</li>
     <li><strong>Tabel standar.</strong> Tabel mendukung urutan kolom, pilihan "Baris per halaman" (10, 20, 50, 100), dan pesan "Tidak ada data." bila kosong.</li>
     <li><strong>Widget "Ekstraksi Sinyal".</strong> Saat ekstraksi berjalan, kartu kecil muncul di kanan bawah semua halaman. Kartu ini bisa diperkecil menjadi pil "N Proses Ekstraksi" dan tetap ada walau pengguna berpindah halaman.</li>
   </ul>
@@ -246,7 +249,7 @@
 
   <div class="callout">
     <span class="label">Catatan</span>
-    <p>Filter "Periode" pada halaman alur kerja menyaring berdasarkan tanggal driving force dibuat. Pada halaman laporan (Prioritizing, Registered List, Foresight Radar) penyaringan mengikuti tanggal penilaian dibuat. Bila sebuah item tidak muncul, periksa dulu rentang periode yang dipilih.</p>
+    <p>Ikon ⓘ "Arti periode penilaian" di samping filter menjelaskan tanggal mana yang dipakai di halaman tersebut. Bila sebuah item tidak muncul, periksa dulu rentang periode dan cakupan yang dipilih.</p>
   </div>
 </section>
 
@@ -273,7 +276,7 @@
   </table>
   <p>Di bawah banner ada dua pengukur setengah lingkaran berskala 0–100 dengan titik tengah 50 sebagai garis dasar.</p>
   <ul>
-    <li><strong>"Growth Index"</strong> dengan badge "Peluang Pasar". Indeks ini membandingkan peluang yang sudah ditangkap, yaitu driving force berstatus Decided Plan, dengan yang belum ditangkap, khusus pada dimensi Customer, Technology, dan Economy. Skalanya "0: Stagnant / 50: Baseline / 100: High Growth".</li>
+    <li><strong>"Growth Index"</strong> dengan badge "Peluang Pasar". Indeks ini membandingkan peluang yang sudah ditangkap, yaitu driving force berstatus Decided Plan, dengan yang belum ditangkap, khusus pada dimensi Consumer, Technology, dan Economic. Skalanya "0: Stagnant / 50: Baseline / 100: High Growth".</li>
     <li><strong>"Resilience Index"</strong> dengan badge "Mitigasi Risiko". Indeks ini membandingkan mitigasi yang sudah direncanakan dengan driving force berdampak tinggi yang masih berstatus Monitoring. Skalanya "0: Vulnerable / 50: Baseline / 100: Fully Resilient".</li>
   </ul>
 
@@ -335,29 +338,29 @@
     <dt>Tujuan</dt>
     <dd>Memastikan sinyal perubahan masuk dengan bukti yang bisa diverifikasi, disaring oleh analis, dan baru kemudian menjadi driving force. Dengan begitu setiap driving force punya jejak asal.</dd>
     <dt>Apa yang dilihat pengguna</dt>
-    <dd>Halaman berjudul "Signal Ingestion &amp; Review" dengan ruang kerja "Signal-to-Insight Workspace". Di sampingnya tampil badge mesin yang sedang dipakai, misalnya "Mesin AI: Gemini (nama model)" atau "Ekstraksi: Aturan Kata Kunci (Non-AI)", dan tautan "Pengaturan Mesin AI". Ada dua tab: "Candidate Review Queue" dan "Ingest Source Document / URL".</dd>
+    <dd>Halaman "Signal Ingestion &amp; Review" dengan ruang kerja "Ruang kerja sinyal". Di sampingnya tampil badge mesin yang sedang dipakai, misalnya "Mesin AI: Google Gemini (nama model)", dan tombol "Pengaturan Mesin AI". Ada dua tab: "Antrean review sinyal kandidat" dan "Masukkan dokumen / URL sumber".</dd>
   </dl>
 
   <h2>4.1 Memasukkan dokumen</h2>
-  <p>Analis menempelkan teks dokumen pada tab "Ingest Source Document / URL". Formulirnya berisi "Document / Article Title" (wajib), "Publisher / Source Organization", "Source URL (Optional)", "Publication Date", dan "Raw Content / Document Text" (wajib, minimal 30 karakter, dengan penghitung karakter). Setiap kolom memiliki ikon ⓘ yang menjelaskan kegunaannya. Dua hal penting: <strong>alamat URL hanya disimpan sebagai rujukan</strong>, isinya tidak diambil oleh aplikasi; dan <strong>tidak ada unggah berkas</strong>, teks harus ditempel.</p>
-  <p>Kotak "Evidence Provenance Guarantee" menerangkan apa yang terjadi setelah tombol "Ingest &amp; Extract Signals" ditekan. Dalam mode AI, teks dikirim ke mesin yang aktif untuk diusulkan menjadi sinyal; setiap kutipan bukti dicocokkan kata per kata ke teks yang ditempel, dan kutipan yang tidak ditemukan dibuang. Dalam mode "Aturan", sinyal diusulkan dengan aturan kata kunci tanpa AI dan teks tidak keluar dari server. Dalam kedua mode, dokumen diberi sidik jari digital agar isinya terbukti tidak berubah.</p>
+  <p>Analis menempelkan teks dokumen pada tab "Masukkan dokumen / URL sumber". Formulirnya berisi "Judul dokumen / artikel" (wajib), "Penerbit / organisasi sumber", "URL sumber (opsional)", "Tanggal terbit", dan "Isi dokumen" (wajib, dengan penghitung sampai 60.000 karakter). Dua hal penting: <strong>alamat URL hanya disimpan sebagai rujukan</strong>, isinya tidak diambil oleh aplikasi; dan <strong>tidak ada unggah berkas</strong>, teks harus ditempel.</p>
+  <p>Kotak "Jaminan asal-usul bukti" menerangkan apa yang terjadi setelah tombol "Simpan &amp; ekstrak sinyal" ditekan. Teks dikirim ke mesin AI yang aktif untuk diusulkan menjadi sinyal. Setiap kutipan bukti dicocokkan kata per kata ke teks yang ditempel, dan kutipan yang tidak ditemukan dibuang. Semua sinyal masuk sebagai PENDING dan tetap diputuskan analis. Setiap sinyal menyimpan kutipan verbatim dan sidik jari SHA-256 dari teks sumber untuk audit.</p>
 
   <figure class="shot">
-    <img src="screenshots/07-signals-ingest.png" alt="Formulir Ingest Source Document">
-    <figcaption>Gambar 8. Tab "Ingest Source Document / URL" dengan kotak jaminan asal-usul bukti.</figcaption>
+    <img src="screenshots/07-signals-ingest.png" alt="Formulir Masukkan dokumen / URL sumber">
+    <figcaption>Gambar 8. Tab "Masukkan dokumen / URL sumber" dengan kotak "Jaminan asal-usul bukti".</figcaption>
   </figure>
 
   <h2>4.2 Proses di latar belakang</h2>
-  <p>Ekstraksi berjalan di latar belakang. Setelah menekan tombol, pengguna melihat pesan "Sumber disimpan. Sinyal sedang diekstrak di latar belakang." Widget "Ekstraksi Sinyal" di kanan bawah menampilkan status per dokumen: "Menunggu antrean pemrosesan...", "AI sedang membaca dokumen &amp; mengekstrak sinyal...", "N sinyal berhasil ditemukan.", atau "Ekstraksi gagal." Catatan kaki widget menegaskan "Boleh tinggalkan halaman, proses tetap berjalan." Widget ini bertahan walau halaman dimuat ulang. Hasil akhir juga masuk ke lonceng "Notifikasi" di header.</p>
-  <p>Bila mesin AI tidak tersedia, misalnya kuota penuh atau layanan sibuk, aplikasi otomatis beralih ke aturan kata kunci dan memberi tahu alasannya. Dokumen yang terlalu panjang ditolak dengan saran untuk memecahnya menjadi beberapa bagian.</p>
+  <p>Ekstraksi berjalan di latar belakang. Widget "Ekstraksi Sinyal" di kanan bawah menampilkan status per dokumen, dari menunggu antrean sampai jumlah sinyal yang ditemukan atau pesan gagal. Pengguna boleh meninggalkan halaman; proses tetap berjalan dan widget bertahan walau halaman dimuat ulang. Hasil akhirnya juga masuk ke lonceng "Notifikasi" di header.</p>
+  <p>Ekstraksi sumber selalu memakai AI, sehingga hasilnya selalu berupa usulan yang ditinjau analis. Bila layanan AI sedang sibuk atau gagal, aplikasi menampilkan alasannya dan dokumen dapat diproses ulang. Dokumen yang tertahan terlalu lama di antrean dipulihkan sendiri oleh sistem sehingga dapat dicoba lagi. Dokumen yang terlalu panjang ditolak dengan saran untuk memecahnya menjadi beberapa bagian.</p>
 
   <figure class="shot">
-    <img src="screenshots/42-notifications.png" alt="Lonceng Notifikasi dengan riwayat hasil ekstraksi">
+    <img src="screenshots/42-notifications.png" alt="Lonceng Notifikasi">
     <figcaption>Gambar 9. Lonceng "Notifikasi" mencatat hasil ekstraksi yang selesai atau gagal.</figcaption>
   </figure>
 
   <h2>4.3 Antrean tinjauan</h2>
-  <p>Tab "Candidate Review Queue" menampilkan sinyal kandidat. Filternya: "Status" (bawaan "Review Status: Pending"), "Dimensi", dan kotak "Cari" dengan placeholder "Search title, summary, or quotes...". Setiap sinyal memiliki salah satu dari tiga status:</p>
+  <p>Tab "Antrean review sinyal kandidat" menampilkan sinyal kandidat. Filternya adalah status (bawaan "Menunggu review"), dimensi, horizon, dan kotak pencarian "Cari judul, ringkasan, atau kutipan...". Setiap sinyal memiliki salah satu dari tiga status:</p>
   <table>
     <thead><tr><th>Status</th><th>Arti</th></tr></thead>
     <tbody>
@@ -368,38 +371,39 @@
   </table>
   <p>Tabel memiliki lima kolom, masing-masing dengan ikon ⓘ berisi penjelasan:</p>
   <ul>
-    <li><strong>"Signal Title &amp; Evidence"</strong>: judul, ringkasan, kutipan bukti, dan status kutipan: "Kutipan terverifikasi", "Kutipan tidak ditemukan di sumber", atau "Kutipan belum diverifikasi (data lama)". Bila AI mengusulkan driving force terkait, tampil "Usulan force: …".</li>
-    <li><strong>"Taxonomy &amp; Origin"</strong>: dimensi, horizon waktu, dan "Source: …".</li>
-    <li><strong>"Assessment &amp; Confidence"</strong>: "{n}% confidence" (hijau bila 80% ke atas), "Est. Impact: … | Uncertainty: …", dan badge asal: nama penyedia AI, "Aturan", atau "Asal tidak tercatat".</li>
-    <li><strong>"Status"</strong> dan <strong>"Action"</strong>.</li>
+    <li><strong>"Judul sinyal &amp; bukti"</strong>: judul, ringkasan, kutipan bukti, dan status kutipan, misalnya "Kutipan terverifikasi". Label "Might · weak signal" dan "Wild card" tampil bila sinyal sudah diklasifikasikan.</li>
+    <li><strong>"Taksonomi &amp; asal"</strong>: dimensi, horizon waktu, dan sumber dokumen.</li>
+    <li><strong>"Penilaian &amp; keyakinan"</strong>: persentase keyakinan, estimasi dampak dan ketidakpastian, serta badge mesin yang mengekstraknya.</li>
+    <li><strong>"Status"</strong> dan <strong>"Tindakan"</strong>.</li>
   </ul>
 
   <figure class="shot">
-    <img src="screenshots/06-signals-queue.png" alt="Antrean tinjauan sinyal kandidat">
-    <figcaption>Gambar 10. "Candidate Review Queue" dengan kutipan bukti dan tingkat keyakinan per sinyal.</figcaption>
+    <img src="screenshots/06-signals-queue.png" alt="Antrean review sinyal kandidat">
+    <figcaption>Gambar 10. "Antrean review sinyal kandidat" dengan kutipan bukti dan tingkat keyakinan per sinyal.</figcaption>
   </figure>
 
-  <h2>4.4 Empat tindakan</h2>
+  <h2>4.4 Lima tindakan</h2>
   <ul>
-    <li><strong>"Inspect"</strong> membuka "Signal Inspection &amp; Provenance": judul, ringkasan, signifikansi, kutipan bukti verbatim, mesin pengekstrak beserta modelnya, usulan driving force, dimensi, horizon, estimasi skor, keyakinan beserta alasannya, judul dan alamat sumber, sidik jari dokumen, serta alasan penolakan bila ada.</li>
-    <li><strong>"Accept as New DF"</strong> membuka "Accept Signal &amp; Create Driving Force". Analis mengisi "Driving Force Title / Keyword", "Strategic Description", dan "Taxonomy Dimension", lalu menekan "Confirm Acceptance". Driving force baru lahir dengan status PENDING dan masuk ke alur penilaian. Bila sinyal sudah punya estimasi horizon, penilaian awal dibuat otomatis dari estimasi dampak dan ketidakpastiannya.</li>
-    <li><strong>"Link to DF"</strong> membuka "Accept Signal &amp; Link to Existing Driving Force" untuk menautkan sinyal sebagai bukti pendukung driving force yang sudah ada.</li>
-    <li><strong>"Reject"</strong> membuka "Reject Candidate Signal" dengan "Rejection Reason" yang wajib diisi.</li>
+    <li><strong>"Rincian"</strong> membuka "Rincian sinyal &amp; asal-usul": judul, ringkasan, signifikansi, kutipan bukti verbatim, mesin pengekstrak, dimensi, horizon, estimasi skor, keyakinan beserta alasannya, judul sumber, dan sidik jari SHA-256 dokumen.</li>
+    <li><strong>"Klasifikasi"</strong> membuka "Klasifikasi sinyal" untuk menetapkan kelas horizon "Likely", "Could", atau "Might · weak signal", serta menandai <em>wild card</em>: kejadian berpeluang kecil tetapi berdampak besar yang bisa mengubah skenario secara mendadak. Sinyal weak signal dan wild card yang diterima tampil di Langkah 9 Scenario Planning.</li>
+    <li><strong>"Terima sebagai DF baru"</strong> membuka "Terima sinyal &amp; buat driving force". Analis mengisi nama driving force (maksimal empat kata), deskripsi, dan dimensi taksonomi, lalu menekan "Terima". Driving force baru lahir dengan status PENDING dan masuk ke alur penilaian.</li>
+    <li><strong>"Tautkan ke DF"</strong> membuka "Terima sinyal &amp; tautkan ke driving force yang ada" untuk melampirkan sinyal sebagai bukti pendukung driving force yang sudah ada.</li>
+    <li><strong>"Tolak"</strong> membuka "Tolak sinyal kandidat" dengan alasan penolakan yang wajib diisi.</li>
   </ul>
-  <p>Tiga tindakan terakhir hanya tersedia selama sinyal masih Pending. Sinyal yang sudah ditinjau tidak dapat diubah lagi. <strong>Sinyal yang kutipannya tidak ditemukan di sumber tidak dapat diterima</strong>; aturan ini menjaga agar tidak ada driving force yang lahir dari kutipan yang keliru.</p>
+  <p>Menerima, menautkan, dan menolak hanya tersedia selama sinyal masih Pending. <strong>Sinyal yang kutipannya tidak ditemukan di sumber tidak dapat diterima</strong>; aturan ini menjaga agar tidak ada driving force yang lahir dari kutipan yang keliru.</p>
 
   <figure class="shot">
-    <img src="screenshots/08-signals-inspect.png" alt="Dialog Signal Inspection and Provenance">
-    <figcaption>Gambar 11. Dialog "Signal Inspection &amp; Provenance" menampilkan asal-usul sinyal secara lengkap.</figcaption>
+    <img src="screenshots/08-signals-inspect.png" alt="Dialog Rincian sinyal dan asal-usul">
+    <figcaption>Gambar 11. Dialog "Rincian sinyal &amp; asal-usul".</figcaption>
   </figure>
   <figure class="shot">
-    <img src="screenshots/09-signals-accept.png" alt="Dialog Accept Signal and Create Driving Force">
-    <figcaption>Gambar 12. Dialog "Accept Signal &amp; Create Driving Force".</figcaption>
+    <img src="screenshots/09-signals-accept.png" alt="Dialog Terima sinyal dan buat driving force">
+    <figcaption>Gambar 12. Dialog "Terima sinyal &amp; buat driving force".</figcaption>
   </figure>
 
   <dl class="pattern">
     <dt>Hubungan dengan tahap lain</dt>
-    <dd>Sinyal yang diterima menjadi atau memperkuat Driving Force. Jejaknya tetap terlihat di kolom "Signals" pada halaman Driving Force, di panel detail Foresight Radar, dan sebagai simpul di Knowledge Graph. Sinyal berstatus Accepted juga menjadi bahan narasi di Scenarios.</dd>
+    <dd>Sinyal yang diterima menjadi atau memperkuat Driving Force. Jejaknya tetap terlihat di kolom "Signals" pada halaman Driving Force, di panel detail Foresight Radar, dan sebagai simpul di Knowledge Graph. Sinyal berstatus Accepted juga menjadi bukti narasi pada Scenario Planning langkah 6.</dd>
     <dt>Siapa yang berwenang</dt>
     <dd>Developer, Super Admin, dan Admin dapat memasukkan dan meninjau sinyal. Board of Directors hanya melihat antrean.</dd>
   </dl>
@@ -415,15 +419,20 @@
     <dd>Halaman "Driving Force" berbadge "Signal Repository" dengan daftar "Daftar Sinyal Perubahan". Ada kotak "Cari kata kunci..." dan tombol "Tambah Sinyal".</dd>
   </dl>
 
-  <h2>5.1 Delapan dimensi dalam dua lingkungan</h2>
-  <p>Setiap driving force harus masuk ke satu dimensi. Dimensi dibagi dalam dua lingkungan: <strong>Macro</strong> untuk kekuatan besar di luar industri, dan <strong>Mezzo</strong> untuk kekuatan di sekitar rantai nilai. Masing-masing dimensi punya warna tetap yang dipakai di seluruh aplikasi.</p>
+  <h2>5.1 Dimensi dan lingkungan milik organisasi</h2>
+  <p>Setiap driving force harus masuk ke satu dimensi. Dimensi dibagi dalam dua lingkungan: <strong>Macro</strong> untuk kekuatan besar di luar industri, dan <strong>Mezzo</strong> untuk kekuatan di sekitar rantai nilai. Setiap organisasi mendapat taksonomi bawaan berisi sebelas dimensi:</p>
   <table>
-    <thead><tr><th>Lingkungan</th><th>Dimensi</th></tr></thead>
+    <thead><tr><th>Lingkungan</th><th>Dimensi bawaan</th></tr></thead>
     <tbody>
-      <tr><th>Macro</th><td><span class="chips"><span>Economy</span><span>Ecology</span><span>Regulation</span><span>Technology</span></span></td></tr>
-      <tr><th>Mezzo</th><td><span class="chips"><span>Substitute</span><span>Supplier</span><span>Customer</span><span>Competitor</span></span></td></tr>
+      <tr><th>Macro</th><td><span class="chips"><span>Political</span><span>Economic</span><span>Social</span><span>Technology</span><span>Ecology</span><span>Legislative</span></span></td></tr>
+      <tr><th>Mezzo</th><td><span class="chips"><span>Consumer</span><span>Supply Chain</span><span>Competitor</span><span>New Entrant</span><span>Substitute</span></span></td></tr>
     </tbody>
   </table>
+  <p>Taksonomi ini milik masing-masing organisasi dan dapat disesuaikan di "Settings › Dimensi &amp; Lingkungan". Organisasi dapat menambah dimensi, mengubah nama, urutan, dan warnanya. Urutan dan warna di halaman itu dipakai oleh radar, filter, dan formulir. Dimensi yang sudah dipakai data tidak dapat dihapus. Dimensi seperti itu diarsipkan agar tidak dipilih lagi untuk data baru, sementara data lama tetap utuh.</p>
+  <figure class="shot">
+    <img src="screenshots/58-settings-dimensions.png" alt="Halaman Dimensi dan Lingkungan di Settings">
+    <figcaption>Gambar 13. "Dimensi &amp; Lingkungan": taksonomi milik organisasi beserta jumlah data yang memakainya.</figcaption>
+  </figure>
 
   <h2>5.2 Kolom tabel</h2>
   <ul>
@@ -435,7 +444,7 @@
 
   <figure class="shot">
     <img src="screenshots/10-df-table.png" alt="Tabel Driving Force dengan kolom Signals dan Pipeline Stage">
-    <figcaption>Gambar 13. Daftar driving force dengan penanda tahap pipeline.</figcaption>
+    <figcaption>Gambar 14. Daftar driving force dengan penanda tahap pipeline.</figcaption>
   </figure>
 
   <h2>5.3 Menambah dan mengubah</h2>
@@ -443,11 +452,11 @@
 
   <figure class="shot">
     <img src="screenshots/11-df-create.png" alt="Dialog Create Signal Changes">
-    <figcaption>Gambar 14. Dialog "Create Signal Changes".</figcaption>
+    <figcaption>Gambar 15. Dialog "Create Signal Changes".</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/12-df-origin.png" alt="Panel Originating Intelligence">
-    <figcaption>Gambar 15. Panel "Originating Intelligence" menampilkan sinyal asal sebuah driving force.</figcaption>
+    <figcaption>Gambar 16. Panel "Originating Intelligence" menampilkan sinyal asal sebuah driving force.</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -480,11 +489,11 @@
 
   <figure class="shot">
     <img src="screenshots/13-th-table.png" alt="Tabel Time Horizon">
-    <figcaption>Gambar 16. Tabel "Horizon per Driving Force".</figcaption>
+    <figcaption>Gambar 17. Tabel "Horizon per Driving Force".</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/14-th-dialog.png" alt="Dialog Set Time Horizon">
-    <figcaption>Gambar 17. Dialog "Set Time Horizon".</figcaption>
+    <figcaption>Gambar 18. Dialog "Set Time Horizon".</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -523,7 +532,7 @@
 
   <figure class="shot">
     <img src="screenshots/15-rating.png" alt="Tabel Rating of Urgency dengan tombol 1 sampai 10">
-    <figcaption>Gambar 18. Tabel "Rating per Driving Force" dengan tombol skor 1–10.</figcaption>
+    <figcaption>Gambar 19. Tabel "Rating per Driving Force" dengan tombol skor 1–10.</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -554,11 +563,11 @@
 
   <figure class="shot">
     <img src="screenshots/16-sa-table.png" alt="Tabel Status of Action">
-    <figcaption>Gambar 19. Tabel "Status per Driving Force".</figcaption>
+    <figcaption>Gambar 20. Tabel "Status per Driving Force".</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/17-sa-dialog.png" alt="Dialog Set Status Action dengan riwayat">
-    <figcaption>Gambar 20. Dialog "Set Status Action" dengan "Riwayat status" di sisi kiri.</figcaption>
+    <figcaption>Gambar 21. Dialog "Set Status Action" dengan "Riwayat status" di sisi kiri.</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -606,7 +615,7 @@
 
   <figure class="shot">
     <img src="screenshots/18-approval.png" alt="Tabel Approval Items">
-    <figcaption>Gambar 21. "Daftar Persetujuan" dengan tombol "Show" dan "Take out".</figcaption>
+    <figcaption>Gambar 22. "Daftar Persetujuan" dengan tombol "Show" dan "Take out".</figcaption>
   </figure>
 
   <h2>9.3 Closed Items</h2>
@@ -614,11 +623,11 @@
 
   <figure class="shot">
     <img src="screenshots/19-closed.png" alt="Tabel Closed Items">
-    <figcaption>Gambar 22. "Daftar Arsip" pada halaman Closed Items.</figcaption>
+    <figcaption>Gambar 23. "Daftar Arsip" pada halaman Closed Items (kosong pada data contoh karena belum ada item yang ditutup).</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/20-closed-reopen.png" alt="Dialog Reopen Driving Force">
-    <figcaption>Gambar 23. Dialog "Reopen Driving Force" dengan kolom justifikasi.</figcaption>
+    <figcaption>Gambar 24. Dialog "Reopen Driving Force" dengan kolom justifikasi (tangkapan layar versi Oktober 2026).</figcaption>
   </figure>
 
   <div class="callout warn">
@@ -646,7 +655,7 @@
 
   <figure class="shot">
     <img src="screenshots/21-prioritizing.png" alt="Matriks Prioritizing">
-    <figcaption>Gambar 24. Halaman "Prioritizing" dengan matriks Impact × Uncertainty.</figcaption>
+    <figcaption>Gambar 25. Halaman "Prioritizing" dengan matriks Impact × Uncertainty.</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -674,11 +683,11 @@
 
   <figure class="shot">
     <img src="screenshots/22-registered-overall.png" alt="Registered List tampilan Overall">
-    <figcaption>Gambar 25. Tampilan "Overall" pada Registered List.</figcaption>
+    <figcaption>Gambar 26. Tampilan "Overall" pada Registered List.</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/23-registered-detail.png" alt="Registered List tampilan Detail Info">
-    <figcaption>Gambar 26. Tampilan "Detail Info" dengan deskripsi lengkap.</figcaption>
+    <figcaption>Gambar 27. Tampilan "Detail Info" dengan deskripsi lengkap.</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -701,7 +710,7 @@
 
   <h2>12.1 Cara membaca radar</h2>
   <ul>
-    <li><strong>Irisan</strong>: delapan dimensi menempati posisi tetap mengelilingi lingkaran. Economy di atas, Customer di kanan, Substitute di bawah, Regulation di kiri, dan empat dimensi lain di antaranya.</li>
+    <li><strong>Irisan</strong>: setiap dimensi aktif organisasi menempati satu irisan di sekeliling lingkaran, mengikuti urutan dan warna yang diatur di "Settings › Dimensi &amp; Lingkungan".</li>
     <li><strong>Cincin</strong>: dari pusat ke luar, "Short Term (0 - 1 yr)", "Mid Term (1 - 3 yrs)", "Long Term (&gt; 3 yrs)". Semakin dekat ke pusat, semakin dekat waktunya.</li>
     <li><strong>Posisi dalam cincin</strong>: dampak lebih tinggi ditempatkan lebih dekat ke pusat.</li>
     <li><strong>Warna titik</strong>: merah High, kuning Medium, hijau Low.</li>
@@ -711,7 +720,7 @@
 
   <figure class="shot">
     <img src="screenshots/24-radar.png" alt="Halaman Foresight Radar">
-    <figcaption>Gambar 27. Radar dengan delapan irisan dimensi dan tiga cincin horizon.</figcaption>
+    <figcaption>Gambar 28. Radar dengan irisan per dimensi organisasi dan tiga cincin horizon.</figcaption>
   </figure>
 
   <h2>12.2 Panel detail</h2>
@@ -719,11 +728,11 @@
 
   <figure class="shot">
     <img src="screenshots/25-radar-detail.png" alt="Panel detail pada Foresight Radar">
-    <figcaption>Gambar 28. Panel detail dengan evaluasi tata kelola dan asal-usul sinyal.</figcaption>
+    <figcaption>Gambar 29. Panel detail dengan evaluasi tata kelola dan asal-usul sinyal.</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/26-radar-crossimpact.png" alt="Radar dengan lapisan Cross-Impact">
-    <figcaption>Gambar 29. Lapisan "Cross-Impact" di atas radar.</figcaption>
+    <figcaption>Gambar 30. Lapisan "Cross-Impact" di atas radar.</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -761,15 +770,15 @@
 
   <figure class="shot">
     <img src="screenshots/27-ci-matrix.png" alt="Matriks Cross-Impact">
-    <figcaption>Gambar 30. Tampilan "Matriks" pada Cross-Impact.</figcaption>
+    <figcaption>Gambar 31. Tampilan "Matriks" pada Cross-Impact.</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/28-ci-dialog.png" alt="Dialog Pengaruh antar driving force">
-    <figcaption>Gambar 31. Dialog "Pengaruh antar driving force".</figcaption>
+    <figcaption>Gambar 32. Dialog "Pengaruh antar driving force".</figcaption>
   </figure>
   <figure class="shot">
     <img src="screenshots/38-ci-network.png" alt="Tampilan Network Graph Cross-Impact">
-    <figcaption>Gambar 32. Tampilan "Network Graph" dengan panah berwarna menurut arah pengaruh.</figcaption>
+    <figcaption>Gambar 33. Tampilan "Network Graph" dengan panah berwarna menurut arah pengaruh.</figcaption>
   </figure>
 
   <h2>13.2 Causal Loops</h2>
@@ -782,7 +791,7 @@
 
   <figure class="shot">
     <img src="screenshots/29-ci-loops.png" alt="Panel Causal Loops">
-    <figcaption>Gambar 33. Panel "Causal Loops" dengan jenis Penguat dan Penyeimbang.</figcaption>
+    <figcaption>Gambar 34. Panel "Causal Loops" dengan jenis Penguat dan Penyeimbang.</figcaption>
   </figure>
 
   <h2>13.3 Ringkasan pengaruh (Metode Vester)</h2>
@@ -799,12 +808,12 @@
 
   <figure class="shot">
     <img src="screenshots/30-ci-vester.png" alt="Ringkasan Pengaruh per Driving Force">
-    <figcaption>Gambar 34. "Ringkasan Pengaruh per Driving Force" dengan peran Vester.</figcaption>
+    <figcaption>Gambar 35. "Ringkasan Pengaruh per Driving Force" dengan peran Vester.</figcaption>
   </figure>
 
   <dl class="pattern">
     <dt>Hubungan dengan tahap lain</dt>
-    <dd>Skor cross-impact dipakai oleh lapisan "Cross-Impact" di radar, oleh propagasi pada Simulasi What-if, dan oleh usulan sumbu di Scenarios yang menghindari dua sumbu yang saling memengaruhi kuat.</dd>
+    <dd>Skor cross-impact dipakai oleh lapisan "Cross-Impact" di radar, oleh propagasi pada Simulasi What-if, dan dan sebagai bahan pertimbangan saat tim memilih dua critical uncertainty di Scenario Planning.</dd>
     <dt>Siapa yang berwenang</dt>
     <dd>Semua peran dapat melihat. Mengisi skor dan catatan tersedia bagi Developer, Super Admin, dan Admin.</dd>
   </dl>
@@ -832,7 +841,7 @@
 
   <figure class="shot tall">
     <img src="screenshots/37-knowledge-graph.png" alt="Signal Knowledge Graph">
-    <figcaption>Gambar 35. "Signal Knowledge Graph" dengan driving force sebagai hub dan sinyal sebagai satelit bukti.</figcaption>
+    <figcaption>Gambar 36. "Signal Knowledge Graph" dengan driving force sebagai hub dan sinyal sebagai satelit bukti.</figcaption>
   </figure>
 
   <dl class="pattern">
@@ -845,53 +854,151 @@
 
 <!-- ===================== BAB 15 ===================== -->
 <section class="chapter">
-  <h1><span class="chap">Bab 15</span>Scenarios</h1>
+  <h1><span class="chap">Bab 15</span>Scenario Planning: Latihan Sembilan Langkah</h1>
   <dl class="pattern">
     <dt>Tujuan</dt>
-    <dd>Menyusun beberapa masa depan yang mungkin terjadi dari dua ketidakpastian terbesar, lalu menuliskan narasi, implikasi, dan indikator awal untuk masing-masing.</dd>
+    <dd>Menjawab satu pertanyaan strategis (key focal issue) secara runtut: dari driving force yang relevan, dua ketidakpastian paling kritis, empat skenario masa depan, sampai respons strategis dan indikator yang memberi tahu skenario mana yang mulai terjadi.</dd>
     <dt>Apa yang dilihat pengguna</dt>
-    <dd>Halaman "Scenarios" berbadge "Matriks 2×2". Sisi kiri adalah "Daftar skenario" dengan tombol "Skenario baru". Sisi kanan menampilkan detail skenario yang dipilih.</dd>
+    <dd>Menu "Scenario Planning" membuka "Latihan scenario planning" dengan tombol "Latihan baru". Setiap kartu latihan menampilkan nama, status (misalnya "Aktif"), pertanyaan fokus, dan tahun target.</dd>
   </dl>
 
-  <h2>15.1 Membuat skenario</h2>
-  <p>Dialog "Skenario baru" meminta pengguna memilih dua driving force APPROVED sebagai sumbu, lalu memberi nama kedua kutubnya. Aplikasi menawarkan <strong>usulan sumbu</strong> dengan keterangan "Usulan sumbu: impact × uncertainty tertinggi, beda dimensi, dan tidak saling memengaruhi kuat". Usulan diambil dari force dengan hasil kali dampak dan ketidakpastian tertinggi, berbeda dimensi, dan skor cross-impact yang rendah di kedua arah. Kolom yang diisi: "Nama skenario", "Pertanyaan fokus", "Sumbu A (horizontal)", "Sumbu B (vertikal)", serta "Kutub rendah A", "Kutub tinggi A", "Kutub rendah B", dan "Kutub tinggi B". Bila kedua sumbu saling memengaruhi kuat, aplikasi memperingatkan karena sumbu skenario sebaiknya independen.</p>
-
   <figure class="shot">
-    <img src="screenshots/31-sc-new.png" alt="Dialog Skenario baru">
-    <figcaption>Gambar 36. Dialog "Skenario baru" dengan usulan sumbu otomatis.</figcaption>
+    <img src="screenshots/45-sp-index.png" alt="Daftar latihan scenario planning">
+    <figcaption>Gambar 37. Daftar latihan scenario planning.</figcaption>
   </figure>
 
-  <h2>15.2 Matriks dan narasi</h2>
-  <p>Detail skenario menampilkan nama, pertanyaan fokus, kedua sumbu beserta kutubnya, dan badge penulis narasi: nama mesin AI beserta modelnya, atau "Kerangka tanpa AI". Tombol <strong>"Buat narasi"</strong> (menjadi "Buat ulang narasi" setelah terisi) menyusun empat kuadran sekaligus. Dengan mesin AI aktif, narasi ditulis dari sinyal berstatus Accepted yang tertaut ke kedua sumbu; setiap sumbu harus memiliki minimal satu sinyal tersebut. Tanpa mesin AI, aplikasi membuat kerangka template yang dilengkapi tim secara manual. Proses berjalan di latar belakang dan halaman boleh ditinggalkan.</p>
-  <p>Bagian "Matriks skenario 2×2" menata empat kuadran menurut kutub rendah dan tinggi kedua sumbu. Setiap <strong>kartu kuadran</strong> memuat judul, narasi, "Implikasi", dan "Indikator awal". Kutipan bertanda [S1], [S2], dan seterusnya dapat diklik untuk membuka kutipan asli, judul sumber, penerbit, dan alamatnya. Tombol "Sunting" membuka panel "Sunting kuadran" dengan kolom "Judul", "Narasi", "Implikasi", dan "Indikator awal (satu per baris)". Kuadran yang sudah disunting ditandai "Diedit analis", dan pembuatan ulang akan meminta konfirmasi sebelum menimpanya. Panel "Bukti ({n} sinyal)" di bawah matriks mendaftar sinyal yang dirujuk narasi.</p>
+  <h2>15.1 Sembilan langkah dan tujuh gerbang</h2>
+  <p>Setiap latihan mengikuti sembilan langkah metode. Di beberapa titik ada <strong>gerbang persetujuan</strong> (G1–G7): tim menyepakati hasil sebuah langkah sebelum langkah berikutnya dibuka. Gerbang tidak dapat dilewati, dan setiap persetujuan, penolakan, serta pembatalan dicatat bersama nama dan waktunya.</p>
+  <table>
+    <thead><tr><th style="width:6%">No.</th><th style="width:26%">Langkah</th><th>Isi</th><th style="width:18%">Gerbang</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>Key Focal Issue</td><td>Pertanyaan strategis, tujuan, dan tahun target latihan.</td><td>G1 · focal issue dikonfirmasi</td></tr>
+      <tr><td class="c">2</td><td>Driving Forces</td><td>Driving force dari pustaka organisasi yang memengaruhi focal issue.</td><td>G2 · daftar disepakati</td></tr>
+      <tr><td class="c">3</td><td>Critical Uncertainties</td><td>Skor dampak dan ketidakpastian, lalu dua driving force paling kritis.</td><td>G3 · skor; G4 · dua uncertainty</td></tr>
+      <tr><td class="c">4</td><td>Scenario Framework</td><td>Dua sumbu dengan dua kutub masing-masing, membentuk matriks 2×2.</td><td>G5 · kerangka</td></tr>
+      <tr><td class="c">5</td><td>Develop Scenarios</td><td>Kondisi yang berlaku di tiap skenario.</td><td>—</td></tr>
+      <tr><td class="c">6</td><td>Narratives Imagination</td><td>Cerita masa depan untuk tiap skenario.</td><td>G6 · narasi</td></tr>
+      <tr><td class="c">7</td><td>Challenges &amp; Opportunities</td><td>Peluang dan tantangan di tiap skenario.</td><td>—</td></tr>
+      <tr><td class="c">8</td><td>Strategic Response</td><td>Respons strategis untuk peluang dan tantangan.</td><td>G7 · respons</td></tr>
+      <tr><td class="c">9</td><td>Early Warning Signal</td><td>Indikator yang menunjukkan skenario mana yang mulai terjadi.</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.2 Membuat latihan dan Langkah 1</h2>
+  <p>Tombol "Latihan baru" membuka dialog berisi "Nama latihan", "Pertanyaan fokus (key focal issue)", "Tujuan", dan "Tahun target". Keterangan tambahan seperti cakupan geografis, industri, unit pemilik, pemilik latihan, latar belakang, dan sasaran dapat dilengkapi kemudian lewat tombol "Ubah". Bila dialog ditutup sebelum disimpan, aplikasi meminta konfirmasi agar isian tidak hilang.</p>
+  <p>Tombol "Minta tinjauan pertanyaan fokus AI" meminta AI mengkritik rumusan pertanyaan dan mengusulkan versi yang lebih tajam. Usulan itu tetap tersimpan setelah halaman dimuat ulang, tetapi tidak pernah menggantikan pertanyaan secara otomatis. Focal issue dikunci dengan konfirmasi G1 beserta alasannya.</p>
+
+  <h2>15.3 Ruang kerja latihan</h2>
+  <p>Halaman latihan adalah pusat kendali. Di kanan tampil panel "Sembilan langkah" dengan status tiap langkah ("Selesai", "Sedang dikerjakan", "Terbuka"), kartu "Langkah berikutnya", dan kartu "Gerbang terakhir". Di bawahnya tersedia tautan ke "Bandingkan empat skenario", "Masa depan pilihan &amp; backcasting", dan "Laporan (cetak / PDF)", daftar "Peserta", serta "Riwayat keputusan" untuk semua gerbang G1–G7.</p>
 
   <figure class="shot tall">
-    <img src="screenshots/32-sc-detail.png" alt="Detail skenario dengan matriks 2x2">
-    <figcaption>Gambar 37. Detail skenario dengan "Matriks skenario 2×2".</figcaption>
-  </figure>
-  <figure class="shot">
-    <img src="screenshots/33-sc-edit.png" alt="Panel Sunting kuadran">
-    <figcaption>Gambar 38. Panel "Sunting kuadran".</figcaption>
+    <img src="screenshots/46-sp-workspace.png" alt="Ruang kerja latihan dengan panel sembilan langkah">
+    <figcaption>Gambar 38. Ruang kerja latihan: focal issue, panel "Sembilan langkah", dan peringatan perubahan di hulu.</figcaption>
   </figure>
 
-  <h2>15.3 Aturan penjagaan</h2>
-  <ul>
-    <li>Narasi AI yang mengutip bukti di luar daftar akan dibersihkan; bila ada kuadran tanpa kutipan sah, seluruh hasil ditolak dan narasi lama dipertahankan.</li>
-    <li>Pembuatan narasi ganda dicegah dengan pesan "Narasi skenario ini sedang dibuat. Tunggu sampai selesai."</li>
-    <li>Skenario hanya dapat diubah, dihapus, atau dibuat ulang narasinya oleh pembuatnya atau oleh Admin, Super Admin, dan Developer.</li>
-    <li>Bila driving force yang menjadi sumbu dihapus, skenario tetap tersimpan dan sumbunya ditandai "(Dihapus)".</li>
-    <li>Tombol "Hapus" menghapus skenario beserta keempat kuadrannya setelah konfirmasi.</li>
-  </ul>
-  <div class="callout warn">
-    <span class="label">Catatan jujur</span>
-    <p>Sistem menyimpan status skenario sebagai Draft atau Final, tetapi status ini <strong>belum ditampilkan maupun dapat diubah di layar</strong>.</p>
+  <div class="callout">
+    <span class="label">Penanda perubahan di hulu</span>
+    <p>Bila sesuatu di langkah awal berubah setelah langkah berikutnya dikerjakan, misalnya sumbu skenario diganti, aplikasi menampilkan kotak "Ada perubahan di langkah sebelumnya" beserta alasan dan kuadran yang terdampak. Persetujuan yang bergantung pada hal itu ditarik kembali. Tidak ada data yang dihapus: tim meninjau lalu menekan "Sudah ditinjau, pertahankan" atau memperbaikinya.</p>
   </div>
+
+  <h2>15.4 Langkah 2: driving force latihan</h2>
+  <p>Halaman "Driving force latihan" menampilkan driving force yang disertakan beserta lingkungan, dimensi, jumlah sinyal pendukung, catatan pengaruhnya terhadap focal issue, dan tombol "Diskusi" untuk komentar. Tombol "Tambah dari pustaka" mengambil driving force dari pustaka organisasi. Panel "Cakupan kategori" menghitung jumlah driving force per dimensi dan menandai kategori yang masih kosong, sehingga tim dapat melihat sisi lingkungan yang belum dipertimbangkan. Asisten "Minta usulan driving force AI" mengusulkan kandidat dari sinyal yang sudah diterima. Daftar dikunci dengan "Kesepakatan daftar (G2)".</p>
+
+  <figure class="shot">
+    <img src="screenshots/47-sp-driving-forces.png" alt="Langkah 2 driving force latihan">
+    <figcaption>Gambar 39. Langkah 2: driving force latihan dan cakupan kategori.</figcaption>
+  </figure>
+
+  <h2>15.5 Langkah 3: skor dan critical uncertainties</h2>
+  <p>Setiap peserta memberi "Skor saya" untuk dampak dan ketidakpastian. Koordinator kemudian menetapkan skor "Kesepakatan" yang dipakai di matriks. Bila driving force sudah pernah dinilai di pustaka, nilainya dapat disalin dengan "Pakai nilai library" lalu ditinjau. Label seperti "Kandidat critical uncertainty", "Kandidat predetermined", dan "Dampak rendah" membantu membaca posisi tiap item. "Matriks uncertainty × impact" menampilkan semuanya dengan nomor sesuai daftar.</p>
+  <p>Pemilihan dua critical uncertainty tetap merupakan keputusan tim, bukan otomatis skor tertinggi. Skor disepakati di G3, dan kedua uncertainty disetujui di G4. Mengubah angka skor setelah disepakati membatalkan kesepakatan, sedangkan mengubah alasan tidak.</p>
+
+  <figure class="shot">
+    <img src="screenshots/48-sp-assessment.png" alt="Langkah 3 skor dan matriks uncertainty impact">
+    <figcaption>Gambar 40. Langkah 3: skor peserta, skor kesepakatan, dan matriks.</figcaption>
+  </figure>
+
+  <h2>15.6 Langkah 4: kerangka skenario</h2>
+  <p>Dua critical uncertainty menjadi sumbu A dan B, masing-masing dengan dua kutub, misalnya "Slow ↔ Fast" dan "Unfavorable ↔ Favorable". Empat kuadran awalnya bernama "{kutub A} · {kutub B}" sampai tim menggantinya dengan nama yang lebih bermakna. Aplikasi memeriksa bahwa kedua kutub satu sumbu berbeda dan nama kuadran tidak kembar. Asisten AI dapat mengusulkan nama kutub dan kuadran sekaligus mengkritik kutub yang kurang tajam. Persetujuan G5 mengunci kutub dan nama kuadran; tombol "Buka kembali" mengembalikannya ke draf.</p>
+
+  <figure class="shot">
+    <img src="screenshots/49-sp-framework.png" alt="Langkah 4 kerangka skenario 2x2">
+    <figcaption>Gambar 41. Langkah 4: kerangka 2×2 dengan dua sumbu dan empat kuadran.</figcaption>
+  </figure>
+
+  <h2>15.7 Langkah 5: kondisi tiap skenario</h2>
+  <p>Setiap kuadran membutuhkan minimal dua kondisi. Kondisi yang menjelaskan sumbu ditandai "Kutub sumbu", sedangkan kondisi lain menjelaskan perilaku atau asumsi. Panel "Kondisi yang mirip" menandai kondisi di kuadran berbeda yang sebagian besar katanya sama, agar keempat skenario benar-benar berbeda. Panel "Elemen predetermined" menampilkan hal berdampak tinggi yang hampir pasti dan berlaku di keempat skenario. Asisten "Minta draf kondisi AI" menyusun draf yang ditinjau satu per satu.</p>
+
+  <figure class="shot">
+    <img src="screenshots/50-sp-conditions.png" alt="Langkah 5 kondisi tiap kuadran">
+    <figcaption>Gambar 42. Langkah 5: kondisi per kuadran.</figcaption>
+  </figure>
+
+  <h2>15.8 Langkah 6: narasi</h2>
+  <p>Tombol "Buat narasi" menulis cerita keempat skenario dari sinyal berstatus Accepted yang tertaut ke sumbu dan kondisi. Nama mesin AI dan modelnya tampil di atas matriks. Narasi hanya boleh mengutip sinyal pada panel "Bukti"; kutipan di luar daftar dibuang. Setiap pernyataan diberi tipe fakta, analisis, atau asumsi. Tim dapat menyunting tiap kuadran, lalu meninjau dan menyetujuinya di G6.</p>
+  <p>Panel "Riwayat narasi" menyimpan teks lama secara otomatis setiap kali narasi disunting atau dibuat ulang, sehingga tidak ada versi yang hilang. Teks yang sedang diketik juga tidak terhapus walaupun data halaman diperbarui di latar belakang.</p>
+
+  <figure class="shot">
+    <img src="screenshots/51-sp-narratives.png" alt="Langkah 6 narasi skenario">
+    <figcaption>Gambar 43. Langkah 6: narasi tiap kuadran, bukti, dan riwayat narasi.</figcaption>
+  </figure>
+
+  <h2>15.9 Langkah 7: peluang dan tantangan</h2>
+  <p>Setiap kuadran membutuhkan minimal satu peluang dan satu tantangan. Setiap item dapat dikaitkan dengan driving force dan kondisi penyebabnya, sehingga terlihat dari mana ia berasal. Asisten "Minta draf peluang dan tantangan AI" menyusun draf dan menandai item yang terlalu umum, yaitu yang berlaku di semua skenario.</p>
+
+  <figure class="shot">
+    <img src="screenshots/52-sp-implications.png" alt="Langkah 7 peluang dan tantangan">
+    <figcaption>Gambar 44. Langkah 7: peluang dan tantangan per kuadran.</figcaption>
+  </figure>
+
+  <h2>15.10 Langkah 8: respons strategis</h2>
+  <p>Setiap respons dinilai kecocokannya di keempat kuadran ("Cocok", "Belum dinilai", dan seterusnya). Daftar diurutkan dari respons yang cocok di paling banyak kuadran. Respons yang cocok di tiga kuadran atau lebih ditandai <strong>Robust</strong>; yang cocok di sebagian kuadran ditandai <strong>Kondisional</strong>. Respons dapat dibuat bergantung pada kondisi tertentu, dan setiap respons berstatus "Usulan", "Disetujui", atau "Ditolak". Persetujuan respons adalah gerbang G7. Asisten "Minta usulan respons AI" mengusulkan respons yang tetap harus disetujui tim.</p>
+
+  <figure class="shot">
+    <img src="screenshots/53-sp-responses.png" alt="Langkah 8 respons strategis">
+    <figcaption>Gambar 45. Langkah 8: respons strategis dengan kecocokan per kuadran.</figcaption>
+  </figure>
+
+  <h2>15.11 Langkah 9: indikator peringatan dini dan pemantauan</h2>
+  <p>Indikator yang baik bergerak ke arah berbeda di skenario yang berbeda. Setiap indikator mencatat arah yang diharapkan di tiap kuadran (naik, turun, atau stabil), metrik, frekuensi, dan penanggung jawab. Aplikasi mengingatkan bila belum ada indikator yang membedakan kedua kutub sumbu A maupun sumbu B, atau bila sebuah indikator belum memiliki penanggung jawab.</p>
+  <ul>
+    <li><strong>Observasi.</strong> Tombol "Catat observasi" menyimpan nilai dan arah terbaru sebuah indikator.</li>
+    <li><strong>Ambang otomatis.</strong> Untuk indikator berangka, ambang dirumuskan sebagai operator dan nilai, misalnya "lebih dari 5". Server menghitung sendiri apakah sebuah observasi melewati ambang. Bila terlewati, tercatat satu kejadian dan respons strategis terkait ditandai untuk ditinjau. Menghapus observasi menutup kejadian tersebut.</li>
+    <li><strong>Sumber eksternal.</strong> Indikator dapat dihubungkan ke data World Bank. Tombol "Ambil data" mengambil seri terbaru sebagai observasi usulan yang kemudian dikonfirmasi analis.</li>
+    <li><strong>Pencocokan sinyal.</strong> "Cocokkan sinyal baru dengan AI" mengusulkan sinyal baru yang relevan dengan sebuah indikator sebagai observasi.</li>
+  </ul>
+  <p>Panel <strong>"Skenario yang menguat"</strong> merangkum setiap skenario sebagai "Paling sesuai", "Melemah", atau "Belum jelas", dengan hitungan indikator yang sesuai, berlawanan, dan belum jelas, beserta alasannya per indikator. Panel ini berlabel "Hitungan, bukan probabilitas": yang dihitung adalah arah observasi terbaru setiap indikator dalam dua belas bulan terakhir, bukan peluang terjadinya skenario.</p>
+
+  <figure class="shot tall">
+    <img src="screenshots/54-sp-indicators.png" alt="Langkah 9 indikator dan skenario yang menguat">
+    <figcaption>Gambar 46. Langkah 9: skenario yang menguat, indikator, dan observasi dari World Bank.</figcaption>
+  </figure>
+
+  <h2>15.12 Perbandingan, masa depan pilihan, dan laporan</h2>
+  <ul>
+    <li><strong>"Bandingkan empat skenario"</strong> menampilkan keempat masa depan berdampingan: ringkasan, kondisi, peluang, tantangan, dan indikator yang sudah diterima. Baris "Konsistensi" memeriksa aturan metode dan mencatat tinjauan tim per kuadran.</li>
+    <li><strong>"Masa depan pilihan &amp; backcasting"</strong>: tim memilih skenario yang ingin diupayakan beserta alasannya, lalu menyusun milestone mundur dari tahun target ke sekarang. Setiap milestone dapat dikaitkan dengan indikator. Skenario lain tetap dipantau lewat early warning.</li>
+    <li><strong>"Laporan (cetak / PDF)"</strong> menyusun seluruh latihan, dari focal issue sampai indikator, menjadi satu halaman yang siap dicetak atau disimpan sebagai PDF.</li>
+  </ul>
+
+  <figure class="shot">
+    <img src="screenshots/55-sp-compare.png" alt="Perbandingan empat skenario">
+    <figcaption>Gambar 47. "Perbandingan empat skenario" dengan baris konsistensi.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="screenshots/56-sp-backcasting.png" alt="Masa depan pilihan dan backcasting">
+    <figcaption>Gambar 48. Masa depan pilihan dan jalur mundur (backcasting).</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="screenshots/57-sp-report.png" alt="Laporan latihan siap cetak">
+    <figcaption>Gambar 49. Laporan latihan siap cetak.</figcaption>
+  </figure>
 
   <dl class="pattern">
     <dt>Hubungan dengan tahap lain</dt>
-    <dd>Skenario memakai skor Rating of Urgency dan Cross-Impact untuk mengusulkan sumbu, dan memakai sinyal Accepted dari Signal Ingestion sebagai bukti narasi.</dd>
+    <dd>Latihan mengambil driving force dan sinyal dari pustaka organisasi (Bab 4–9). Skor latihan disimpan terpisah dari penilaian pustaka. Laporan Dashboard, Prioritizing, Registered List, dan Foresight Radar dapat dipersempit ke satu Key Focal Issue untuk menampilkan hasil latihan.</dd>
     <dt>Siapa yang berwenang</dt>
-    <dd>Semua peran dapat membaca. Membuat dan menyunting tersedia bagi Developer, Super Admin, dan Admin, dengan aturan kepemilikan di atas.</dd>
+    <dd>Semua peran dapat membuka latihan. Membuat latihan, mengisi langkah, dan menyetujui gerbang tersedia bagi Developer, Super Admin, dan Admin. Peserta yang ditambahkan ke latihan dapat memberi skor sendiri di Langkah 3. Latihan hanya terlihat di organisasinya sendiri.</dd>
   </dl>
 </section>
 
@@ -908,7 +1015,7 @@
     </div>
     <div class="box">
       <h4>Bantuan kecerdasan buatan</h4>
-      <p>AI hanya dipakai di dua titik: mengusulkan sinyal kandidat dari dokumen yang ditempel, dan menulis narasi empat kuadran skenario. Di kedua titik itu, hasil AI selalu diikat ke bukti dan selalu dapat ditinjau atau disunting manusia.</p>
+      <p>AI dipakai untuk mengekstrak sinyal kandidat dari dokumen, menulis narasi skenario, dan sebagai asisten pada setiap langkah Scenario Planning (lihat 16.4). Hasil AI selalu berupa <strong>usulan</strong>: diikat ke bukti bila menyangkut fakta, dan selalu harus diterima, diubah, atau ditolak oleh manusia sebelum dipakai.</p>
     </div>
   </div>
 
@@ -917,11 +1024,12 @@
     <li><strong>Kutipan verbatim.</strong> Setiap sinyal usulan harus membawa kutipan yang ditemukan kata per kata di dokumen sumber. Kutipan yang tidak ditemukan dibuang, dan sinyal dengan kutipan bermasalah tidak dapat diterima.</li>
     <li><strong>Sidik jari dokumen.</strong> Setiap dokumen diberi sidik jari digital sehingga perubahan isi di kemudian hari dapat dideteksi.</li>
     <li><strong>Asal-usul tercatat.</strong> Setiap sinyal dan narasi menyimpan mesin yang menghasilkannya beserta modelnya. Badge seperti "Aturan" atau nama penyedia tampil di layar, dan "Asal tidak tercatat" menandai data lama.</li>
-    <li><strong>Peralihan aman.</strong> Bila mesin AI gagal, aplikasi beralih ke aturan kata kunci atau kerangka template dan menyampaikan alasannya, alih-alih berhenti.</li>
+    <li><strong>Kegagalan yang jelas.</strong> Bila layanan AI sibuk atau gagal, aplikasi menampilkan alasannya dan tombol untuk mencoba lagi. Pekerjaan manual tetap dapat dilanjutkan tanpa AI, dan proses AI yang macet dipulihkan sendiri oleh sistem.</li>
+    <li><strong>Riwayat panggilan AI.</strong> Setiap panggilan AI dicatat: untuk apa, penyedia dan model yang dipakai, serta versi instruksinya. Dengan begitu setiap usulan dapat ditelusuri asalnya.</li>
   </ul>
 
   <h2>16.3 Halaman "Mesin AI &amp; Reasoning"</h2>
-  <p>Melalui menu "Settings", setiap pengguna dapat memilih mesin AI yang dipakai untuk pekerjaannya. Panel pengantar menjelaskan bahwa mesin yang dipilih mengekstrak sinyal dari dokumen dan menulis narasi skenario, bahwa kredensial disimpan terenkripsi, dan menampilkan "Mesin aktif saat ini". Bila tidak ada yang diaktifkan, tampil "Default Sistem (.env)", yang berarti mesin bawaan server yang dipakai.</p>
+  <p>Kunci AI dapat diatur di dua tingkat. Admin organisasi dapat memasang <strong>kunci organisasi</strong> di halaman "Organisasi &amp; Workspace" sehingga semua anggota langsung dapat memakai AI. Selain itu, melalui menu "Settings", setiap pengguna dapat memasang <strong>kunci pribadi</strong> dan memilih mesin AI untuk pekerjaannya sendiri. Panel pengantar menjelaskan bahwa mesin yang dipilih mengekstrak sinyal dari dokumen dan menulis narasi skenario, bahwa kredensial disimpan terenkripsi, dan menampilkan "Mesin aktif saat ini". Bila tidak ada yang diaktifkan, tampil "Default Sistem (.env)", yang berarti mesin bawaan server yang dipakai.</p>
   <p>Bagian "Pilihan Penyedia Model AI" dengan catatan "Tepat 1 mesin aktif per pengguna" menampilkan empat kartu penyedia:</p>
   <table>
     <thead><tr><th>Kartu</th><th>Keterangan</th></tr></thead>
@@ -936,13 +1044,30 @@
 
   <figure class="shot tall">
     <img src="screenshots/39-settings-ai.png" alt="Halaman Mesin AI dan Reasoning">
-    <figcaption>Gambar 39. Halaman "Mesin AI &amp; Reasoning" dengan empat kartu penyedia.</figcaption>
+    <figcaption>Gambar 50. Halaman "Mesin AI &amp; Reasoning" dengan empat kartu penyedia.</figcaption>
   </figure>
 
   <div class="callout">
     <span class="label">Catatan</span>
-    <p>Pilihan mesin AI berlaku per pengguna, bukan per organisasi. Dua analis di organisasi yang sama boleh memakai mesin berbeda; badge pada Signal Ingestion dan Scenarios selalu menunjukkan mesin mana yang sedang dipakai.</p>
+    <p>Kunci pribadi seorang pengguna didahulukan; bila tidak ada, kunci organisasi yang dipakai. Dua analis di organisasi yang sama boleh memakai mesin berbeda; badge pada Signal Ingestion dan narasi Scenario Planning selalu menunjukkan mesin mana yang sedang dipakai.</p>
   </div>
+
+  <h2>16.4 Asisten AI di Scenario Planning</h2>
+  <p>Setiap langkah Scenario Planning memiliki tombol asisten dengan ikon robot, misalnya "Minta tinjauan pertanyaan fokus AI" atau "Minta usulan respons AI". Asisten bekerja di latar belakang. Status "sedang bekerja" diperbarui seketika di layar tanpa perlu memuat ulang halaman, dan selama proses berjalan tombol yang sama tidak dapat ditekan dua kali.</p>
+  <table>
+    <thead><tr><th style="width:8%">Langkah</th><th style="width:32%">Asisten</th><th>Hasilnya</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>Tinjauan pertanyaan fokus</td><td>Kritik dan usulan rumusan key focal issue yang lebih tajam.</td></tr>
+      <tr><td class="c">2</td><td>Usulan driving force</td><td>Kandidat driving force dari sinyal diterima yang belum dipakai latihan.</td></tr>
+      <tr><td class="c">3</td><td>Saran skor</td><td>Usulan skor dampak dan ketidakpastian beserta alasannya.</td></tr>
+      <tr><td class="c">4</td><td>Nama kutub dan kuadran</td><td>Usulan nama kedua kutub tiap sumbu dan nama empat skenario, disertai kritik kutub.</td></tr>
+      <tr><td class="c">5</td><td>Draf kondisi</td><td>Kondisi yang berlaku di tiap kuadran.</td></tr>
+      <tr><td class="c">6</td><td>Narasi</td><td>Cerita tiap skenario yang hanya boleh mengutip sinyal pada daftar bukti, dengan pernyataan bertipe fakta, analisis, atau asumsi.</td></tr>
+      <tr><td class="c">7</td><td>Draf peluang dan tantangan</td><td>Peluang dan tantangan per kuadran, dengan pemeriksaan item yang terlalu umum.</td></tr>
+      <tr><td class="c">8</td><td>Usulan respons</td><td>Respons strategis beserta kecocokannya di tiap kuadran.</td></tr>
+      <tr><td class="c">9</td><td>Usulan indikator dan pencocokan sinyal</td><td>Indikator peringatan dini, serta usulan observasi dari sinyal baru yang cocok dengan indikator.</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <!-- ===================== BAB 17 ===================== -->
@@ -950,7 +1075,7 @@
   <h1><span class="chap">Bab 17</span>Ruang Kerja, Anggota, dan Peran</h1>
 
   <h2>17.1 Satu organisasi, satu ruang kerja</h2>
-  <p>Setiap organisasi bekerja di ruang kerjanya sendiri. Dokumen sumber, sinyal, driving force, penilaian dan riwayatnya, skor cross-impact, skenario, pengaturan AI per pengguna, dan undangan anggota semuanya terpisah per organisasi. Daftar rujukan seperti dimensi, horizon, prioritas, dan jenis status aksi dipakai bersama oleh semua organisasi. Nama ruang kerja selalu tampil di header, di menu pengguna, dan di profil.</p>
+  <p>Setiap organisasi bekerja di ruang kerjanya sendiri. Dokumen sumber, sinyal, driving force, penilaian dan riwayatnya, skor cross-impact, skenario, pengaturan AI per pengguna, dan undangan anggota semuanya terpisah per organisasi. Dimensi dan lingkungan juga milik masing-masing organisasi (Bab 5.1). Daftar rujukan seperti horizon, prioritas, dan jenis status aksi dipakai bersama oleh semua organisasi. Nama ruang kerja selalu tampil di header, di menu pengguna, dan di profil.</p>
   <p>Kebijakan dasarnya adalah <strong>satu akun untuk satu organisasi</strong>. Akun yang sudah terdaftar di organisasi lain tidak dapat diundang. Akun tanpa organisasi tidak dapat masuk, kecuali akun pengelola sistem. Pendaftaran mandiri dari halaman masuk dimatikan secara bawaan; anggota baru masuk melalui undangan.</p>
 
   <h2>17.2 "Organisasi &amp; Workspace"</h2>
@@ -958,16 +1083,16 @@
 
   <figure class="shot">
     <img src="screenshots/40-settings-org.png" alt="Halaman Organisasi dan Workspace">
-    <figcaption>Gambar 40. Halaman "Organisasi &amp; Workspace".</figcaption>
+    <figcaption>Gambar 51. Halaman "Organisasi &amp; Workspace".</figcaption>
   </figure>
 
   <h2>17.3 "Anggota &amp; Undangan Tim"</h2>
   <p>Halaman "Kelola Anggota &amp; Undangan Tim" menampilkan "Daftar Anggota Aktif" dengan badge "Kapasitas: N / M", kotak "Cari nama atau email...", dan kolom "Pengguna", "Peran Akses", "Tanggal Bergabung". Baris milik sendiri ditandai "Anda" dan tidak memiliki tindakan. Menu tindakan pada anggota lain berisi "Ubah Peran" ("Jadikan Admin" atau "Jadikan BOD (Viewer)") dan "Keluarkan dari Tim".</p>
-  <p>Tombol "Undang Anggota Baru" membuka dialog "Undang Anggota Tim Baru" dengan "Alamat Surel (Email)", "Nama Lengkap (Opsional)", dan "Peran Akses" (Admin sebagai "Admin Workspace" atau Board of Directors sebagai "Read-Only &amp; Review"). Tombol "Kirim Undangan &amp; Buat Akun" membuat akun seketika dengan kata sandi sementara yang ditampilkan sekali kepada pengundang. <strong>Belum ada email undangan yang dikirim</strong>; pengundang menyampaikan kata sandi sementara secara langsung. Undangan ditolak bila kapasitas penuh atau alamat sudah terdaftar di organisasi lain.</p>
+  <p>Tombol "Undang Anggota Baru" membuka dialog "Undang Anggota Tim Baru" dengan "Alamat Surel (Email)", "Nama Lengkap (Opsional)", dan "Peran Akses" (Admin sebagai "Admin Workspace" atau Board of Directors sebagai "Read-Only &amp; Review"). Aplikasi mengirim email "Undangan bergabung dengan {organisasi} di Foresight Radar" berisi tombol "Terima Undangan". Tautannya hanya dapat dipakai sekali dan memiliki batas waktu; penerima menyusun kata sandinya sendiri saat menerima. Undangan yang belum diterima dapat dibatalkan. Undangan ditolak bila kapasitas penuh atau alamat sudah terdaftar di organisasi lain.</p>
 
   <figure class="shot">
     <img src="screenshots/41-settings-members.png" alt="Halaman Anggota dan Undangan Tim">
-    <figcaption>Gambar 41. Halaman "Anggota &amp; Undangan Tim".</figcaption>
+    <figcaption>Gambar 52. Halaman "Anggota &amp; Undangan Tim".</figcaption>
   </figure>
 
   <h2>17.4 "Profil &amp; Akun"</h2>
@@ -975,7 +1100,7 @@
 
   <figure class="shot">
     <img src="screenshots/36-profile.png" alt="Halaman Profil dan Akun">
-    <figcaption>Gambar 42. Halaman "Profil &amp; Akun".</figcaption>
+    <figcaption>Gambar 53. Halaman "Profil &amp; Akun".</figcaption>
   </figure>
 
   <h2>17.5 Empat peran dan kewenangannya</h2>
@@ -988,16 +1113,17 @@
       <tr><th>Approval: "Show", "Take out", "Reopen"</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td></tr>
       <tr><th>Prioritizing, Registered List (termasuk ekspor), Foresight Radar, Knowledge Graph</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td></tr>
       <tr><th>Cross-Impact: mengisi skor</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c view">lihat saja</td></tr>
-      <tr><th>Scenarios: membuat dan menyunting</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c view">lihat saja</td></tr>
-      <tr><th>Settings: Mesin AI, Organisasi, Anggota, Profil</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td></tr>
+      <tr><th>Scenario Planning: membuat latihan, mengisi langkah, dan menyetujui gate</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c view">lihat saja</td></tr>
+      <tr><th>Settings: Mesin AI pribadi dan Profil</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td></tr>
+      <tr><th>Settings: Organisasi, Dimensi, Anggota dan undangan</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c ok">✔</td><td class="c view">lihat saja</td></tr>
       <tr><th>Halaman User Management lama (lewat alamat langsung)</th><td class="c ok">✔</td><td class="c ok">✔</td><td class="c no">—</td><td class="c no">—</td></tr>
     </tbody>
   </table>
   <p>Developer dan Super Admin memiliki hak penuh. Perbedaannya, Super Admin tidak dapat mengelola akun Developer. Admin menjalankan seluruh alur kerja tetapi tidak mengelola pengguna lintas organisasi. Board of Directors membaca semua laporan dan memberi persetujuan, tetapi tidak mengisi tahap penilaian. Hanya pengguna berperan Admin yang dapat ditunjuk sebagai "Personal In Charge".</p>
 
-  <div class="callout warn">
-    <span class="label">Catatan jujur</span>
-    <p>Dua hal perlu diketahui pengelola. Pertama, halaman User Management lama tidak lagi ada di menu, tetapi masih dapat dibuka lewat alamat langsung oleh Developer dan Super Admin, dan halaman itu menampilkan pengguna dari semua organisasi. Kedua, halaman "Organisasi &amp; Workspace" dan "Anggota &amp; Undangan Tim" saat ini <strong>belum membatasi peran</strong>: setiap anggota yang sudah masuk, termasuk Board of Directors, dapat mengundang, mengubah peran, mengeluarkan anggota, dan mengubah profil organisasi. Keduanya tercatat sebagai pengembangan berikutnya di Bab 19.</p>
+  <div class="callout">
+    <span class="label">Catatan</span>
+    <p>Mengubah profil organisasi, dimensi, kunci AI organisasi, serta mengundang, mengubah peran, dan mengeluarkan anggota hanya dapat dilakukan oleh peran yang berwenang mengelola organisasi. Board of Directors dapat membuka halaman-halaman tersebut tetapi tidak dapat mengubahnya. Akun operator platform tidak dapat diturunkan perannya atau dikeluarkan oleh Admin organisasi.</p>
   </div>
 </section>
 
@@ -1007,25 +1133,26 @@
   <p>Bab ini merangkai seluruh fitur dalam satu cerita fiktif bertema industri otomotif, sejalan dengan data contoh di aplikasi. Semua nama dan angka hanyalah ilustrasi.</p>
 
   <h3>Langkah 1 — Sebuah artikel masuk</h3>
-  <p>Seorang analis membaca artikel tentang rencana pemerintah menaikkan syarat kandungan lokal untuk baterai kendaraan listrik mulai 2028. Ia membuka "Signal Ingestion", memilih tab "Ingest Source Document / URL", mengisi judul dan penerbit, menempelkan teks artikel ke "Raw Content / Document Text", lalu menekan "Ingest &amp; Extract Signals". Widget "Ekstraksi Sinyal" menunjukkan "AI sedang membaca dokumen &amp; mengekstrak sinyal...". Dua menit kemudian lonceng "Notifikasi" mencatat "Ekstraksi Selesai" dengan tiga kandidat sinyal.</p>
+  <p>Seorang analis membaca artikel tentang rencana pemerintah menaikkan syarat kandungan lokal untuk baterai kendaraan listrik mulai 2028. Ia membuka "Signal Ingestion", memilih tab "Masukkan dokumen / URL sumber", mengisi judul dan penerbit, menempelkan teks artikel ke "Isi dokumen", lalu menekan "Simpan &amp; ekstrak sinyal". Widget "Ekstraksi Sinyal" menunjukkan bahwa AI sedang membaca dokumen. Dua menit kemudian lonceng "Notifikasi" mencatat "Ekstraksi Selesai" dengan tiga kandidat sinyal.</p>
 
   <h3>Langkah 2 — Meninjau bukti</h3>
-  <p>Di "Candidate Review Queue", analis menekan "Inspect" pada sinyal pertama. Kutipan "syarat kandungan lokal sel baterai dinaikkan bertahap hingga 60 persen pada 2028" berstatus "Kutipan terverifikasi", keyakinan 88%, dimensi Regulation, horizon Mid Term. Analis menekan "Accept as New DF", menamainya "Battery TKDN Rule", menulis deskripsi singkat, dan menekan "Confirm Acceptance". Sinyal kedua yang membahas investasi pabrik sel ia tautkan ke driving force "Invest xEV Technology" lewat "Link to DF". Sinyal ketiga ia tolak dengan "Reject" karena hanya opini kolumnis.</p>
+  <p>Di "Antrean review sinyal kandidat", analis menekan "Rincian" pada sinyal pertama. Kutipan "syarat kandungan lokal sel baterai dinaikkan bertahap hingga 60 persen pada 2028" berstatus "Kutipan terverifikasi", keyakinan 88%, dimensi Legislative, horizon Mid Term. Analis menekan "Terima sebagai DF baru", menamainya "Battery TKDN Rule", menulis deskripsi singkat, dan menekan "Terima". Sinyal kedua yang membahas investasi pabrik sel ia tautkan ke driving force "Invest xEV Technology" lewat "Tautkan ke DF". Sinyal ketiga ia tolak dengan "Tolak" karena hanya opini kolumnis.</p>
 
   <h3>Langkah 3 — Driving force baru dan tahap penilaian</h3>
   <p>Di "Driving Force", "Battery TKDN Rule" tampil dengan kolom "Signals" bertuliskan "1 sinyal" dan "Pipeline Stage" bertuliskan "Step 2/5: Time Horizon". Analis menekan "Lanjut ke Time Horizon", memilih Mid Term, lalu menekan "Set". Di "Rating of Urgency" ia memberi Impact 8 dan Uncertainty 7; prioritas otomatis menjadi High. Di "Status of Action" ia memilih Monitoring dengan alasan "Menunggu draf peraturan final, dampak ke pemasok sel perlu dipetakan". Entri ini masuk ke "Riwayat status".</p>
 
   <h3>Langkah 4 — Persetujuan</h3>
-  <p>Seorang anggota Board of Directors membuka "Approval Items", membaca ringkasan, dan menekan "Show". Status berubah menjadi APPROVED dan tanggal persetujuan tercatat. Sejak saat itu "Battery TKDN Rule" muncul di "Prioritizing" sebagai gelembung merah di kuadran kanan atas, di "Registered List" pada baris dimensi Regulation, dan di "Foresight Radar" sebagai titik merah pada irisan Regulation di cincin Mid Term. Knowledge Graph menunjukkan hub baru dengan satu sinyal satelit dan satu dokumen sumber.</p>
+  <p>Seorang anggota Board of Directors membuka "Approval Items", membaca ringkasan, dan menekan "Show". Status berubah menjadi APPROVED dan tanggal persetujuan tercatat. Sejak saat itu "Battery TKDN Rule" muncul di "Prioritizing" sebagai gelembung merah di kuadran kanan atas, di "Registered List" pada baris dimensi Legislative, dan di "Foresight Radar" sebagai titik merah pada irisan Legislative di cincin Mid Term. Knowledge Graph menunjukkan hub baru dengan satu sinyal satelit dan satu dokumen sumber.</p>
 
   <h3>Langkah 5 — Menilai saling pengaruh</h3>
   <p>Di "Cross-Impact", analis menilai bahwa "Battery TKDN Rule" sangat memperkuat (+3) "Invest xEV Technology" dan menekan (−2) "A segment low prices". Panel "Ringkasan Pengaruh per Driving Force" menempatkannya sebagai Pendorong. Tampilan "Network Graph" memperlihatkan panah hijau tebal ke arah investasi dan panah merah ke arah harga murah. Di Dashboard, tab "Simulasi What-if" dengan "Propagasi Aktif" menunjukkan bahwa mengubah statusnya menjadi Decided Plan akan menurunkan ketidakpastian "Invest xEV Technology" dan menaikkan Resilience Index beberapa poin.</p>
 
-  <h3>Langkah 6 — Menyusun skenario</h3>
-  <p>Analis membuka "Scenarios" dan menekan "Skenario baru". Usulan sumbu menawarkan "Invest xEV Technology × Import Regulation". Ia menamai skenario "Rantai pasok EV 2030", menulis pertanyaan fokus "Bagaimana rantai pasok kendaraan listrik memengaruhi strategi kita hingga 2030?", dan menamai kutub-kutubnya: investasi lambat atau agresif, impor longgar atau ketat. Setelah "Buat narasi", empat kuadran terisi dengan kutipan [S1] dan [S2] yang merujuk sinyal yang diterima pada Langkah 2. Ia menyunting satu kuadran untuk menambah indikator awal, dan kuadran itu bertanda "Diedit analis".</p>
+  <h3>Langkah 6 — Latihan scenario planning</h3>
+  <p>Tim strategi membuka "Scenario Planning" dan membuat latihan "Elektrifikasi Kendaraan 2030" dengan pertanyaan fokus tentang elektrifikasi kendaraan roda empat di Indonesia pada 2030. Mereka menyertakan lima driving force dari pustaka, termasuk "TKDN Regulation", lalu menyepakati daftar di G2. Setiap peserta memberi skor; skor kesepakatan menempatkan regulasi dan perkembangan teknologi baterai di kanan atas matriks, dan tim memilih keduanya sebagai critical uncertainty (G3 dan G4).</p>
+  <p>Kerangka 2×2 dengan sumbu "Slow ↔ Fast" dan "Unfavorable ↔ Favorable" disetujui di G5. Keempat kuadran diberi nama FAVOUR, DICHOTOMY, STAGNATION, dan CHALLENGING. Tim menulis tiga kondisi per kuadran, narasi tiap skenario, peluang seperti "Introduce all xEV (HEV, PHEV, BEV, FCEV) tech" di FAVOUR, serta enam respons strategis; "Secure USP for each xEV model" cocok di FAVOUR dan STAGNATION. Di Langkah 9 mereka memasang indikator seperti penerbitan insentif untuk semua model xEV, pertumbuhan adopsi xEV, dan perkembangan ekosistem, ditambah inflasi dari World Bank. Panel "Skenario yang menguat" kemudian menunjukkan skenario mana yang paling sesuai dengan data terbaru.</p>
 
   <h3>Langkah 7 — Siklus berikutnya</h3>
-  <p>Enam bulan kemudian peraturan terbit. Analis memperbarui "Status of Action" menjadi Decided Plan dengan alasan baru; riwayat menyimpan kedua entri. Dashboard menampilkan postur yang membaik di "Mengapa skor ini?". Setahun kemudian, setelah program selesai, pimpinan menekan "Take out" dan item berpindah ke "Closed Items". Bila kelak peraturan direvisi, tombol "Reopen" mengembalikannya ke tahap penilaian dengan justifikasi yang tercatat.</p>
+  <p>Enam bulan kemudian peraturan terbit. Observasi baru di indikator latihan menggeser panel "Skenario yang menguat", dan bila sebuah ambang terlewati, respons strategis terkait ditandai untuk ditinjau. Analis memperbarui "Status of Action" menjadi Decided Plan dengan alasan baru; riwayat menyimpan kedua entri. Dashboard menampilkan postur yang membaik di "Mengapa skor ini?". Setahun kemudian, setelah program selesai, pimpinan menekan "Take out" dan item berpindah ke "Closed Items". Bila kelak peraturan direvisi, tombol "Reopen" mengembalikannya ke tahap penilaian dengan justifikasi yang tercatat.</p>
 </section>
 
 <!-- ===================== BAB 19 ===================== -->
@@ -1036,20 +1163,17 @@
     <thead><tr><th style="width:32%">Pengembangan</th><th>Kondisi saat ini</th><th style="width:30%">Nilai yang diharapkan</th></tr></thead>
     <tbody>
       <tr><th>Tombol Reject untuk driving force</th><td>Status REJECTED dikenal sistem, tetapi belum ada tombolnya di Approval Items.</td><td>Alur persetujuan yang lengkap: setujui, tolak, atau tutup.</td></tr>
-      <tr><th>Status skenario di layar</th><td>Draft atau Final tersimpan tetapi tidak tampil dan tidak dapat diubah.</td><td>Pembaca tahu skenario mana yang sudah disepakati.</td></tr>
-      <tr><th>Penarikan isi URL dan unggah berkas</th><td>Teks harus ditempel; URL hanya rujukan.</td><td>Ingest lebih cepat untuk artikel daring dan dokumen PDF.</td></tr>
-      <tr><th>Email undangan dan tautan aktivasi</th><td>Akun dibuat langsung dengan kata sandi sementara yang ditampilkan sekali.</td><td>Onboarding anggota yang lebih aman dan rapi.</td></tr>
-      <tr><th>Pembatasan peran di halaman Organisasi dan Anggota</th><td>Setiap anggota yang masuk dapat mengubah organisasi dan anggota.</td><td>Hanya Admin ke atas yang mengelola ruang kerja.</td></tr>
+      <tr><th>Penarikan isi URL dan unggah berkas</th><td>Teks dokumen harus ditempel; URL hanya disimpan sebagai rujukan.</td><td>Ingest lebih cepat untuk artikel daring dan dokumen PDF.</td></tr>
       <tr><th>Terjemahan isi halaman</th><td>Pilihan ID/EN hanya mengubah menu dan kerangka layar.</td><td>Pengalaman dwibahasa yang utuh.</td></tr>
-      <tr><th>Rubrik skor standar dan penilaian multi-asesor</th><td>Skor 1–10 diisi satu orang tanpa rubrik baku di layar.</td><td>Penilaian lebih konsisten antar analis dan dapat dirata-ratakan.</td></tr>
-      <tr><th>Halaman riwayat penilaian</th><td>Riwayat tersimpan dan hanya dipakai grafik Dashboard.</td><td>Menelusuri bagaimana penilaian satu item berubah dari waktu ke waktu.</td></tr>
-      <tr><th>Implikasi strategis dan keterlacakan aksi/OKR</th><td>Status aksi berhenti pada Monitoring atau Decided Plan.</td><td>Menghubungkan foresight ke inisiatif, pemilik, dan target terukur.</td></tr>
-      <tr><th>Propagasi What-if lebih dari satu langkah</th><td>Efek riak hanya menjalar ke force yang langsung terhubung.</td><td>Simulasi sistemik yang mengikuti seluruh rantai pengaruh.</td></tr>
-      <tr><th>Pengelompokan algoritmik</th><td>Tersedia hanya sebagai alat uji di baris perintah untuk pengembang, bukan di aplikasi.</td><td>Menemukan kelompok driving force serupa secara otomatis saat data sudah cukup banyak.</td></tr>
-      <tr><th>Notifikasi lintas perangkat</th><td>Riwayat notifikasi tersimpan per browser.</td><td>Notifikasi mengikuti akun, bukan perangkat.</td></tr>
+      <tr><th>Penilaian multi-asesor di pustaka</th><td>Penilaian bersama dengan skor kesepakatan sudah tersedia di latihan Scenario Planning; penilaian pustaka (Rating of Urgency) masih diisi satu orang.</td><td>Skor pustaka yang konsisten antar analis.</td></tr>
+      <tr><th>Halaman riwayat penilaian</th><td>Riwayat penilaian tersimpan dan dipakai grafik Dashboard.</td><td>Menelusuri bagaimana penilaian satu item berubah dari waktu ke waktu.</td></tr>
+      <tr><th>Keterlacakan ke OKR dan inisiatif</th><td>Respons strategis, masa depan pilihan, dan milestone backcasting sudah tersedia di latihan.</td><td>Menghubungkan respons ke inisiatif, pemilik, dan target terukur di luar latihan.</td></tr>
+      <tr><th>Propagasi What-if lebih dari satu langkah</th><td>Efek riak hanya menjalar ke driving force yang langsung terhubung.</td><td>Simulasi sistemik yang mengikuti seluruh rantai pengaruh.</td></tr>
+      <tr><th>Pengelompokan algoritmik</th><td>Tersedia hanya sebagai alat uji di baris perintah untuk pengembang.</td><td>Menemukan kelompok driving force serupa secara otomatis saat data sudah cukup banyak.</td></tr>
+      <tr><th>Konektor data eksternal tambahan</th><td>Konektor pertama yang tersedia adalah World Bank.</td><td>Indikator yang terisi otomatis dari lebih banyak sumber data.</td></tr>
     </tbody>
   </table>
-  <p>Urutan pengerjaan yang masuk akal adalah menutup celah tata kelola lebih dulu (pembatasan peran, email undangan, tombol Reject), lalu memperkaya ingest dan penilaian, dan terakhir memperdalam simulasi serta keterlacakan aksi.</p>
+  <p>Butir-butir yang sebelumnya tercantum di bab ini dan kini sudah tersedia antara lain: status persetujuan skenario (kini gerbang G1–G7), email undangan dengan tautan sekali pakai, pembatasan peran di halaman Organisasi dan Anggota, penilaian multi-asesor di latihan, serta implikasi dan respons strategis.</p>
 </section>
 
 <!-- ===================== BAB 20 ===================== -->
@@ -1063,7 +1187,7 @@
   <dl class="gloss">
     <dt>Sinyal (Signal)</dt><dd>Bukti kecil adanya perubahan, berupa kutipan dari dokumen sumber, yang menunggu keputusan analis.</dd>
     <dt>Driving Force</dt><dd>Faktor pendorong perubahan yang sudah didefinisikan dan menjadi objek penilaian.</dd>
-    <dt>Dimensi</dt><dd>Kategori lingkungan tempat driving force berada: Economy, Ecology, Regulation, Technology (Macro) dan Substitute, Supplier, Customer, Competitor (Mezzo).</dd>
+    <dt>Dimensi</dt><dd>Kategori lingkungan tempat driving force berada. Taksonomi bawaan: Political, Economic, Social, Technology, Ecology, Legislative (Macro) dan Consumer, Supply Chain, Competitor, New Entrant, Substitute (Mezzo); dapat disesuaikan per organisasi.</dd>
     <dt>Time Horizon</dt><dd>Perkiraan kapan dampak terasa: Short Term (kurang dari satu tahun), Mid Term (satu sampai tiga tahun), Long Term (lebih dari tiga tahun).</dd>
     <dt>Impact</dt><dd>Skor 1–10 untuk besarnya dampak terhadap organisasi.</dd>
     <dt>Uncertainty</dt><dd>Skor 1–10 untuk ketidakpastian arah dan waktu perubahan.</dd>
@@ -1078,7 +1202,14 @@
     <dt>Growth Index dan Resilience Index</dt><dd>Dua skor 0–100 berbasis aturan yang merangkum penangkapan peluang dan mitigasi risiko.</dd>
     <dt>Postur Kesiapan Strategis</dt><dd>Kesimpulan dari kedua indeks: Agile &amp; Resilient, Defensive Prepared, Growth-Aggressive (Exposed), atau Vulnerable (Needs Attention).</dd>
     <dt>Ruang kerja (Workspace)</dt><dd>Ruang data milik satu organisasi; satu akun hanya menjadi anggota satu ruang kerja.</dd>
-    <dt>Mesin AI</dt><dd>Penyedia kecerdasan buatan yang dipilih pengguna untuk ekstraksi sinyal dan narasi skenario; bila tidak dipilih, mesin bawaan server yang dipakai.</dd>
+    <dt>Mesin AI</dt><dd>Penyedia kecerdasan buatan untuk ekstraksi sinyal, narasi, dan asisten Scenario Planning; memakai kunci pribadi pengguna atau kunci organisasi.</dd>
+    <dt>Key Focal Issue</dt><dd>Pertanyaan strategis yang dijawab oleh satu latihan scenario planning, dengan tujuan dan tahun target.</dd>
+    <dt>Critical Uncertainty</dt><dd>Driving force berdampak tinggi dan paling tidak pasti; dua di antaranya menjadi sumbu kerangka skenario.</dd>
+    <dt>Gerbang (G1–G7)</dt><dd>Titik persetujuan tim di dalam latihan; langkah berikutnya terbuka setelah gerbang disetujui.</dd>
+    <dt>Elemen predetermined</dt><dd>Hal berdampak tinggi yang hampir pasti terjadi dan berlaku di keempat skenario.</dd>
+    <dt>Robust</dt><dd>Respons strategis yang cocok di tiga skenario atau lebih.</dd>
+    <dt>Early warning signal</dt><dd>Indikator yang arahnya berbeda di tiap skenario, sehingga observasinya menunjukkan skenario mana yang menguat.</dd>
+    <dt>Backcasting</dt><dd>Menyusun milestone mundur dari masa depan pilihan ke hari ini.</dd>
   </dl>
 </section>
 

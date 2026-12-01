@@ -12,6 +12,11 @@ return [
         'visualization' => (int) env('RATE_LIMIT_VISUALIZATION_PER_MINUTE', 60),
     ],
 
+    // Seconds before the second and the third attempt of an AI job after a transient provider failure
+    // (RetriesTransientLlmFailures). Production keeps 30 and 60; only the isolated browser E2E stack
+    // shortens them, so its failure path does not wait 90 s.
+    'ai_retry_delays' => array_map('intval', explode(',', (string) env('AI_RETRY_DELAYS', '30,60'))),
+
     // Server-Sent Events with the AI job statuses (AiStatusStream). Each open stream holds a PHP-FPM
     // worker (pm.max_children = 20 in docker/php/zz-docker.conf), so streams are short and capped;
     // above the cap the page polls instead.

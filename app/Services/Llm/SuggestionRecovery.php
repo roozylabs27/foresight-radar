@@ -42,6 +42,19 @@ class SuggestionRecovery
 
     public const MESSAGE = 'Proses AI terhenti tanpa hasil (pekerja antrean berhenti). Coba lagi.';
 
+    /**
+     * Clears a failed assist (status and error), so its old message stops showing. A queued, running
+     * or completed assist is left alone; the conditional update also loses to a job finishing now.
+     */
+    public function dismiss(ScenarioPlanningProject $project, string $kind): void
+    {
+        abort_unless(array_key_exists($kind, self::KINDS), 404);
+
+        ScenarioPlanningProject::whereKey($project->getKey())
+            ->where("{$kind}_suggestion_status", LlmJobStatus::FAILED->value)
+            ->update(["{$kind}_suggestion_status" => null, "{$kind}_suggestion_error" => null]);
+    }
+
     /** @return array<int, string> the kinds that were recovered */
     public function recover(ScenarioPlanningProject $project): array
     {

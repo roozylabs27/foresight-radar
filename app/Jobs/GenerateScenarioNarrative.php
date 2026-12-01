@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Enums\LlmJobStatus;
+use App\Jobs\Concerns\RetriesTransientLlmFailures;
 use App\Jobs\Middleware\RunInTenantContext;
 use App\Models\Scenario;
 use App\Services\ScenarioNarrativeService;
@@ -24,9 +25,7 @@ use Throwable;
  */
 class GenerateScenarioNarrative implements ShouldBeUnique, ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    public int $tries = 1;
+    use Dispatchable, InteractsWithQueue, Queueable, RetriesTransientLlmFailures, SerializesModels;
 
     public int $timeout;
 
@@ -59,7 +58,10 @@ class GenerateScenarioNarrative implements ShouldBeUnique, ShouldQueue
         $this->scenario->update(['generation_status' => LlmJobStatus::PROCESSING]);
 
         try {
-            $narratives->generate($this->scenario, $this->overwriteEdited, $this->userId);
+            $this->retryingTransientFailures(
+                fn () => $narratives->generate($this->scenario, $this->overwriteEdited, $this->userId),
+                fn () => $this->scenario->update(['generation_status' => LlmJobStatus::QUEUED]),
+            );
         } catch (ConflictHttpException $e) {
             $this->reject($e->getMessage());
         } catch (ValidationException $e) {

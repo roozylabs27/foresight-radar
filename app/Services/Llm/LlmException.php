@@ -30,6 +30,26 @@ class LlmException extends RuntimeException
         parent::__construct($message !== '' ? $message : $reason, 0, $previous);
     }
 
+    /**
+     * Whether the same call may succeed a little later: the provider was busy, slow or unreachable.
+     * A missing or rejected key, a refusal, an exhausted quota or an unusable answer stays as it is.
+     */
+    public function isTransient(): bool
+    {
+        if (in_array($this->reason, ['timeout', 'overloaded', 'rate_limited'], true)) {
+            return true;
+        }
+        if ($this->reason !== 'api_error') {
+            return false;
+        }
+        if ($this->status !== null) {
+            return $this->status >= 500;
+        }
+
+        // No HTTP answer at all: only a lost connection is worth another try (not, e.g., a refused address).
+        return str_contains(class_basename($this->getPrevious() ?? ''), 'Connection');
+    }
+
     public function userMessage(): string
     {
         return match ($this->reason) {

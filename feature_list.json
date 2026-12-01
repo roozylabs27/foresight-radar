@@ -978,6 +978,20 @@
         "Another organisation gets 404 on every step's pages and writes, on signal sources and on scoped report data, sees nothing in lists, and changes nothing"
       ],
       "verification_evidence": "2026-11-12: tests/Feature/Journeys/ForesightExerciseJourneyTest (177 assertions) and TenantIsolationJourneyTest (82 assertions) pass; no application change was needed. Full PHPUnit 622 passed (7,473 assertions, 585.30s)."
+    },
+    {
+      "id": "FEAT-070",
+      "name": "AI Job Retry, Failed-Assist Recovery and SSE for Extraction and External Fetch",
+      "description": "Queued AI jobs retry transient provider errors (timeout, overloaded, rate limited, 5xx, connection) up to 3 attempts with 30 s / 60 s delays; permanent errors fail at once. A failed assist shows its error, when it was requested, 'Coba lagi' and 'Tutup' (dismiss clears the failed status server-side). Signal extraction progress and World Bank fetch status follow Server-Sent Events with a polling fallback.",
+      "priority": "P2",
+      "status": "passing",
+      "acceptance_criteria": [
+        "A transient LLM error on a queued job releases it (30 s, then 60 s) and requeues the status; the last attempt, a permanent error, or the sync queue marks it failed",
+        "Dismiss is manage-scenario only, tenant-scoped (another organisation 404), unknown kind 404, and leaves a running assist untouched",
+        "The extraction stream shows only the user's own sources (or an admin's) in the organisation, ends when nothing is pending, and answers 503 when every slot is taken",
+        "The exercise status stream reports external indicator fetch statuses"
+      ],
+      "verification_evidence": "2026-11-30 (session 103, uncommitted): LlmExceptionTransientTest, AiTransientRetryTest, ExtractionStreamTest and AiStatusStreamTest 36 passed (73 assertions; not seen red first); full PHPUnit 784 passed (8,770 assertions, 611.64s); Larastan L5 on the changed files no errors; Pint OK; ESLint 0 warnings; npm run build OK. Local browser (:8085): the failed focal assist shows the error, the requested time, Coba lagi and Tutup; Tutup clears the status server-side; the exercise stream carries fetch statuses; the extraction stream sends status then end. Not browser-checked: a live provider retry and a pending extraction or fetch followed to completion."
     }
   ]
 }

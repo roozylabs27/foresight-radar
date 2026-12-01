@@ -413,6 +413,8 @@ class ScenarioPlanningProjectService
             'unreviewed_narratives' => $project->framework()->first()?->quadrants()->where('is_ai_generated', true)->where('review_status', 'draft')->count() ?? 0,
             'created_by' => $project->creator?->name,
             'updated_at' => $project->updated_at?->toISOString(),
+            // When each AI assist was last requested, shown with a failed assist (2026-11-30).
+            'ai_requested_at' => (object) ($project->suggestion_started_at ?? []),
         ];
     }
 

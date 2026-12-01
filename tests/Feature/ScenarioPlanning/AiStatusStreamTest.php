@@ -60,6 +60,8 @@ class AiStatusStreamTest extends TestCase
         $statuses = json_decode($match[1], true);
         $this->assertSame('processing', $statuses['focal']);
         $this->assertArrayHasKey('narrative', $statuses);
+        // World Bank fetches of the exercise's indicators are followed too (2026-11-30).
+        $this->assertSame([], $statuses['fetch']);
         $this->assertStringEndsWith("event: end\ndata: {}\n\n", $body);
     }
 

@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\StrategicResponsePrompt;
 use App\Services\Llm\StructuredLlmClient;
 use App\Support\Provenance;
@@ -74,6 +75,7 @@ class ResponseSuggestionService
             $response = $llm->generateStructured(StrategicResponsePrompt::request($framework, $offered, $existing));
         } catch (LlmException $e) {
             app(AiGenerationRecorder::class)->unsuccessful(AiGenerationRun::FAILED, 'strategic_responses', $llm, StrategicResponsePrompt::VERSION, $inputRefs, $e->getMessage(), $userId, $project->id);
+            LlmRetry::rethrowIfRetryable($e);
             $this->fail($project, $e->userMessage());
 
             return;

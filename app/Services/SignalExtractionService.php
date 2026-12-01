@@ -16,6 +16,7 @@ use App\Services\Llm\AiGenerationRecorder;
 use App\Services\Llm\LlmClientResolver;
 use App\Services\Llm\LlmException;
 use App\Services\Llm\LlmResponse;
+use App\Services\Llm\LlmRetry;
 use App\Services\Llm\Prompts\SignalExtractionPrompt;
 use App\Services\Llm\StructuredLlmClient;
 use App\Support\EvidenceVerifier;
@@ -223,6 +224,7 @@ class SignalExtractionService
             } catch (LlmException $e) {
                 app(AiGenerationRecorder::class)->unsuccessful(AiGenerationRun::FAILED, 'signal_extraction', $llm, SignalExtractionPrompt::VERSION, $refs, $e->reason, $source->created_by);
                 Log::warning('Signal extraction failed', ['reason' => $e->reason]);
+                LlmRetry::rethrowIfRetryable($e);
                 $this->failSource($source, $e->userMessage().' Sumber tersimpan tanpa sinyal. Coba lagi dari halaman Sinyal.');
 
                 return;
