@@ -25,6 +25,9 @@ class TenantLlmUsage extends Model
         'requests' => 'integer',
     ];
 
+    /**
+     * @return BelongsTo<Tenant, $this>
+     */
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);

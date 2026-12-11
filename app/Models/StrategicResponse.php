@@ -73,32 +73,51 @@ class StrategicResponse extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function approver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by');
     }
 
+    /**
+     * @return BelongsToMany<ScenarioImplication, $this>
+     */
     public function implications(): BelongsToMany
     {
         return $this->belongsToMany(ScenarioImplication::class, 'response_implications');
     }
 
-    /** Step 5 conditions this response relies on (roadmap R2.9). */
+    /**
+     * Step 5 conditions this response relies on (roadmap R2.9).
+     *
+     * @return BelongsToMany<ScenarioCondition, $this>
+     */
     public function conditions(): BelongsToMany
     {
         return $this->belongsToMany(ScenarioCondition::class, 'response_conditions');
     }
 
+    /**
+     * @return HasMany<ResponseScenario, $this>
+     */
     public function fits(): HasMany
     {
         return $this->hasMany(ResponseScenario::class);

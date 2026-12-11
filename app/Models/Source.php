@@ -63,11 +63,17 @@ class Source extends Model
         });
     }
 
+    /**
+     * @return HasMany<Signal, $this>
+     */
     public function signals(): HasMany
     {
         return $this->hasMany(Signal::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');

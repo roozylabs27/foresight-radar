@@ -43,11 +43,17 @@ class CrossImpact extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function source(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'source_driving_force_id');
     }
 
+    /**
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function target(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'target_driving_force_id');

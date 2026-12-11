@@ -23,11 +23,17 @@ class ActionReason extends Model
         'updated_at',
     ];
 
+    /**
+     * @return BelongsTo<DrivingForceRating, $this>
+     */
     public function driving_force_rating(): BelongsTo
     {
         return $this->belongsTo(DrivingForceRating::class, 'driving_force_rating_id');
     }
 
+    /**
+     * @return BelongsTo<StatusAction, $this>
+     */
     public function status_action(): BelongsTo
     {
         return $this->belongsTo(StatusAction::class, 'status_action_id');

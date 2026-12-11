@@ -67,11 +67,17 @@ class ScenarioNarrativeRevision extends Model
         ])->mapWithKeys(fn ($column) => [$column => $quadrant->getOriginal($column)])->all());
     }
 
+    /**
+     * @return BelongsTo<ScenarioQuadrant, $this>
+     */
     public function quadrant(): BelongsTo
     {
         return $this->belongsTo(ScenarioQuadrant::class, 'scenario_quadrant_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class)->withTrashed();

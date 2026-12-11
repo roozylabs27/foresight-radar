@@ -1,696 +1,1057 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Parameter \\#1 \\$user of class Illuminate\\\\Auth\\\\Events\\\\Verified constructor expects Illuminate\\\\Contracts\\\\Auth\\\\MustVerifyEmail, App\\\\Models\\\\User\\|null given\\.$#"
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Console/Commands/LlmComplianceReport.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Enums/DrivingForceStatus.php
+
+		-
+			message: '#^Parameter \#1 \$user of class Illuminate\\Auth\\Events\\Verified constructor expects Illuminate\\Contracts\\Auth\\MustVerifyEmail, App\\Models\\User\|null given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Http/Controllers/Auth/VerifyEmailController.php
 
 		-
-			message: "#^Parameter \\#1 \\$perPage of method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\Signal\\>\\:\\:paginate\\(\\) expects int\\|null, array\\|string\\|null given\\.$#"
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$display_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/DrivingForceController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>display_name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/DrivingForceController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Settings/TenantMemberController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Pagination\\AbstractPaginator\<int,App\\Models\\User\>\:\:through\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Settings/TenantMemberController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Controllers/Settings/TenantMemberController.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\User and ''hasAnyRole'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: app/Http/Controllers/SignalIngestionController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
 			count: 1
 			path: app/Http/Controllers/SignalIngestionController.php
 
 		-
-			message: "#^Parameter \\#2 \\$default of method Illuminate\\\\Http\\\\Request\\:\\:query\\(\\) expects array\\|string\\|null, int given\\.$#"
-			count: 1
-			path: app/Http/Controllers/SignalIngestionController.php
-
-		-
-			message: "#^Access to an undefined property Spatie\\\\Permission\\\\Models\\\\Role\\:\\:\\$display_name\\.$#"
+			message: '#^Access to an undefined property Spatie\\Permission\\Models\\Role\:\:\$display_name\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/UserController.php
 
 		-
-			message: "#^Ternary operator condition is always true\\.$#"
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Spatie\\Permission\\Models\\Role\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/UserController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Middleware/HandleInertiaRequests.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ApprovalItemsCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Call to function method_exists\(\) with App\\Models\\User and ''getAllPermissions'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Middleware/HandleInertiaRequests.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\User and ''hasAnyRole'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Middleware/HandleInertiaRequests.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: app/Http/Middleware/HandleInertiaRequests.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Middleware/HandleInertiaRequests.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\ApprovalItemsCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ApprovalItemsCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ApprovalItemsCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/ApprovalItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ApprovalItemsCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ApprovalItemsCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ApprovalItemsCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ApprovalItemsCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ApprovalItemsCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ApprovalItemsCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ApprovalItemsCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ApprovalItemsCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ApprovalItemsCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ApprovalItemsCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/ApprovalItemsCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$approved_at\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$approved_at\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$created_at\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$created_at\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$description\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$description\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$dimension\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$dimension\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$keyword\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$keyword\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$pic_user\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$pic_user\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$rating\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$rating\.$#'
+			identifier: property.notFound
 			count: 6
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$status\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$status\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ApprovalItemsResource\\:\\:\\$uuid\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ApprovalItemsResource\:\:\$uuid\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ApprovalItemsResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ClosedItemsCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ClosedItemsCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ClosedItemsCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ClosedItemsCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/ClosedItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ClosedItemsCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ClosedItemsCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ClosedItemsCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ClosedItemsCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ClosedItemsCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ClosedItemsCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ClosedItemsCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ClosedItemsCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ClosedItemsCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ClosedItemsCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/ClosedItemsCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$closed_at\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$closed_at\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$created_at\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$created_at\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$description\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$description\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$dimension\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$dimension\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$keyword\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$keyword\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$pic_user\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$pic_user\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$rating\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$rating\.$#'
+			identifier: property.notFound
 			count: 6
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$status\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$status\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ClosedItemsResource\\:\\:\\$uuid\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ClosedItemsResource\:\:\$uuid\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ClosedItemsResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/DrivingForceCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/DrivingForceCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$created_at\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$created_at\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$description\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$description\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$dimension\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$dimension\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$keyword\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$keyword\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$pic_user\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$pic_user\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$rating\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$rating\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$source_signal\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$source_signal\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$status\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$status\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$supporting_signals\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$supporting_signals\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:\\$uuid\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\DrivingForceResource\:\:\$uuid\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\DrivingForceResource\\:\\:relationLoaded\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\DrivingForceResource\:\:relationLoaded\(\)\.$#'
+			identifier: method.notFound
 			count: 3
 			path: app/Http/Resources/DrivingForceResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:\\$action_reasons\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ForesightRadarResource\:\:\$action_reasons\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:\\$driving_force\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ForesightRadarResource\:\:\$driving_force\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:\\$impact_analysis\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ForesightRadarResource\:\:\$impact_analysis\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:\\$priority\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ForesightRadarResource\:\:\$priority\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:\\$status_action\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ForesightRadarResource\:\:\$status_action\.$#'
+			identifier: property.notFound
 			count: 3
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:\\$time_horizon\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ForesightRadarResource\:\:\$time_horizon\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:\\$uncertainty_analysis\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\ForesightRadarResource\:\:\$uncertainty_analysis\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\ForesightRadarResource\\:\\:relationLoaded\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\ForesightRadarResource\:\:relationLoaded\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ForesightRadarResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\OverallStatusCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\OverallStatusCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/OverallStatusCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\OverallStatusCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\OverallStatusCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/OverallStatusCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\OverallStatusCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\OverallStatusCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/OverallStatusCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\OverallStatusCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\OverallStatusCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/OverallStatusCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\OverallStatusCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\OverallStatusCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/OverallStatusCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\OverallStatusCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\OverallStatusCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/OverallStatusCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\OverallStatusCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\OverallStatusCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/OverallStatusCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\OverallStatusResource\\:\\:\\$action_reasons\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\OverallStatusResource\:\:\$action_reasons\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/OverallStatusResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\OverallStatusResource\\:\\:\\$driving_force\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\OverallStatusResource\:\:\$driving_force\.$#'
+			identifier: property.notFound
 			count: 3
 			path: app/Http/Resources/OverallStatusResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\OverallStatusResource\\:\\:\\$priority_id\\.$#"
-			count: 3
-			path: app/Http/Resources/OverallStatusResource.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\OverallStatusResource\\:\\:\\$status_action\\.$#"
-			count: 2
-			path: app/Http/Resources/OverallStatusResource.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\OverallStatusResource\\:\\:\\$status_action_id\\.$#"
-			count: 2
-			path: app/Http/Resources/OverallStatusResource.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\OverallStatusResource\\:\\:\\$time_horizon_id\\.$#"
-			count: 3
-			path: app/Http/Resources/OverallStatusResource.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\OverallStatusResource\\:\\:\\$uuid\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\OverallStatusResource\:\:\$priority_id\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/OverallStatusResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:\\$action_reasons\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\OverallStatusResource\:\:\$status_action\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/OverallStatusResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OverallStatusResource\:\:\$status_action_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OverallStatusResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OverallStatusResource\:\:\$time_horizon_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OverallStatusResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OverallStatusResource\:\:\$uuid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OverallStatusResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PrioritizingResource\:\:\$action_reasons\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:\\$driving_force\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\PrioritizingResource\:\:\$driving_force\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:\\$impact_analysis\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\PrioritizingResource\:\:\$impact_analysis\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:\\$priority\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\PrioritizingResource\:\:\$priority\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:\\$status_action\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\PrioritizingResource\:\:\$status_action\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:\\$time_horizon\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\PrioritizingResource\:\:\$time_horizon\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:\\$uncertainty_analysis\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\PrioritizingResource\:\:\$uncertainty_analysis\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\PrioritizingResource\\:\\:relationLoaded\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\PrioritizingResource\:\:relationLoaded\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/PrioritizingResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\RatingUrgencyCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\RatingUrgencyCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\RatingUrgencyCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\RatingUrgencyCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/RatingUrgencyCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\RatingUrgencyCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\RatingUrgencyCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\RatingUrgencyCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\RatingUrgencyCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\RatingUrgencyCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\RatingUrgencyCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\RatingUrgencyCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\RatingUrgencyCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\RatingUrgencyCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\RatingUrgencyCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/RatingUrgencyCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\RatingUrgencyResource\\:\\:\\$description\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\RatingUrgencyResource\:\:\$description\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\RatingUrgencyResource\\:\\:\\$dimension\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\RatingUrgencyResource\:\:\$dimension\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/RatingUrgencyResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\RatingUrgencyResource\\:\\:\\$id\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\RatingUrgencyResource\:\:\$id\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\RatingUrgencyResource\\:\\:\\$keyword\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\RatingUrgencyResource\:\:\$keyword\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/RatingUrgencyResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\RatingUrgencyResource\\:\\:\\$rating\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\RatingUrgencyResource\:\:\$rating\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/RatingUrgencyResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\StatusActionCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\StatusActionCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/StatusActionCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\StatusActionCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\StatusActionCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/StatusActionCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\StatusActionCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\StatusActionCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/StatusActionCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\StatusActionCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\StatusActionCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/StatusActionCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\StatusActionCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\StatusActionCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/StatusActionCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\StatusActionCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\StatusActionCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/StatusActionCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\StatusActionCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\StatusActionCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/StatusActionCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\StatusActionResource\\:\\:\\$description\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\StatusActionResource\:\:\$description\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/StatusActionResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\StatusActionResource\\:\\:\\$dimension\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\StatusActionResource\:\:\$dimension\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/StatusActionResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\StatusActionResource\\:\\:\\$keyword\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\StatusActionResource\:\:\$keyword\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/StatusActionResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\StatusActionResource\\:\\:\\$rating\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\StatusActionResource\:\:\$rating\.$#'
+			identifier: property.notFound
 			count: 15
 			path: app/Http/Resources/StatusActionResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\TimeHorizonCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/StatusActionResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\TimeHorizonCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\TimeHorizonCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\TimeHorizonCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/TimeHorizonCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\TimeHorizonCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\TimeHorizonCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\TimeHorizonCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\TimeHorizonCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\TimeHorizonCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\TimeHorizonCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\TimeHorizonCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\TimeHorizonCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\TimeHorizonCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\TimeHorizonCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/TimeHorizonCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\TimeHorizonResource\\:\\:\\$description\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\TimeHorizonResource\:\:\$description\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\TimeHorizonResource\\:\\:\\$dimension\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\TimeHorizonResource\:\:\$dimension\.$#'
+			identifier: property.notFound
 			count: 2
 			path: app/Http/Resources/TimeHorizonResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\TimeHorizonResource\\:\\:\\$id\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\TimeHorizonResource\:\:\$id\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\TimeHorizonResource\\:\\:\\$keyword\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\TimeHorizonResource\:\:\$keyword\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/TimeHorizonResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\TimeHorizonResource\\:\\:\\$rating\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\TimeHorizonResource\:\:\$rating\.$#'
+			identifier: property.notFound
 			count: 4
 			path: app/Http/Resources/TimeHorizonResource.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\UserCollection\\:\\:currentPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\UserCollection\:\:currentPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/UserCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\UserCollection\\:\\:lastPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\UserCollection\:\:lastPage\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/UserCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\UserCollection\\:\\:nextPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\UserCollection\:\:nextPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/UserCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\UserCollection\\:\\:perPage\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\UserCollection\:\:perPage\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/UserCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\UserCollection\\:\\:previousPageUrl\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\UserCollection\:\:previousPageUrl\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/UserCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\UserCollection\\:\\:total\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\UserCollection\:\:total\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/UserCollection.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Http\\\\Resources\\\\UserCollection\\:\\:url\\(\\)\\.$#"
+			message: '#^Call to an undefined method App\\Http\\Resources\\UserCollection\:\:url\(\)\.$#'
+			identifier: method.notFound
 			count: 2
 			path: app/Http/Resources/UserCollection.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\UserResource\\:\\:\\$created_at\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$created_at\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/UserResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\UserResource\\:\\:\\$email\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$email\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/UserResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\UserResource\\:\\:\\$name\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$name\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Resources/UserResource.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\UserResource\\:\\:\\$roles\\.$#"
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$roles\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$uuid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/Scenario.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>tenant_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Providers/RouteServiceProvider.php
+
+		-
+			message: '#^Offset ''score'' on array\{source\: string, target\: string, score\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/CausalLoopService.php
+
+		-
+			message: '#^Offset ''source'' on array\{source\: string, target\: string, score\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/CausalLoopService.php
+
+		-
+			message: '#^Offset ''target'' on array\{source\: string, target\: string, score\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/CausalLoopService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>impact" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/CriticalUncertaintyService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>uncertainty" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/CriticalUncertaintyService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,string\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/EarlyWarningIndicatorService.php
+
+		-
+			message: '#^Parameter \#1 \$value of function collect contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/EarlyWarningIndicatorService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Extraction/LlmSignalExtractor.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
 			count: 2
-			path: app/Http/Resources/UserResource.php
+			path: app/Services/KnowledgeGraphService.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\UserResource\\:\\:\\$uuid\\.$#"
+			message: '#^Using nullsafe property access "\?\-\>model" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
 			count: 1
-			path: app/Http/Resources/UserResource.php
+			path: app/Services/Llm/AiGenerationRecorder.php
 
 		-
-			message: "#^Offset 'score' on array\\{source\\: string, target\\: string, score\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			message: '#^Using nullsafe property access "\?\-\>provider" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
 			count: 1
-			path: app/Services/CausalLoopService.php
+			path: app/Services/Llm/AiGenerationRecorder.php
 
 		-
-			message: "#^Offset 'source' on array\\{source\\: string, target\\: string, score\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			message: '#^Parameter \#1 \$setting of method App\\Services\\Llm\\LlmClientResolver\:\:createClientFromSetting\(\) expects App\\Models\\UserLlmSetting, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Services/CausalLoopService.php
+			path: app/Services/Llm/LlmClientResolver.php
 
 		-
-			message: "#^Offset 'target' on array\\{source\\: string, target\\: string, score\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			message: '#^Parameter \#1 \$array \(array\{non\-falsy\-string, non\-falsy\-string, non\-falsy\-string, non\-falsy\-string\}\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
+			identifier: arrayFilter.same
 			count: 1
-			path: app/Services/CausalLoopService.php
+			path: app/Services/Llm/Prompts/ForceAssessmentPrompt.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$created_at\\.$#"
+			message: '#^Using nullsafe property access "\?\-\>keyword" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Llm/Prompts/ScenarioNarrativePrompt.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Llm/Prompts/ScenarioNarrativePrompt.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Llm/Prompts/ScenarioNarrativePrompt.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>base_url" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Llm/UserLlmSettingService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>model" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Llm/UserLlmSettingService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>keyword" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/ProjectAssessmentService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>code" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
 			count: 1
 			path: app/Services/ReasoningEngineService.php
 
 		-
-			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\DrivingForceRating\\. Use \\-\\> instead\\.$#"
+			message: '#^Using nullsafe property access "\?\-\>color" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
 			count: 1
-			path: app/Services/ScenarioService.php
+			path: app/Services/ReasoningEngineService.php
 
 		-
-			message: "#^Offset 'force' on array\\{force\\: string, status_action\\?\\: string, impact\\?\\: int, uncertainty\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Services/ReasoningEngineService.php
+
+		-
+			message: '#^Method App\\Services\\ScenarioImplicationService\:\:similarAcrossQuadrants\(\) should return Illuminate\\Support\\Collection\<string, non\-empty\-array\<int, string\>\> but returns Illuminate\\Support\\Collection\<string, non\-empty\-list\<string\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/ScenarioImplicationService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>uuid" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/ScenarioPresenter.php
+
+		-
+			message: '#^Offset ''force'' on array\{force\: string, status_action\?\: string, impact\?\: int, uncertainty\?\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
 			count: 1
 			path: app/Services/ScenarioSimulationService.php
 
 		-
-			message: "#^Undefined variable\\: \\$this$#"
+			message: '#^Using nullsafe property access "\?\-\>keyword" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/ScenarioSimulationService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/ScenarioSimulationService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
 			count: 1
-			path: routes/console.php
+			path: app/Services/SignalExtractionService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>published_at" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/SignalMatchService.php

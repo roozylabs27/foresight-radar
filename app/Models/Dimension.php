@@ -42,11 +42,17 @@ class Dimension extends Model
         'archived_at' => 'datetime',
     ];
 
+    /**
+     * @return BelongsTo<Environment, $this>
+     */
     public function environment(): BelongsTo
     {
         return $this->belongsTo(Environment::class);
     }
 
+    /**
+     * @return HasMany<DrivingForce, $this>
+     */
     public function driving_forces(): HasMany
     {
         return $this->hasMany(DrivingForce::class);

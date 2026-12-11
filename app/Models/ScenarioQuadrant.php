@@ -61,41 +61,67 @@ class ScenarioQuadrant extends Model
         });
     }
 
-    /** Who last signed off the quadrant's consistency (roadmap R2.8). */
+    /**
+     * Who last signed off the quadrant's consistency (roadmap R2.8).
+     *
+     * @return BelongsTo<User, $this>
+     */
     public function consistencyReviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'consistency_reviewed_by');
     }
 
-    /** Signals this narrative cites, one row per citation (roadmap R2.7). */
+    /**
+     * Signals this narrative cites, one row per citation (roadmap R2.7).
+     *
+     * @return HasMany<ScenarioCitation, $this>
+     */
     public function citations(): HasMany
     {
         return $this->hasMany(ScenarioCitation::class)->orderBy('statement_index')->orderBy('id');
     }
 
-    /** Earlier versions of the narrative (audit U3). */
+    /**
+     * Earlier versions of the narrative (audit U3).
+     *
+     * @return HasMany<ScenarioNarrativeRevision, $this>
+     */
     public function revisions(): HasMany
     {
         return $this->hasMany(ScenarioNarrativeRevision::class);
     }
 
+    /**
+     * @return BelongsTo<Scenario, $this>
+     */
     public function scenario(): BelongsTo
     {
         return $this->belongsTo(Scenario::class);
     }
 
-    /** Step 5 conditions, in the team's order (roadmap R1.5). */
+    /**
+     * Step 5 conditions, in the team's order (roadmap R1.5).
+     *
+     * @return HasMany<ScenarioCondition, $this>
+     */
     public function conditions(): HasMany
     {
         return $this->hasMany(ScenarioCondition::class)->orderBy('sort_order')->orderBy('id');
     }
 
-    /** Step 7 opportunities and challenges (roadmap R1.7): by priority, then entry order. */
+    /**
+     * Step 7 opportunities and challenges (roadmap R1.7): by priority, then entry order.
+     *
+     * @return HasMany<ScenarioImplication, $this>
+     */
     public function implicationItems(): HasMany
     {
         return $this->hasMany(ScenarioImplication::class)->orderByRaw('priority IS NULL')->orderBy('priority')->orderBy('id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');

@@ -86,37 +86,59 @@ class Signal extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<Source, $this>
+     */
     public function source(): BelongsTo
     {
         return $this->belongsTo(Source::class);
     }
 
+    /**
+     * @return BelongsTo<Dimension, $this>
+     */
     public function dimension(): BelongsTo
     {
         return $this->belongsTo(Dimension::class);
     }
 
+    /**
+     * @return BelongsTo<TimeHorizon, $this>
+     */
     public function suggested_time_horizon(): BelongsTo
     {
         return $this->belongsTo(TimeHorizon::class, 'suggested_time_horizon_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
     }
 
+    /**
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function created_driving_force(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'created_driving_force_id');
     }
 
-    /** Existing driving force the extractor thinks this signal supports. */
+    /**
+     * Existing driving force the extractor thinks this signal supports.
+     *
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function suggested_driving_force(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'suggested_driving_force_id');
     }
 
+    /**
+     * @return BelongsToMany<DrivingForce, $this>
+     */
     public function driving_forces(): BelongsToMany
     {
         return $this->belongsToMany(DrivingForce::class, 'signal_driving_force')

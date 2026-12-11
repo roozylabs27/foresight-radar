@@ -72,16 +72,25 @@ class IndicatorObservation extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<EarlyWarningIndicator, $this>
+     */
     public function indicator(): BelongsTo
     {
         return $this->belongsTo(EarlyWarningIndicator::class, 'early_warning_indicator_id');
     }
 
+    /**
+     * @return BelongsTo<Signal, $this>
+     */
     public function signal(): BelongsTo
     {
         return $this->belongsTo(Signal::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function recorder(): BelongsTo
     {
         return $this->belongsTo(User::class, 'recorded_by')->withTrashed();

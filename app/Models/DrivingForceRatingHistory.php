@@ -37,11 +37,17 @@ class DrivingForceRatingHistory extends Model
         'uncertainty_analysis' => 'integer',
     ];
 
+    /**
+     * @return BelongsTo<DrivingForceRating, $this>
+     */
     public function rating(): BelongsTo
     {
         return $this->belongsTo(DrivingForceRating::class, 'driving_force_rating_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function changed_by_user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'changed_by');

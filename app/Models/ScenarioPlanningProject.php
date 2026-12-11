@@ -123,27 +123,43 @@ class ScenarioPlanningProject extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_user_id')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function confirmer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'confirmed_by')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
-    /** Step 2: the driving forces of this exercise (route binding scopes `{projectForce}` to it). */
+    /**
+     * Step 2: the driving forces of this exercise (route binding scopes `{projectForce}` to it).
+     *
+     * @return HasMany<ProjectDrivingForce, $this>
+     */
     public function projectForces(): HasMany
     {
         return $this->hasMany(ProjectDrivingForce::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function forcesConfirmer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'forces_confirmed_by')->withTrashed();
@@ -155,6 +171,9 @@ class ScenarioPlanningProject extends Model
         return $this->confirmed_at !== null;
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function scoresConfirmer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'scores_confirmed_by')->withTrashed();
@@ -172,13 +191,21 @@ class ScenarioPlanningProject extends Model
         return $this->scores_confirmed_at !== null;
     }
 
-    /** Step 3, second half: the critical uncertainties (route binding scopes `{uncertainty}` to it). */
+    /**
+     * Step 3, second half: the critical uncertainties (route binding scopes `{uncertainty}` to it).
+     *
+     * @return HasMany<CriticalUncertainty, $this>
+     */
     public function criticalUncertainties(): HasMany
     {
         return $this->hasMany(CriticalUncertainty::class, 'project_id');
     }
 
-    /** Same relation under the name scoped route binding derives from `{uncertainty}`. */
+    /**
+     * Same relation under the name scoped route binding derives from `{uncertainty}`.
+     *
+     * @return HasMany<CriticalUncertainty, $this>
+     */
     public function uncertainties(): HasMany
     {
         return $this->criticalUncertainties();
@@ -194,31 +221,51 @@ class ScenarioPlanningProject extends Model
      * Withdraw gate G4: approved uncertainties go back to proposed. Called whenever an upstream
      * gate (G1, G2, G3) is withdrawn, because the approval rested on it.
      */
-    /** Step 9 early warning indicators (roadmap R1.9); also the scoped binding of `{indicator}`. */
+    /**
+     * Step 9 early warning indicators (roadmap R1.9); also the scoped binding of `{indicator}`.
+     *
+     * @return HasMany<EarlyWarningIndicator, $this>
+     */
     public function indicators(): HasMany
     {
         return $this->hasMany(EarlyWarningIndicator::class, 'project_id');
     }
 
-    /** AI candidate forces of this exercise (roadmap R2.4). */
+    /**
+     * AI candidate forces of this exercise (roadmap R2.4).
+     *
+     * @return HasMany<ForceCandidate, $this>
+     */
     public function candidates(): HasMany
     {
         return $this->hasMany(ForceCandidate::class, 'project_id');
     }
 
-    /** Comments on the exercise's artefacts (roadmap R2.2). */
+    /**
+     * Comments on the exercise's artefacts (roadmap R2.2).
+     *
+     * @return HasMany<Comment, $this>
+     */
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class, 'project_id');
     }
 
-    /** Gate decisions, oldest first (roadmap R2.2). */
+    /**
+     * Gate decisions, oldest first (roadmap R2.2).
+     *
+     * @return HasMany<ProjectDecision, $this>
+     */
     public function decisions(): HasMany
     {
         return $this->hasMany(ProjectDecision::class, 'project_id');
     }
 
-    /** People taking part, with a role (roadmap R2.2). */
+    /**
+     * People taking part, with a role (roadmap R2.2).
+     *
+     * @return HasMany<ProjectParticipant, $this>
+     */
     public function participants(): HasMany
     {
         return $this->hasMany(ProjectParticipant::class, 'project_id');
@@ -248,31 +295,51 @@ class ScenarioPlanningProject extends Model
             || $this->participants()->where('user_id', $user->id)->whereIn('role', ProjectParticipant::CONTRIBUTING)->exists();
     }
 
-    /** Roadmap R4.1: the quadrant chosen as the preferred future. */
+    /**
+     * Roadmap R4.1: the quadrant chosen as the preferred future.
+     *
+     * @return BelongsTo<ScenarioQuadrant, $this>
+     */
     public function preferredQuadrant(): BelongsTo
     {
         return $this->belongsTo(ScenarioQuadrant::class, 'preferred_quadrant_id');
     }
 
-    /** Roadmap R4.1: the path back from the preferred future; also the scoped binding of `{milestone}`. */
+    /**
+     * Roadmap R4.1: the path back from the preferred future; also the scoped binding of `{milestone}`.
+     *
+     * @return HasMany<BackcastingMilestone, $this>
+     */
     public function milestones(): HasMany
     {
         return $this->hasMany(BackcastingMilestone::class, 'project_id');
     }
 
-    /** Step 8 strategic responses (roadmap R1.8). */
+    /**
+     * Step 8 strategic responses (roadmap R1.8).
+     *
+     * @return HasMany<StrategicResponse, $this>
+     */
     public function strategicResponses(): HasMany
     {
         return $this->hasMany(StrategicResponse::class, 'project_id');
     }
 
-    /** Alias for scoped route binding of `{response}`. */
+    /**
+     * Alias for scoped route binding of `{response}`.
+     *
+     * @return HasMany<StrategicResponse, $this>
+     */
     public function responses(): HasMany
     {
         return $this->strategicResponses();
     }
 
-    /** The exercise's 2x2 framework (step 4), once saved. */
+    /**
+     * The exercise's 2x2 framework (step 4), once saved.
+     *
+     * @return HasOne<Scenario, $this>
+     */
     public function framework(): HasOne
     {
         return $this->hasOne(Scenario::class, 'project_id');

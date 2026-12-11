@@ -62,36 +62,57 @@ class Tenant extends Model
         static::created(fn (Tenant $tenant) => DimensionTaxonomy::seedFor($tenant->id));
     }
 
+    /**
+     * @return HasMany<User, $this>
+     */
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
     }
 
+    /**
+     * @return HasMany<Source, $this>
+     */
     public function sources(): HasMany
     {
         return $this->hasMany(Source::class);
     }
 
+    /**
+     * @return HasMany<Signal, $this>
+     */
     public function signals(): HasMany
     {
         return $this->hasMany(Signal::class);
     }
 
+    /**
+     * @return HasMany<DrivingForce, $this>
+     */
     public function drivingForces(): HasMany
     {
         return $this->hasMany(DrivingForce::class);
     }
 
+    /**
+     * @return HasMany<Scenario, $this>
+     */
     public function scenarios(): HasMany
     {
         return $this->hasMany(Scenario::class);
     }
 
+    /**
+     * @return HasOne<TenantLlmSetting, $this>
+     */
     public function tenantLlmSetting(): HasOne
     {
         return $this->hasOne(TenantLlmSetting::class);
     }
 
+    /**
+     * @return HasMany<TenantInvitation, $this>
+     */
     public function invitations(): HasMany
     {
         return $this->hasMany(TenantInvitation::class);

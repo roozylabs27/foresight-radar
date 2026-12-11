@@ -64,16 +64,25 @@ class ForceAssessment extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function assessor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assessor_id')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function updater(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<ProjectDrivingForce, $this>
+     */
     public function projectForce(): BelongsTo
     {
         return $this->belongsTo(ProjectDrivingForce::class, 'project_driving_force_id');

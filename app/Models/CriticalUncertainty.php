@@ -63,17 +63,27 @@ class CriticalUncertainty extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
-    /** The exercise forces this uncertainty groups. */
+    /**
+     * The exercise forces this uncertainty groups.
+     *
+     * @return BelongsToMany<ProjectDrivingForce, $this>
+     */
     public function projectForces(): BelongsToMany
     {
         return $this->belongsToMany(ProjectDrivingForce::class, 'critical_uncertainty_forces', 'critical_uncertainty_id', 'project_driving_force_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function approver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by')->withTrashed();
