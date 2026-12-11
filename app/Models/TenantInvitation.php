@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\EmailAddress;
 use App\Traits\BelongsToTenant;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -38,6 +40,12 @@ class TenantInvitation extends Model
         'expires_at' => 'datetime',
         'accepted_at' => 'datetime',
     ];
+
+    /** Same spelling as User::email, so an invitation matches the account it belongs to. */
+    protected function email(): Attribute
+    {
+        return Attribute::make(set: fn ($value) => EmailAddress::normalize($value));
+    }
 
     public function tenant(): BelongsTo
     {

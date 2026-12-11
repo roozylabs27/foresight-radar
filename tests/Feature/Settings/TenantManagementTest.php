@@ -121,6 +121,16 @@ class TenantManagementTest extends TestCase
         );
     }
 
+    public function test_member_search_ignores_case(): void
+    {
+        $this->actingAs($this->adminUser)->get(route('settings.members.index', ['search' => 'aLiCe']))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->has('members.data', 1)
+                ->where('members.data.0.name', 'Alice Admin')
+            );
+    }
+
     public function test_admin_can_invite_new_member_as_pending_invitation(): void
     {
         Notification::fake();
