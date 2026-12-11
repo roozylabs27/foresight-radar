@@ -10,7 +10,7 @@ Production: one VPS (Docker Compose: `laravel_app` PHP-FPM, `laravel_nginx`, `la
 
 1. The change is merged into `main` through a pull request, and **CI & Security Quality Gate** passed for the merge commit (push to `main`). CI runs:
    - Pint, Larastan level 5 and the full PHPUnit suite on MySQL;
-   - `composer audit` (blocks on any advisory not listed in `composer.json` `config.audit.ignore`);
+   - `composer audit` (blocks on any advisory; there are no reviewed exceptions since the Laravel 12 upgrade);
    - `npm audit --audit-level=critical`, ESLint and the production build;
    - the e2e login smoke;
    - the browser E2E suite (Playwright, workflows A–F) on the isolated stack: job `browser-e2e`, from 2026-11-14.

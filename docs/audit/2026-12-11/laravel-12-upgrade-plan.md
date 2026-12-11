@@ -1,6 +1,6 @@
 # Laravel 11 → 12 upgrade plan
 
-2026-12-11. Status: plan only. Nothing upgraded yet.
+2026-12-11. Status: **done** on branch `chore/laravel-12` (see Outcome at the end).
 
 ## Why
 
@@ -74,3 +74,12 @@ The guide also suggests comparing the `laravel/laravel` skeleton (11.x...12.x) f
 ## Rollback
 
 Same as any deploy: `docs/guidelines/deployment-and-rollback.md`. The upgrade has no migration, so a rollback means redeploying the previous commit.
+
+## Outcome (2026-12-11)
+
+- Laravel 12.77.0, Larastan 3.16 (PHPStan 2.4), PHPUnit 11.5.58, Collision 8.9. Decision 1: PHPUnit 11. Decisions 2 and 3 were not needed for this branch.
+- `composer audit`: no advisories; the `audit.ignore` list is removed and R-08 is closed in `known-risks.md`.
+- Larastan 3: 138 relation methods got `@return Relation<Related, $this>` generics (625 findings down to 50). The remaining 50 are new PHPStan 2 rules (34 unnecessary nullsafe accesses on the left of `??`, `method_exists` on `User`, Spatie and callback typing) and went into the regenerated baseline (250 entries).
+- PHPUnit: two `@dataProvider` annotations moved to `#[DataProvider]`.
+- Skeleton diff (laravel/laravel 11.x...12.x): no change needed. The cache and Redis prefix defaults were deliberately not adopted, because they would invalidate existing cache keys; logging still reads both `with` and `handler_with`.
+- Verification: `composer verify` exit 0 (Pint 516 files, Larastan no errors, PHPUnit 792 passed / 8798 assertions, 1650 s in total), `npm run build` passed, `scripts/e2e/run.sh` 32 passed, plus a signed-in browser check on the dev stack (dashboard, radar, signals and driving-force search, members search, scenario-planning exercise).

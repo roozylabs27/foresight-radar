@@ -4,7 +4,7 @@
 
 Foresight Radar is a multi-tenant strategic foresight and decision intelligence platform. It helps an organisation collect evidence of change (signals), assess driving forces, and run scenario planning exercises along a nine-step method: from the key focal issue to strategic responses and early warning monitoring.
 
-- **Backend:** Laravel 11 (PHP 8.3), MySQL 8.0, Spatie Laravel Permission. The queue uses the `database` driver (worker container `laravel_queue`, scheduler container `laravel_scheduler`) and the cache uses `file`. Redis is configured in `.env.example` but has no service in `docker-compose.yml`.
+- **Backend:** Laravel 12 (PHP 8.3), MySQL 8.0, Spatie Laravel Permission. The queue uses the `database` driver (worker container `laravel_queue`, scheduler container `laravel_scheduler`) and the cache uses `file`. Redis is configured in `.env.example` but has no service in `docker-compose.yml`.
 - **Frontend:** React 19, Inertia.js 2.0, **JavaScript/JSX** (`resources/js` is `.jsx`/`.js`; `jsconfig.json` provides the `@/*` alias; there is no TypeScript source and no typecheck step since 2026-11-12), Tailwind CSS v4 (`@tailwindcss/vite`), Radix UI (`radix-ui`), Lucide React, Ziggy (`route()`). **ESLint 9** (`eslint.config.js`: JS recommended, React, rules of hooks as errors; hook dependencies and jsx-a11y as warnings) runs with `npm run lint` (`--max-warnings=0`); it must report 0 errors and 0 warnings, so CI fails on a new warning. A dialog that resets only when another item opens uses `useEffectEvent`, not a shortened dependency list.
 - **Design System:** `shadcn/ui` patterns located in `resources/js/Components/ui/`
 - **LLM Gateway:** Multi-provider (`anthropic`, OpenAI-compatible: OpenAI, Gemini, OpenRouter) with an organisation key and a personal key, background queues, and a run record per AI call (`AiGenerationRun`: purpose, provider, model, prompt version). AI output is always a proposal a person accepts. Signal extraction of external sources is AI-only. The keyword-rule extractor runs only with `SIGNAL_EXTRACTION_DRIVER=heuristic` (tests and offline work).
@@ -122,7 +122,7 @@ This repository uses workflow skills from `.agents/skills/` following a 3-phase 
 1. **Phase 1: Define & Plan**:
    - `spec-driven-development` & `planning-and-task-breakdown`: Define explicit acceptance criteria before modifying code.
    - `interview-me`: Clarify underspecified requirements rather than making silent assumptions.
-   - `source-driven-development`: Ground implementations in official documentation (Laravel 11, React 19, Inertia 2, Radix UI, Tailwind v4).
+   - `source-driven-development`: Ground implementations in official documentation (Laravel 12, React 19, Inertia 2, Radix UI, Tailwind v4).
 2. **Phase 2: Build & Harden**:
    - `incremental-implementation`: Build in thin, vertical slices. Test each slice before proceeding.
    - `frontend-ui-engineering`: Maintain design system fidelity, WCAG 2.1 AA accessibility, and responsive layouts.
