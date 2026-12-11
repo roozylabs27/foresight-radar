@@ -24,7 +24,7 @@ function UsageMeter({ usage, storageQuotaMb }) {
     return (
         <div className="flex flex-col gap-3 rounded-lg border border-border/50 bg-muted/20 p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[11px] font-medium text-muted-foreground uppercase">Token AI bulan ini ({usage.period})</span>
+                <span className="text-xs font-medium text-muted-foreground">Token AI bulan ini ({usage.period})</span>
                 <span className="text-sm font-semibold text-foreground">
                     {number.format(usage.used)}
                     <span className="font-normal text-muted-foreground">

@@ -21,7 +21,7 @@ export default function MilestoneList({ milestones, targetYear, canManage, busy,
                 const links = [milestone.owner && `PJ: ${milestone.owner.name}`, milestone.response && `Respons: ${milestone.response.title}`, milestone.indicator && `Indikator: ${milestone.indicator.name}`].filter(Boolean);
                 return (
                     <li key={milestone.id} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-3 border-l-2 border-border py-2 pl-3">
-                        <span className="text-sm font-bold text-primary tabular-nums">{milestone.year}</span>
+                        <span className="text-sm font-semibold text-primary tabular-nums">{milestone.year}</span>
                         <div className="flex min-w-0 flex-col gap-1">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-sm font-semibold text-foreground">{milestone.title}</span>

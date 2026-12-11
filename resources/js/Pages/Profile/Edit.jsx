@@ -30,13 +30,13 @@ export default function Edit({ auth, mustVerifyEmail, status }) {
                 <ProfileCard className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
                     <span
                         aria-hidden="true"
-                        className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-2xl font-bold text-primary-foreground shadow-xs"
+                        className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-2xl font-semibold text-primary-foreground shadow-xs"
                     >
                         {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
                     </span>
                     <div className="flex flex-1 flex-col items-center sm:items-start text-center sm:text-left gap-1.5">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                            <h2 className="m-0 text-lg font-bold text-foreground">{user?.name}</h2>
+                            <h2 className="m-0 text-lg font-semibold text-foreground">{user?.name}</h2>
                             <Badge variant="secondary" className="px-2.5 py-0.5 text-xs gap-1 font-medium">
                                 <ShieldCheckIcon className="size-3.5 text-primary" />
                                 <span>Peran: {roleName}</span>

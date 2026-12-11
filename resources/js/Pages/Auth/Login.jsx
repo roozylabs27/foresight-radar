@@ -55,7 +55,7 @@ export default function Login({ errors: serverErrors = {} }) {
         <AuthSplitLayout slides={SLIDES}>
             <Head title="Masuk ke Foresight Radar" />
 
-            <h1 className="m-0 text-[28px] leading-tight font-bold tracking-[-0.01em] text-foreground">
+            <h1 className="m-0 text-[28px] leading-tight font-semibold tracking-[-0.01em] text-foreground">
                 Masuk ke Foresight Radar
             </h1>
             <p className="m-0 mt-2 mb-8 text-sm text-muted-foreground">

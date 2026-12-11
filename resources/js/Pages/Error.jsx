@@ -97,8 +97,8 @@ export default function ErrorPage({ status = 404, message: customMessage, auth }
                 <div className="flex min-w-0 items-center gap-3">
                     <BrandMark />
                     <div className="flex min-w-0 flex-col">
-                        <span className="text-[15px] leading-tight font-bold text-foreground">Foresight Radar</span>
-                        <span className="text-[11px] font-medium tracking-[0.05em] text-subtle-foreground uppercase">
+                        <span className="text-[15px] leading-tight font-semibold text-foreground">Foresight Radar</span>
+                        <span className="text-xs font-medium text-subtle-foreground">
                             Strategic Intel
                         </span>
                     </div>
@@ -133,19 +133,19 @@ export default function ErrorPage({ status = 404, message: customMessage, auth }
                         <StatusIcon />
                     </span>
 
-                    <h1 className="mt-5 mb-0 text-2xl font-bold text-foreground">{error.heading}</h1>
+                    <h1 className="mt-5 mb-0 text-2xl font-semibold text-foreground">{error.heading}</h1>
                     <p className="mx-auto mt-3 mb-0 max-w-[460px] text-sm leading-relaxed text-muted-foreground">
                         {customMessage || error.description}
                     </p>
 
                     <div className="mt-8 flex flex-wrap justify-center gap-3">
-                        <Button asChild size="lg" className="min-w-[150px]">
+                        <Button asChild size="lg" className="min-w-38">
                             <Link href={homeHref}>
                                 {isAuthenticated ? <HouseIcon aria-hidden="true" /> : <LogInIcon aria-hidden="true" />}
                                 {isAuthenticated ? "Ke Dashboard" : "Masuk Akun"}
                             </Link>
                         </Button>
-                        <Button size="lg" variant="outline" className="min-w-[150px]" onClick={goBack}>
+                        <Button size="lg" variant="outline" className="min-w-38" onClick={goBack}>
                             <ArrowLeftIcon aria-hidden="true" />
                             Halaman Sebelumnya
                         </Button>
@@ -153,7 +153,7 @@ export default function ErrorPage({ status = 404, message: customMessage, auth }
                             <Button
                                 size="lg"
                                 variant="outline"
-                                className="min-w-[150px]"
+                                className="min-w-38"
                                 onClick={() => window.location.reload()}
                             >
                                 <RotateCwIcon aria-hidden="true" />

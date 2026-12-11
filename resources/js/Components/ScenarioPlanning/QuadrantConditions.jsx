@@ -21,7 +21,7 @@ export default function QuadrantConditions({ quadrant, axes, predetermined, mini
         <article className="flex min-w-0 flex-col gap-3 rounded-lg border border-border p-4">
             <header className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{quadrant.poles.join(" × ")}</span>
+                    <span className="text-xs font-medium text-muted-foreground">{quadrant.poles.join(" × ")}</span>
                     <span className={statusBadge({ tone: enough ? "approved" : "pending" })}>
                         {accepted} kondisi{enough ? "" : ` · min. ${minimum}`}
                     </span>
@@ -34,7 +34,7 @@ export default function QuadrantConditions({ quadrant, axes, predetermined, mini
             </header>
 
             {quadrant.conditions.length === 0 ? (
-                <p className="m-0 text-xs text-muted-foreground italic">Belum ada kondisi.</p>
+                <p className="m-0 text-xs text-muted-foreground">Belum ada kondisi.</p>
             ) : (
                 <ol className="m-0 flex list-none flex-col gap-2 p-0">
                     {quadrant.conditions.map((condition, index) => (

@@ -41,7 +41,7 @@ export default function Show({ auth, title, project, steps, nextAction, lastGate
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <TargetIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{title}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{title}</h1>
                     <span className={statusBadge({ tone: status?.tone })}>{status?.label ?? project.status}</span>
                 </div>
             }

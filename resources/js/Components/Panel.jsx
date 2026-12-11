@@ -18,7 +18,7 @@ export default function Panel({ icon, title, badge, description, className, chil
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 id={headingId} className="m-0 flex items-center gap-2 text-sm font-semibold text-foreground">
                         {icon && (
-                            <span aria-hidden="true" className="text-base">
+                            <span aria-hidden="true" className="text-base text-muted-foreground [&_svg]:text-muted-foreground">
                                 {icon}
                             </span>
                         )}
@@ -31,4 +31,9 @@ export default function Panel({ icon, title, badge, description, className, chil
             {children}
         </section>
     );
+}
+
+/** Quiet header meta for a Panel (a category or a figure), instead of a colored pill. */
+export function PanelMeta({ className, children }) {
+    return <span className={cn("text-xs text-muted-foreground", className)}>{children}</span>;
 }

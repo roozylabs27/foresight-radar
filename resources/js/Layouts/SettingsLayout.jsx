@@ -76,7 +76,7 @@ export default function SettingsLayout({
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <SettingsIcon aria-hidden="true" className="size-5 text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{resolvedTitle}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{resolvedTitle}</h1>
                 </div>
             }
         >
@@ -89,7 +89,7 @@ export default function SettingsLayout({
                         className="w-full shrink-0 lg:w-64 lg:sticky lg:top-20"
                     >
                         <div className="mb-3 px-1">
-                            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                            <h2 className="text-xs font-semiboldr text-muted-foreground">
                                 {t("settings.categories", "Kategori Pengaturan")}
                             </h2>
                         </div>

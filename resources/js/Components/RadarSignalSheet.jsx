@@ -81,7 +81,7 @@ export default function RadarSignalSheet({ item, open, onOpenChange, className }
                 {item && (
                     <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-4">
                         <section className="flex flex-col gap-1">
-                            <h3 className="m-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                            <h3 className="m-0 text-xs font-medium text-muted-foreground">
                                 Description
                             </h3>
                             <p className="m-0 text-[13px] leading-relaxed text-foreground">

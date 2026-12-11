@@ -23,7 +23,7 @@ export default function ScoreList({ forces, threshold, canManage, canScore, busy
                 const spread = item.individual;
                 return (
                     <li key={item.id} className="flex flex-wrap items-start gap-3 rounded-lg border border-border p-3">
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-foreground">{item.number}</span>
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground">{item.number}</span>
                         <div className="flex min-w-0 flex-1 flex-col gap-1">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-sm font-semibold text-foreground">{item.force.keyword}</span>

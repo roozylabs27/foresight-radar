@@ -30,7 +30,7 @@ export default function Responses({ auth, title, project, steps, frameworkApprov
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <CompassIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Langkah 8 · Strategic Response</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Langkah 8 · Strategic Response</h1>
                     {frameworkApproved && <span className={statusBadge({ tone: approved > 0 ? "approved" : "pending" })}>{approved} disetujui</span>}
                 </div>
             }

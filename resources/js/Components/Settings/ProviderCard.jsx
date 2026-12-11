@@ -178,7 +178,7 @@ export default function ProviderCard({ providerData }) {
     };
 
     return (
-        <Card className={cn("flex flex-col transition-all", is_active && "border-primary ring-1 ring-primary/40 shadow-sm")}>
+        <Card className={cn("flex flex-col transition-colors", is_active && "border-primary ring-1 ring-primary/40 shadow-sm")}>
             <CardHeader className="p-4 sm:p-5 pb-3 sm:pb-4">
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">

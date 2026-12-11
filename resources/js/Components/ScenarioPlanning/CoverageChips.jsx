@@ -12,7 +12,7 @@ export default function CoverageChips({ coverage }) {
         <div className="flex flex-col gap-3">
             {Object.entries(groups).map(([environment, rows]) => (
                 <div key={environment} className="flex flex-col gap-1.5">
-                    <span className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">{environment}</span>
+                    <span className="text-xs font-medium text-muted-foreground">{environment}</span>
                     <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                         {rows.map((row) => (
                             <li

@@ -106,7 +106,7 @@ export default function TableApproval({ auth, title, dimensions = [] }) {
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <ShieldCheckIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{title}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{title}</h1>
                     <span className={cn(statusBadge(), "hidden bg-accent text-primary sm:inline-flex")}>
                         Review &amp; Consensus
                     </span>

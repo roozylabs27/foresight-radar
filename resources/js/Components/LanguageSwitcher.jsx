@@ -38,7 +38,7 @@ export default function LanguageSwitcher({ className, size = "default" }) {
                     ) : (
                         <GlobeIcon aria-hidden="true" className="size-3.5" />
                     )}
-                    {size !== "icon" && <span className="font-semibold uppercase tracking-wider">{activeMeta.short || activeMeta.code}</span>}
+                    {size !== "icon" && <span className="font-medium uppercase">{activeMeta.short || activeMeta.code}</span>}
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44">
@@ -55,7 +55,7 @@ export default function LanguageSwitcher({ className, size = "default" }) {
                             )}
                         >
                             <span className="flex items-center gap-2">
-                                <span className="w-5 text-[10px] font-bold text-muted-foreground uppercase">{meta.short || code}</span>
+                                <span className="w-5 text-[11px] font-medium text-muted-foreground uppercase">{meta.short || code}</span>
                                 <span>{meta.name}</span>
                             </span>
                             {isSelected && <CheckIcon aria-hidden="true" className="size-3.5 text-primary" />}

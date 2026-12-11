@@ -31,8 +31,8 @@ export default function Report({ title, project, gates, draft, forces, uncertain
                             DRAF — belum semua gate (G1–G7) dilalui. Isi laporan dapat berubah.
                         </p>
                     )}
-                    <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Laporan scenario planning · dibuat {date(generatedAt)}</span>
-                    <h1 className="m-0 text-2xl font-bold">{project.name}</h1>
+                    <span className="text-xs font-medium text-muted-foreground">Laporan scenario planning · dibuat {date(generatedAt)}</span>
+                    <h1 className="m-0 text-2xl font-semibold">{project.name}</h1>
                     <p className="m-0 text-sm text-muted-foreground">
                         Tahun target {project.target_year}
                         {project.owner?.name && ` · Pemilik ${project.owner.name}`}

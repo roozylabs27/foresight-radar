@@ -41,7 +41,7 @@ export default function Organization({ auth, organization, stats, ai, title = "P
                             <div>
                                 <div className="flex items-center gap-2">
                                     <h2 className="text-base font-semibold text-foreground">{organization.name}</h2>
-                                    <Badge variant="outline" className="text-xs uppercase font-mono tracking-wider">
+                                    <Badge variant="outline" className="font-mono text-xs">
                                         {organization.plan}
                                     </Badge>
                                 </div>
@@ -59,26 +59,26 @@ export default function Organization({ auth, organization, stats, ai, title = "P
 
                     <div className="grid grid-cols-2 gap-3 border-t border-border/60 pt-4 sm:grid-cols-4">
                         <div className="flex flex-col rounded-lg border border-border/50 bg-muted/20 p-3">
-                            <span className="text-[11px] font-medium text-muted-foreground uppercase">Anggota Aktif</span>
-                            <span className="text-lg font-bold text-foreground mt-0.5">
+                            <span className="text-xs font-medium text-muted-foreground">Anggota Aktif</span>
+                            <span className="text-lg font-semibold text-foreground mt-0.5">
                                 {stats.members_count} <span className="text-xs font-normal text-muted-foreground">/ {organization.max_users}</span>
                             </span>
                         </div>
                         <div className="flex flex-col rounded-lg border border-border/50 bg-muted/20 p-3">
-                            <span className="text-[11px] font-medium text-muted-foreground uppercase">Sinyal Perubahan</span>
-                            <span className="text-lg font-bold text-foreground mt-0.5">
+                            <span className="text-xs font-medium text-muted-foreground">Sinyal Perubahan</span>
+                            <span className="text-lg font-semibold text-foreground mt-0.5">
                                 {stats.signals_count}
                             </span>
                         </div>
                         <div className="flex flex-col rounded-lg border border-border/50 bg-muted/20 p-3">
-                            <span className="text-[11px] font-medium text-muted-foreground uppercase">Driving Forces</span>
-                            <span className="text-lg font-bold text-foreground mt-0.5">
+                            <span className="text-xs font-medium text-muted-foreground">Driving Forces</span>
+                            <span className="text-lg font-semibold text-foreground mt-0.5">
                                 {stats.driving_forces_count}
                             </span>
                         </div>
                         <div className="flex flex-col rounded-lg border border-border/50 bg-muted/20 p-3">
-                            <span className="text-[11px] font-medium text-muted-foreground uppercase">Skenario 2x2</span>
-                            <span className="text-lg font-bold text-foreground mt-0.5">
+                            <span className="text-xs font-medium text-muted-foreground">Skenario 2x2</span>
+                            <span className="text-lg font-semibold text-foreground mt-0.5">
                                 {stats.scenarios_count}
                             </span>
                         </div>

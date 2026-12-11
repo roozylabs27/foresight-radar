@@ -10,7 +10,7 @@ const date = (iso) => (iso ? new Date(iso).toLocaleDateString("id-ID", { day: "n
 export function Section({ number, title, children, className }) {
     return (
         <section className={cn("flex flex-col gap-3 border-t border-border pt-5 print:break-inside-avoid-page", className)}>
-            <h2 className="m-0 text-lg font-bold text-foreground">
+            <h2 className="m-0 text-lg font-semibold text-foreground">
                 {number && <span className="mr-2 text-muted-foreground">{number}.</span>}
                 {title}
             </h2>
@@ -20,7 +20,7 @@ export function Section({ number, title, children, className }) {
 }
 
 export function Empty({ children }) {
-    return <p className="m-0 text-sm text-muted-foreground italic">{children}</p>;
+    return <p className="m-0 text-sm text-muted-foreground">{children}</p>;
 }
 
 function Table({ head, rows }) {
@@ -69,7 +69,7 @@ export function UncertaintyList({ uncertainties }) {
         <div className="grid gap-3 sm:grid-cols-2">
             {uncertainties.map((row) => (
                 <div key={row.axis} className="flex flex-col gap-1 rounded-md border border-border p-3 text-sm print:break-inside-avoid">
-                    <span className="text-xs font-semibold text-muted-foreground uppercase">Sumbu {row.axis}</span>
+                    <span className="text-xs font-medium text-muted-foreground">Sumbu {row.axis}</span>
                     <span className="font-semibold text-foreground">{row.name}</span>
                     <span className="text-foreground">{row.low} ↔ {row.high}</span>
                     {row.description && <span className="text-muted-foreground">{row.description}</span>}
@@ -88,8 +88,8 @@ function Bullets({ items, empty = "–" }) {
 export function QuadrantPages({ quadrants }) {
     return quadrants.map((quadrant) => (
         <article key={quadrant.position} className="flex flex-col gap-2 rounded-md border border-border p-4 text-sm print:break-inside-avoid-page">
-            <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{quadrant.position} · {quadrant.poles.join(" × ")}</span>
-            <h3 className="m-0 text-base font-bold text-foreground">{quadrant.title ?? quadrant.position}</h3>
+            <span className="text-xs font-medium text-muted-foreground">{quadrant.position} · {quadrant.poles.join(" × ")}</span>
+            <h3 className="m-0 text-base font-semibold text-foreground">{quadrant.title ?? quadrant.position}</h3>
             {quadrant.summary && <p className="m-0 text-muted-foreground">{quadrant.summary}</p>}
             <h4 className="m-0 mt-1 text-xs font-semibold text-foreground">Kondisi</h4>
             <Bullets items={quadrant.conditions.map((row) => `${CONDITION_KINDS[row.kind]?.label ?? row.kind}: ${row.text}`)} empty="Belum ada kondisi yang diterima." />

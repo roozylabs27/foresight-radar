@@ -202,7 +202,7 @@ export default function Radar({ date, selectData, dimensions = [], setLoading })
                 meta: { align: "center", width: "56px" },
                 cell: ({ row }) => (
                     <span
-                        className="inline-flex size-6 items-center justify-center rounded-full text-[11px] font-bold text-primary-foreground tabular-nums"
+                        className="inline-flex size-6 items-center justify-center rounded-full text-[11px] font-semibold text-primary-foreground tabular-nums"
                         style={{ backgroundColor: priorityFill(row.original.priority) }}
                     >
                         {row.original.no}

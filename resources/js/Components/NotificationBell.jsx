@@ -60,7 +60,7 @@ export default function NotificationBell({ className }) {
                 >
                     <BellIcon aria-hidden="true" className="size-4.5" />
                     {unreadCount > 0 && (
-                        <span className="absolute top-1.5 right-1.5 flex size-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white shadow-xs animate-in zoom-in-50">
+                        <span className="absolute top-1.5 right-1.5 flex size-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-semibold text-white shadow-xs animate-in zoom-in-50">
                             {unreadCount > 9 ? "9+" : unreadCount}
                         </span>
                     )}

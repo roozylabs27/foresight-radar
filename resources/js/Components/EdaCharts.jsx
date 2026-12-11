@@ -24,10 +24,8 @@ import {
     ZAxis,
 } from "recharts";
 
-import Panel from "@/Components/Panel";
-import { statusBadge } from "@/Components/StatusBadge";
+import Panel, { PanelMeta } from "@/Components/Panel";
 import { Skeleton } from "@/Components/ui/skeleton";
-import { cn } from "@/lib/utils";
 
 const AXIS = { fill: "var(--muted-foreground)", fontSize: 11 };
 const TOOLTIP_BOX = {
@@ -130,7 +128,7 @@ function FrequencyChart({ data }) {
 
     return (
         <>
-            <div aria-hidden="true" className="h-[290px] w-full">
+            <div aria-hidden="true" className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: -16 }}>
                         <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="4 4" />
@@ -175,7 +173,7 @@ function FrequencyChart({ data }) {
 function TrendChart({ data }) {
     return (
         <>
-            <div aria-hidden="true" className="h-[290px] w-full">
+            <div aria-hidden="true" className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: -16 }}>
                         <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="4 4" />
@@ -473,7 +471,7 @@ export default function EdaCharts({
             <Panel
                 icon={<ChartColumnIcon className="text-primary" />}
                 title="Distribusi Frekuensi per Dimensi"
-                badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Frekuensi</span>}
+                badge={<PanelMeta>Frekuensi</PanelMeta>}
                 description="Jumlah driving force aktif di tiap dimensi organisasi, dikelompokkan per lingkungan (misalnya makro dan mezzo)."
             >
                 {edaFrequency.length > 0 ? (
@@ -486,7 +484,7 @@ export default function EdaCharts({
             <Panel
                 icon={<ChartLineIcon className="text-success" />}
                 title="Tren Pertumbuhan Driving Forces Bulanan"
-                badge={<span className={statusBadge()}>{trendLabel ?? "Dinamika Waktu"}</span>}
+                badge={<PanelMeta className="font-mono tabular-nums">{trendLabel ?? "Dinamika Waktu"}</PanelMeta>}
                 description="Jumlah driving force per bulan dan pergeseran status aksinya, minimal 12 bulan terakhir hingga akhir periode."
             >
                 {edaTrend.some((row) => row.total > 0) ? (
@@ -499,7 +497,7 @@ export default function EdaCharts({
             <Panel
                 icon={<ChartNoAxesColumnIcon className="text-primary" />}
                 title="Distribusi Skor Impact & Uncertainty"
-                badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Distribusi</span>}
+                badge={<PanelMeta>Distribusi</PanelMeta>}
                 description="Berapa driving force yang mendapat tiap skor 1–10."
             >
                 {hasScores ? (
@@ -519,9 +517,9 @@ export default function EdaCharts({
                 icon={<ChartScatterIcon className="text-primary" />}
                 title="Hubungan Impact × Uncertainty"
                 badge={
-                    <span className={cn(statusBadge(), "bg-accent text-primary tabular-nums")}>
+                    <PanelMeta className="font-mono tabular-nums">
                         r = {edaRelationship?.pearson_r == null ? "–" : decimal.format(edaRelationship.pearson_r)}
-                    </span>
+                    </PanelMeta>
                 }
                 description="Setiap titik adalah satu kombinasi skor; makin besar titiknya, makin banyak force di sana."
             >
@@ -538,7 +536,7 @@ export default function EdaCharts({
             <Panel
                 icon={<ChartCandlestickIcon className="text-primary" />}
                 title="Perbandingan Impact per Dimensi"
-                badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Perbandingan</span>}
+                badge={<PanelMeta>Perbandingan</PanelMeta>}
                 description="Sebaran skor impact di tiap dimensi yang punya driving force aktif."
             >
                 {byDimension.length > 0 ? (
@@ -551,7 +549,7 @@ export default function EdaCharts({
             <Panel
                 icon={<HourglassIcon className="text-primary" />}
                 title="Perbandingan Impact per Time Horizon"
-                badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Perbandingan</span>}
+                badge={<PanelMeta>Perbandingan</PanelMeta>}
                 description="Sebaran skor impact untuk Short, Mid, dan Long Term."
             >
                 {byHorizon.length > 0 ? (

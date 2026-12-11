@@ -32,7 +32,7 @@ export default function Indicators({ auth, title, project, steps, frameworkAppro
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <RadarIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Langkah 9 · Early Warning Signal</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Langkah 9 · Early Warning Signal</h1>
                     {frameworkApproved && <span className={statusBadge({ tone: active > 0 ? "approved" : "pending" })}>{active} indikator aktif</span>}
                 </div>
             }

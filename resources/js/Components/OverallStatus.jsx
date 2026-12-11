@@ -165,7 +165,7 @@ export default function OverallStatus({ date, selectedData, permissions = [], se
         const dimension = {
             accessorKey: "dimension",
             header: "DIMENSION",
-            meta: { rowSpan: spanEqual("dimension"), className: "min-w-[150px]" },
+            meta: { rowSpan: spanEqual("dimension"), className: "min-w-38" },
             cell: ({ getValue }) => <DimensionChip name={getValue()} />,
         };
         const number = {

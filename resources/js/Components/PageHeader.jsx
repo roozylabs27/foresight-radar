@@ -26,7 +26,7 @@ export default function PageHeader({
                 )}
                 <div className="flex min-w-0 flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
-                        <Heading className="m-0 text-xl leading-7 font-bold tracking-[-0.01em] text-foreground">
+                        <Heading className="m-0 text-xl leading-7 font-semibold tracking-[-0.01em] text-foreground">
                             {title}
                         </Heading>
                         {badge}

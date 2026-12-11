@@ -194,7 +194,7 @@ function SignalsSheet({ record, open, onOpenChange }) {
                                                     <p className="m-0 text-[13px] text-muted-foreground">{item.summary}</p>
                                                 )}
                                                 {item.notes && (
-                                                    <p className="m-0 text-xs text-muted-foreground italic">
+                                                    <p className="m-0 text-xs text-muted-foreground">
                                                         Catatan: {item.notes}
                                                     </p>
                                                 )}
@@ -388,7 +388,7 @@ export default function TableDrivingForce({ auth, title, dimensions = [], users 
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <RadarIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{title}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{title}</h1>
                     <span className={cn(statusBadge(), "hidden bg-accent text-primary sm:inline-flex")}>
                         Signal Repository
                     </span>
