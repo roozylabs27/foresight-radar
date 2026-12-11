@@ -363,6 +363,8 @@ class SignalExtractionService
             'error' => $error,
             'message' => null,
             'extraction' => null,
+            // Which extractor reads the document, so the progress text names it (the same check as extract()).
+            'uses_ai' => config('services.signal_extraction.driver') !== self::PROVIDER_HEURISTIC,
         ];
 
         if ($status !== LlmJobStatus::COMPLETED) {
