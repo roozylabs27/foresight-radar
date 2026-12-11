@@ -288,3 +288,17 @@ body {
     background-color: var(--background);
     color: var(--foreground);
 }
+
+/* Indeterminate progress for a running job: a segment travels across the track (live state only). */
+@keyframes progress-indeterminate {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(300%);
+    }
+}
+
+.progress-indeterminate {
+    animation: progress-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

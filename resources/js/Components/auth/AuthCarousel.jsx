@@ -36,9 +36,9 @@ export default function AuthCarousel({ slides, interval = 5000, label = "Sorotan
                 aria-label={`${index + 1} dari ${slides.length}`}
                 // Announce changes only when the user moved the carousel themselves.
                 aria-live={paused ? "polite" : "off"}
-                className="min-h-[170px]"
+                className="min-h-43"
             >
-                <p className="m-0 text-[28px] leading-tight font-bold tracking-[-0.01em] text-foreground dark:text-on-night lg:text-[32px]">
+                <p className="m-0 text-[28px] leading-tight font-semibold tracking-[-0.01em] text-foreground dark:text-on-night lg:text-[32px]">
                     {slide.title}
                 </p>
                 <p className="m-0 mt-4 text-base leading-relaxed text-muted-foreground dark:text-on-night/80">

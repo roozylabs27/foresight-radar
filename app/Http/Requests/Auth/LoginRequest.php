@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Support\EmailAddress;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -18,6 +19,12 @@ class LoginRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    /** Look the account up by its stored spelling; a password lookup by email is otherwise case-sensitive on Postgres. */
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['email' => EmailAddress::normalize($this->input('email'))]);
     }
 
     /**

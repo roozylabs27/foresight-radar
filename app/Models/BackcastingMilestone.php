@@ -53,21 +53,33 @@ class BackcastingMilestone extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<StrategicResponse, $this>
+     */
     public function response(): BelongsTo
     {
         return $this->belongsTo(StrategicResponse::class, 'strategic_response_id');
     }
 
+    /**
+     * @return BelongsTo<EarlyWarningIndicator, $this>
+     */
     public function indicator(): BelongsTo
     {
         return $this->belongsTo(EarlyWarningIndicator::class, 'early_warning_indicator_id');

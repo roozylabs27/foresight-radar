@@ -70,14 +70,14 @@ export default function QuadrantImplications({ quadrant, canManage, onAdd, onEdi
         <article className="flex min-w-0 flex-col gap-3 rounded-lg border border-border p-4">
             <header className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{quadrant.poles.join(" × ")}</span>
+                    <span className="text-xs font-medium text-muted-foreground">{quadrant.poles.join(" × ")}</span>
                     <span className={statusBadge({ tone: complete ? "approved" : "pending" })}>{complete ? "Lengkap" : "Perlu peluang & tantangan"}</span>
                 </div>
                 <h3 className="m-0 text-sm font-semibold text-foreground">{quadrant.title}</h3>
             </header>
 
             {quadrant.items.length === 0 ? (
-                <p className="m-0 text-xs text-muted-foreground italic">Belum ada peluang atau tantangan.</p>
+                <p className="m-0 text-xs text-muted-foreground">Belum ada peluang atau tantangan.</p>
             ) : (
                 <ul className="m-0 flex list-none flex-col gap-2 p-0">
                     {quadrant.items.map((item) => (

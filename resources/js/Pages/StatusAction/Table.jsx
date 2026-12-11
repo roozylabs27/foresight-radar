@@ -28,7 +28,7 @@ function StatusMark({ code, label, tone }) {
 
     return (
         <HintTooltip content={label}>
-            <span className={cn("inline-flex size-8 items-center justify-center rounded-full text-sm font-bold", tone)}>
+            <span className={cn("inline-flex size-8 items-center justify-center rounded-full text-sm font-semibold", tone)}>
                 <span aria-hidden="true">{code}</span>
                 <span className="sr-only">{label}</span>
             </span>
@@ -128,7 +128,7 @@ export default function TableStatusAction({ auth, title, dimensions = [], status
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <CrosshairIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{title}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{title}</h1>
                     <span className={cn(statusBadge(), "hidden bg-accent text-primary sm:inline-flex")}>
                         Strategic Actions
                     </span>

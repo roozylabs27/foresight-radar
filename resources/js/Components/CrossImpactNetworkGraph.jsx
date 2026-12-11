@@ -313,10 +313,6 @@ export default function CrossImpactNetworkGraph({
                         </marker>
 
                         {/* Drop shadow filter for highlighted edges */}
-                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                            <feGaussianBlur stdDeviation="3" result="blur" />
-                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                        </filter>
                     </defs>
 
                     {/* Background guides: soft center circle */}
@@ -387,8 +383,6 @@ export default function CrossImpactNetworkGraph({
                                         strokeOpacity={opacity}
                                         markerEnd={markerId}
                                         strokeDasharray={isLoopEdge ? "6 3" : undefined}
-                                        className={cn(isLoopEdge && "animate-pulse")}
-                                        filter={isHighlighted ? "url(#glow)" : undefined}
                                     />
 
                                     {/* Transparent fat hit area for mouse interaction */}
@@ -438,7 +432,7 @@ export default function CrossImpactNetworkGraph({
                                 <g
                                     key={force.id}
                                     transform={`translate(${pos.x}, ${pos.y})`}
-                                    className="cursor-pointer transition-all duration-200"
+                                    className="cursor-pointer transition-opacity duration-200"
                                     opacity={opacity}
                                     onMouseEnter={() => setHoveredForceId(force.id)}
                                     onMouseLeave={() => setHoveredForceId(null)}
@@ -475,7 +469,6 @@ export default function CrossImpactNetworkGraph({
                                         fill="var(--card)"
                                         stroke={dimColor}
                                         strokeWidth="3.5"
-                                        className="shadow-sm hover:scale-110 transition-transform"
                                     />
 
                                     {/* Number label inside node */}
@@ -516,10 +509,10 @@ export default function CrossImpactNetworkGraph({
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-3 shadow-sm">
                         <div className="flex flex-col gap-1">
                             <div className="flex items-center gap-2">
-                                <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+                                <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
                                     {activeForce.index + 1}
                                 </span>
-                                <span className="font-bold text-foreground text-sm">
+                                <span className="font-semibold text-foreground text-sm">
                                     {activeForce.keyword}
                                 </span>
                                 <DimensionChip name={activeForce.dimension} />
@@ -560,7 +553,7 @@ export default function CrossImpactNetworkGraph({
                             <span className="font-semibold text-foreground">{hoveredEdge.target.keyword}</span>
                             <span
                                 className={cn(
-                                    "ml-2 rounded px-1.5 py-0.5 font-bold tabular-nums",
+                                    "ml-2 rounded px-1.5 py-0.5 font-semibold tabular-nums",
                                     hoveredEdge.score > 0
                                         ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                                         : "bg-rose-500/15 text-rose-600 dark:text-rose-400"

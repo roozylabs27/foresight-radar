@@ -28,7 +28,7 @@ export default function Assessment({ auth, title, project, steps, forces, thresh
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <GaugeIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Langkah 3 · Critical Uncertainties</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Langkah 3 · Critical Uncertainties</h1>
                     <span className={statusBadge({ tone: project.scores_confirmed_at ? "approved" : "pending" })}>
                         {project.scores_confirmed_at ? "Skor disepakati" : "Skor belum disepakati"}
                     </span>

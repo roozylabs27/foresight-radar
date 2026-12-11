@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CompassIcon, GitBranchIcon, RocketIcon, ShieldCheckIcon, SirenIcon } from "lucide-react";
 
 import DimensionChip from "@/Components/DimensionChip";
-import Panel from "@/Components/Panel";
+import Panel, { PanelMeta } from "@/Components/Panel";
 import PriorityBadge from "@/Components/PriorityBadge";
 import { statusBadge } from "@/Components/StatusBadge";
 import { Button } from "@/Components/ui/button";
@@ -144,7 +144,7 @@ export function Factor({ factor, scale }) {
     return (
         <li className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-3 border-0 border-b border-solid border-border py-2.5 last:border-b-0">
             <div className="flex flex-col items-end gap-1">
-                <span className={cn("text-sm font-bold tabular-nums", tone.text)}>
+                <span className={cn("text-sm font-semibold tabular-nums", tone.text)}>
                     {factor.contribution === 0 ? "0" : signed.format(factor.contribution)}
                 </span>
                 <span aria-hidden="true" className="relative h-1.5 w-full rounded-full bg-muted">
@@ -227,7 +227,7 @@ function ScoreExplanation({ explanation }) {
         <Panel
             icon={<GitBranchIcon className="text-primary" />}
             title="Mengapa skor ini?"
-            badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Berbasis Aturan</span>}
+            badge={<PanelMeta>Berbasis Aturan</PanelMeta>}
             description="Setiap driving force memicu satu aturan. Kontribusinya ditambahkan ke baseline 50, ditimbang menurut time horizon."
         >
             <p className="m-0 rounded-md bg-muted/60 px-3 py-2 text-xs font-medium text-foreground">
@@ -300,7 +300,7 @@ export default function ExecutiveOverview({ loading = false, reasoningData = nul
                 <CompassIcon aria-hidden="true" className={cn("mt-0.5 text-lg", tone.icon)} />
                 <div className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="m-0 text-[15px] font-bold text-foreground">
+                        <h3 className="m-0 text-[15px] font-semibold text-foreground">
                             Postur Kesiapan Strategis: {readiness_status}
                         </h3>
                         <span className={cn(statusBadge(), tone.badge)}>{readiness_badge}</span>
@@ -315,7 +315,7 @@ export default function ExecutiveOverview({ loading = false, reasoningData = nul
                 <GaugePanel
                     icon={<RocketIcon className="text-primary" />}
                     title="Growth Index"
-                    badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Peluang Pasar</span>}
+                    badge={<PanelMeta>Peluang Pasar</PanelMeta>}
                     description="Peluang yang sudah ditangkap (Decided Plan) dibanding yang belum, pada dimensi Consumer, Technology, & Economic."
                     value={growth_index}
                     label="Skor Growth"
@@ -325,7 +325,7 @@ export default function ExecutiveOverview({ loading = false, reasoningData = nul
                 <GaugePanel
                     icon={<ShieldCheckIcon className="text-success" />}
                     title="Resilience Index"
-                    badge={<span className={cn(statusBadge(), "bg-success-soft text-success")}>Mitigasi Risiko</span>}
+                    badge={<PanelMeta>Mitigasi Risiko</PanelMeta>}
                     description="Mitigasi terencana (Decided Plan) dibanding eksposur force berdampak tinggi yang masih Monitoring."
                     value={resilience_index}
                     label="Skor Resilience"

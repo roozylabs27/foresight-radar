@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\EmailAddress;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -15,6 +16,12 @@ class UserRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    /** The unique check compares the spelling that will be stored (see User::email). */
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['email' => EmailAddress::normalize($this->input('email'))]);
     }
 
     /**

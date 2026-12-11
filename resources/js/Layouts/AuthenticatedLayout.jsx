@@ -127,7 +127,7 @@ function Brand({ collapsed = false }) {
                 <span className="truncate text-[15px] leading-5 font-semibold text-sidebar-foreground">
                     Foresight Radar
                 </span>
-                <span className="text-[11px] leading-4 font-semibold tracking-[0.08em] text-subtle-foreground uppercase">
+                <span className="text-xs leading-4 font-medium text-subtle-foreground">
                     Strategic Intel
                 </span>
             </div>
@@ -137,7 +137,7 @@ function Brand({ collapsed = false }) {
 
 /** Sidebar sections (roadmap R1.11); items without a group (Dashboard, Settings) stand alone. */
 const NAV_GROUPS = {
-    scenario_planning: "Scenario Planning",
+    scenario_planning: "Scenario planning",
     library: "Library",
     analysis: "Analysis",
     governance: "Governance",
@@ -178,7 +178,7 @@ function NavList({ items, url, collapsed = false, onNavigate }) {
                             (collapsed ? (
                                 <hr aria-hidden="true" className="my-2 border-sidebar-border" />
                             ) : (
-                                <p className="m-0 mt-3 mb-1 px-3 text-[11px] font-semibold tracking-wide text-subtle-foreground uppercase">
+                                <p className="m-0 mt-3 mb-1 px-3 text-xs font-medium text-subtle-foreground">
                                     {t(`nav.group.${item.group}`, NAV_GROUPS[item.group])}
                                 </p>
                             ))}

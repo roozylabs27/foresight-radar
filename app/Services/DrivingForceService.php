@@ -92,8 +92,8 @@ class DrivingForceService
         ])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
-                    $sub->where('keyword', 'LIKE', $search.'%')
-                        ->orWhere('description', 'LIKE', $search.'%');
+                    $sub->whereLike('keyword', $search.'%')
+                        ->orWhereLike('description', $search.'%');
                 });
             })
             ->when($dimension, function ($q) use ($dimension) {
@@ -130,8 +130,8 @@ class DrivingForceService
         $timeHorizons = DrivingForce::with(['dimension', 'rating'])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
-                    $sub->where('keyword', 'LIKE', $search.'%')
-                        ->orWhere('description', 'LIKE', $search.'%');
+                    $sub->whereLike('keyword', $search.'%')
+                        ->orWhereLike('description', $search.'%');
                 });
             })
             ->when($dimension, function ($q) use ($dimension) {
@@ -163,8 +163,8 @@ class DrivingForceService
         $ratings = DrivingForce::with(['dimension', 'rating'])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
-                    $sub->where('keyword', 'LIKE', $search.'%')
-                        ->orWhere('description', 'LIKE', $search.'%');
+                    $sub->whereLike('keyword', $search.'%')
+                        ->orWhereLike('description', $search.'%');
                 });
             })
             ->when($dimension, function ($q) use ($dimension) {
@@ -208,8 +208,8 @@ class DrivingForceService
         ])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
-                    $sub->where('keyword', 'LIKE', $search.'%')
-                        ->orWhere('description', 'LIKE', $search.'%');
+                    $sub->whereLike('keyword', $search.'%')
+                        ->orWhereLike('description', $search.'%');
                 });
             })
             ->when($dimension, function ($q) use ($dimension) {
@@ -274,8 +274,8 @@ class DrivingForceService
         ])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
-                    $sub->where('keyword', 'LIKE', $search.'%')
-                        ->orWhere('description', 'LIKE', $search.'%');
+                    $sub->whereLike('keyword', $search.'%')
+                        ->orWhereLike('description', $search.'%');
                 });
             })
             ->when($dimension, function ($q) use ($dimension) {
@@ -316,8 +316,8 @@ class DrivingForceService
         ])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
-                    $sub->where('keyword', 'LIKE', $search.'%')
-                        ->orWhere('description', 'LIKE', $search.'%');
+                    $sub->whereLike('keyword', $search.'%')
+                        ->orWhereLike('description', $search.'%');
                 });
             })
             ->when($dimension, function ($q) use ($dimension) {

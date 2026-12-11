@@ -10,28 +10,12 @@ const COPYRIGHT = "© 2026 Foresight Radar. Hak cipta dilindungi.";
 
 /**
  * Architectural polar horizon-scanning radar SVG backdrop.
- * Adapts stroke/fill opacities between light mode (cobalt/teal on soft horizon blue)
- * and dark mode (cyan/sky on deep night navy).
+ * Adapts stroke opacities between light mode (cobalt on a flat secondary surface)
+ * and dark mode (scan teal on night navy).
  */
 function HorizonRadarBackdrop() {
     return (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
-            {/* Soft radial illumination */}
-            <div className="absolute -top-28 -left-24 size-96 rounded-full bg-primary/12 blur-3xl dark:bg-primary/15" />
-            <div className="absolute -right-24 -bottom-24 size-[440px] rounded-full bg-scan/12 blur-3xl dark:bg-scan/15" />
-
-            {/* Subtle technical coordinate grid with radial fade mask */}
-            <div
-                className="absolute inset-0 opacity-45 dark:opacity-25"
-                style={{
-                    backgroundImage:
-                        "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-                    backgroundSize: "40px 40px",
-                    maskImage: "radial-gradient(ellipse 85% 80% at 70% 65%, #000 20%, transparent 80%)",
-                    WebkitMaskImage: "radial-gradient(ellipse 85% 80% at 70% 65%, #000 20%, transparent 80%)",
-                }}
-            />
-
             {/* Polar Radar Geometry */}
             <svg
                 viewBox="0 0 600 600"
@@ -39,19 +23,11 @@ function HorizonRadarBackdrop() {
                 className="absolute -right-28 -bottom-28 size-[420px] text-primary/25 sm:size-[480px] lg:-right-24 lg:-bottom-24 lg:size-[560px] dark:text-scan/25"
             >
                 <defs>
-                    <radialGradient id="auth-radar-core" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="var(--scan)" stopOpacity="0.22" />
-                        <stop offset="55%" stopColor="var(--primary)" stopOpacity="0.08" />
-                        <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
-                    </radialGradient>
                     <linearGradient id="auth-radar-sweep" x1="300" y1="300" x2="495" y2="105" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stopColor="var(--scan)" stopOpacity="0.28" />
                         <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.02" />
                     </linearGradient>
                 </defs>
-
-                {/* Ambient core glow */}
-                <circle cx="300" cy="300" r="260" fill="url(#auth-radar-core)" />
 
                 {/* Radar 45-degree sweep sector */}
                 <path
@@ -115,7 +91,7 @@ function AuthSplitContent({ slides, children }) {
         <div className="grid min-h-svh grid-rows-[auto_1fr] bg-background font-sans text-foreground lg:grid-cols-2 lg:grid-rows-none">
             <aside
                 aria-label="Foresight Radar"
-                className="relative flex flex-col justify-between gap-10 overflow-hidden border-b border-border bg-gradient-to-br from-[#eef4fc] via-[#e5effb] to-[#d8e6f8] px-6 py-5 text-foreground sm:px-10 lg:border-r lg:border-b-0 lg:px-12 lg:py-14 dark:bg-night dark:from-[#071326] dark:via-[#050b16] dark:to-[#0a1b34] dark:text-on-night"
+                className="relative flex flex-col justify-between gap-10 overflow-hidden border-b border-border bg-secondary px-6 py-5 text-foreground sm:px-10 lg:border-r lg:border-b-0 lg:px-12 lg:py-14 dark:bg-night dark:text-on-night"
             >
                 <HorizonRadarBackdrop />
 
@@ -128,8 +104,8 @@ function AuthSplitContent({ slides, children }) {
                         iconClassName="size-6"
                     />
                     <span className="flex flex-col">
-                        <span className="text-xl leading-tight font-bold">Foresight Radar</span>
-                        <span className="text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase dark:text-on-night/70">
+                        <span className="text-xl leading-tight font-semibold">Foresight Radar</span>
+                        <span className="text-xs font-medium text-muted-foreground dark:text-on-night/70">
                             Strategic Radar Platform
                         </span>
                     </span>

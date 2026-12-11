@@ -72,7 +72,7 @@ export function filterParam(value) {
  * Labelled Select for a FilterBar with an "all" first choice (`allLabel`).
  * `value` is "all" or an option value as a string; options are `{ value, label }`.
  */
-export function FilterSelect({ label, allLabel, value, onChange, options = [], className = "sm:w-[210px]" }) {
+export function FilterSelect({ label, allLabel, value, onChange, options = [], className = "sm:w-52" }) {
     const id = useId();
 
     return (

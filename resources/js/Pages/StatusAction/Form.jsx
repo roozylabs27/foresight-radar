@@ -28,16 +28,16 @@ function ReasonTimeline({ reasons = [] }) {
     return (
         <ol className="m-0 flex list-none flex-col p-0">
             <li className="relative flex gap-3 pb-5">
-                <span aria-hidden="true" className="absolute top-4 bottom-0 left-[5px] w-px bg-border" />
-                <span aria-hidden="true" className="mt-1 size-[11px] shrink-0 rounded-full border-2 border-solid border-primary bg-card motion-safe:animate-pulse" />
-                <span className="text-sm text-muted-foreground italic">Recording...</span>
+                <span aria-hidden="true" className="absolute top-4 bottom-0 left-1.5 w-px bg-border" />
+                <span aria-hidden="true" className="mt-1 size-3 shrink-0 rounded-full border-2 border-solid border-primary bg-card" />
+                <span className="text-sm text-muted-foreground">Recording...</span>
             </li>
             {entries.map((entry, index) => (
                 <li key={index} className="relative flex gap-3 pb-5 last:pb-0">
                     {index < entries.length - 1 && (
-                        <span aria-hidden="true" className="absolute top-4 bottom-0 left-[5px] w-px bg-border" />
+                        <span aria-hidden="true" className="absolute top-4 bottom-0 left-1.5 w-px bg-border" />
                     )}
-                    <span aria-hidden="true" className="mt-1 size-[11px] shrink-0 rounded-full bg-primary" />
+                    <span aria-hidden="true" className="mt-1 size-3 shrink-0 rounded-full bg-primary" />
                     <div className="flex min-w-0 flex-col gap-0.5">
                         {entry.status && <span className="text-sm font-semibold text-foreground">{entry.status}</span>}
                         <span className="text-sm break-words text-foreground">{entry.reason}</span>

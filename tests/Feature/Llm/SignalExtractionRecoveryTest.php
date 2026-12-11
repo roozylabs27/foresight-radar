@@ -123,6 +123,16 @@ class SignalExtractionRecoveryTest extends TestCase
         $this->assertStringContainsString('terhenti', $progress['error']);
     }
 
+    public function test_progress_says_whether_ai_or_keyword_rules_read_the_document(): void
+    {
+        $source = $this->createSource(LlmJobStatus::PROCESSING->value);
+
+        $this->assertFalse($this->service->progress($source)['uses_ai'], 'The heuristic driver reads with keyword rules, not AI');
+
+        config(['services.signal_extraction.driver' => 'llm']);
+        $this->assertTrue($this->service->progress($source)['uses_ai']);
+    }
+
     public function test_processing_within_the_job_timeout_plus_grace_is_not_reported_failed(): void
     {
         config(['queue.llm_job_timeout' => 300]);

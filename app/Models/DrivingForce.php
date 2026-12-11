@@ -66,36 +66,57 @@ class DrivingForce extends Model
             ->exists();
     }
 
+    /**
+     * @return BelongsTo<Dimension, $this>
+     */
     public function dimension(): BelongsTo
     {
         return $this->belongsTo(Dimension::class, 'dimension_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function created_by_user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function pic_user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'pic')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function updated_by_user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by')->withTrashed();
     }
 
+    /**
+     * @return HasOne<DrivingForceRating, $this>
+     */
     public function rating(): HasOne
     {
         return $this->hasOne(DrivingForceRating::class);
     }
 
+    /**
+     * @return HasOne<Signal, $this>
+     */
     public function source_signal(): HasOne
     {
         return $this->hasOne(Signal::class, 'created_driving_force_id');
     }
 
+    /**
+     * @return BelongsToMany<Signal, $this>
+     */
     public function supporting_signals(): BelongsToMany
     {
         return $this->belongsToMany(Signal::class, 'signal_driving_force')
@@ -139,13 +160,21 @@ class DrivingForce extends Model
         return $this;
     }
 
-    /** Signals that support this force (roadmap R1.3: signals contribute to forces). */
+    /**
+     * Signals that support this force (roadmap R1.3: signals contribute to forces).
+     *
+     * @return BelongsToMany<Signal, $this>
+     */
     public function signals(): BelongsToMany
     {
         return $this->belongsToMany(Signal::class, 'signal_driving_force')->withPivot('notes')->withTimestamps();
     }
 
-    /** The force this duplicate was merged into (a tombstone keeps the pointer). */
+    /**
+     * The force this duplicate was merged into (a tombstone keeps the pointer).
+     *
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function mergedInto(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'merged_into_id')->withTrashed();

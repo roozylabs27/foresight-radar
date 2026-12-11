@@ -26,6 +26,9 @@ class Environment extends Model
         'sort_order',
     ];
 
+    /**
+     * @return HasMany<Dimension, $this>
+     */
     public function dimensions(): HasMany
     {
         return $this->hasMany(Dimension::class);

@@ -7,6 +7,7 @@ use App\Services\Llm\LlmClientResolver;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -73,7 +74,7 @@ class LlmCredentialSafetyTest extends TestCase
         ];
     }
 
-    /** @dataProvider internalUrls */
+    #[DataProvider('internalUrls')]
     public function test_a_base_url_must_be_a_public_https_address(string $url): void
     {
         $this->test_connection(['base_url' => $url, 'api_key' => 'user-own-key'])->assertJsonValidationErrors('base_url');

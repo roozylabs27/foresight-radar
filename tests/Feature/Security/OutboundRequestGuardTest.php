@@ -9,6 +9,7 @@ use App\Services\Llm\LlmRequest;
 use App\Services\Llm\OpenAiCompatibleClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -72,7 +73,7 @@ class OutboundRequestGuardTest extends TestCase
         ];
     }
 
-    /** @dataProvider redirectTargets */
+    #[DataProvider('redirectTargets')]
     public function test_redirects_are_never_followed(string $location): void
     {
         Http::fake([

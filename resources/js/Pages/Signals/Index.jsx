@@ -228,7 +228,7 @@ function SignalCell({ signal }) {
 
 function ActionButtons({ signal, onInspect, onAction, onClassify }) {
     return (
-        <div className="flex min-w-[150px] flex-col gap-1.5">
+        <div className="flex min-w-38 flex-col gap-1.5">
             <Button size="sm" variant="outline" className="justify-start border-input" onClick={() => onInspect(signal)}>
                 <EyeIcon aria-hidden="true" />
                 Rincian
@@ -659,7 +659,7 @@ export default function SignalIndex({
                             : "Estimasi cakrawala waktu implementasi sinyal.";
 
                     return (
-                        <div className="flex min-w-[150px] flex-col items-start gap-1.5">
+                        <div className="flex min-w-38 flex-col items-start gap-1.5">
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <div className="cursor-help">
@@ -703,7 +703,7 @@ export default function SignalIndex({
                     const signal = row.original;
                     const percent = confidence(signal);
                     return (
-                        <div className="flex min-w-[170px] flex-col items-start gap-1.5 text-xs">
+                        <div className="flex min-w-43 flex-col items-start gap-1.5 text-xs">
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <span className="flex cursor-help items-center gap-1.5 font-medium text-foreground">
@@ -786,7 +786,7 @@ export default function SignalIndex({
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <ZapIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{title}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{title}</h1>
                 </div>
             }
         >

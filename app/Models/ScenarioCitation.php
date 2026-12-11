@@ -37,11 +37,17 @@ class ScenarioCitation extends Model
         'statement_index' => 'integer',
     ];
 
+    /**
+     * @return BelongsTo<ScenarioQuadrant, $this>
+     */
     public function quadrant(): BelongsTo
     {
         return $this->belongsTo(ScenarioQuadrant::class, 'scenario_quadrant_id');
     }
 
+    /**
+     * @return BelongsTo<Signal, $this>
+     */
     public function signal(): BelongsTo
     {
         return $this->belongsTo(Signal::class);

@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Http\Resources\UserCollection;
+use App\Support\EmailAddress;
 use App\Support\TableSort;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -38,7 +39,7 @@ class User extends Authenticatable
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'tenant_id',
@@ -60,7 +61,7 @@ class User extends Authenticatable
     /**
      * The attributes that should be hidden for serialization.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $hidden = [
         'password',
@@ -76,6 +77,12 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /** Stored trimmed and lower case, so login and uniqueness do not depend on the database collation. */
+    protected function email(): Attribute
+    {
+        return Attribute::make(set: fn ($value) => EmailAddress::normalize($value));
+    }
 
     public function createdAt(): Attribute
     {
@@ -115,8 +122,8 @@ class User extends Authenticatable
 
         $users = $users->when($search, function ($q) use ($search) {
             $q->where(function ($sub) use ($search) {
-                $sub->where('name', 'LIKE', $search.'%')
-                    ->orWhere('email', 'LIKE', $search.'%');
+                $sub->whereLike('name', $search.'%')
+                    ->orWhereLike('email', $search.'%');
             });
         })
             ->when($has_date, function ($q) use ($date_range) {
@@ -150,11 +157,17 @@ class User extends Authenticatable
         return 'uuid';
     }
 
+    /**
+     * @return BelongsTo<Tenant, $this>
+     */
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);
     }
 
+    /**
+     * @return HasMany<UserLlmSetting, $this>
+     */
     public function llmSettings(): HasMany
     {
         return $this->hasMany(UserLlmSetting::class);

@@ -66,11 +66,17 @@ class AiGenerationRun extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');

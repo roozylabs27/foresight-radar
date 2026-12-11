@@ -62,16 +62,25 @@ class ScenarioImplication extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioQuadrant, $this>
+     */
     public function quadrant(): BelongsTo
     {
         return $this->belongsTo(ScenarioQuadrant::class, 'scenario_quadrant_id');
     }
 
+    /**
+     * @return BelongsToMany<ProjectDrivingForce, $this>
+     */
     public function projectForces(): BelongsToMany
     {
         return $this->belongsToMany(ProjectDrivingForce::class, 'implication_links', 'scenario_implication_id', 'project_driving_force_id');
     }
 
+    /**
+     * @return BelongsToMany<ScenarioCondition, $this>
+     */
     public function conditions(): BelongsToMany
     {
         return $this->belongsToMany(ScenarioCondition::class, 'implication_links', 'scenario_implication_id', 'scenario_condition_id');

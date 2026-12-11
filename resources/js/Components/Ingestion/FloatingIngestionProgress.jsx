@@ -19,6 +19,13 @@ import { cn } from "@/lib/utils";
 import { isPending } from "@/lib/llm";
 import HintTooltip from "@/Components/HintTooltip";
 
+/** Names the extractor that is reading the document; neutral when an older stored item does not say. */
+function processingText(usesAi) {
+    if (usesAi === true) return "AI sedang membaca dokumen & mengekstrak sinyal...";
+    if (usesAi === false) return "Aturan kata kunci sedang memindai dokumen (tanpa AI)...";
+    return "Sedang mengekstrak sinyal dari dokumen...";
+}
+
 export default function FloatingIngestionProgress() {
     const {
         activeExtractions,
@@ -40,7 +47,7 @@ export default function FloatingIngestionProgress() {
                 <button
                     type="button"
                     onClick={() => setIsWidgetMinimized(false)}
-                    className="flex items-center gap-2.5 rounded-full border border-primary/30 bg-card/95 px-4 py-2 text-xs font-semibold text-foreground shadow-lg backdrop-blur-md transition-all hover:border-primary hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex items-center gap-2.5 rounded-full border border-primary/30 bg-card/95 px-4 py-2 text-xs font-semibold text-foreground shadow-lg backdrop-blur-md transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                     <div className="flex size-5 items-center justify-center rounded-full bg-primary/10 text-primary">
                         {hasProcessing ? (
@@ -67,7 +74,7 @@ export default function FloatingIngestionProgress() {
                     <div className="flex items-center gap-2 min-w-0">
                         <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                             {hasProcessing ? (
-                                <BrainCircuitIcon className="size-3.5 animate-pulse" />
+                                <BrainCircuitIcon className="size-3.5 text-scan" />
                             ) : (
                                 <CheckCircle2Icon className="size-3.5 text-emerald-600" />
                             )}
@@ -140,7 +147,7 @@ export default function FloatingIngestionProgress() {
                                 <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                                     <span>
                                         {isProcessing
-                                            ? "AI sedang membaca dokumen & mengekstrak sinyal..."
+                                            ? processingText(item.uses_ai)
                                             : isCompleted
                                             ? `${item.extraction?.signals ?? item.extraction?.returned ?? item.signalsCount ?? 0} sinyal berhasil ditemukan.`
                                             : isFailed
@@ -150,8 +157,8 @@ export default function FloatingIngestionProgress() {
                                 </div>
 
                                 {isProcessing && (
-                                    <div className="h-1 w-full overflow-hidden rounded-full bg-primary/20">
-                                        <div className="h-full w-2/3 animate-pulse rounded-full bg-primary" />
+                                    <div className="h-1 w-full overflow-hidden rounded-full bg-scan/20">
+                                        <div className="progress-indeterminate h-full w-1/3 rounded-full bg-scan" />
                                     </div>
                                 )}
                             </div>

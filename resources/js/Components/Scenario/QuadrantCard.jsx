@@ -312,12 +312,12 @@ export default function QuadrantCard({ quadrant, evidence, canManage = false, ti
         >
             <header className="flex flex-col gap-1.5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                    <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                    <span className="text-xs font-medium text-muted-foreground">
                         {quadrant.poles.join(" × ")}
                     </span>
                     <ProvenanceBadges quadrant={quadrant} />
                 </div>
-                <h3 className="m-0 text-[15px] font-bold text-foreground">{quadrant.title}</h3>
+                <h3 className="m-0 text-[15px] font-semibold text-foreground">{quadrant.title}</h3>
                 {quadrant.summary && <p className="m-0 text-xs text-muted-foreground">{quadrant.summary}</p>}
             </header>
 
@@ -326,7 +326,7 @@ export default function QuadrantCard({ quadrant, evidence, canManage = false, ti
             ) : quadrant.narrative ? (
                 <CitedText text={quadrant.narrative} evidence={evidence} />
             ) : (
-                <p className="m-0 text-[13px] text-muted-foreground italic">Narasi belum dibuat.</p>
+                <p className="m-0 text-[13px] text-muted-foreground">Narasi belum dibuat.</p>
             )}
 
             {quadrant.implications && (

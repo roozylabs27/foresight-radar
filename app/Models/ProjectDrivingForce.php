@@ -56,29 +56,46 @@ class ProjectDrivingForce extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function drivingForce(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'driving_force_id')->withTrashed();
     }
 
     /** The exercise's agreed score for this force (step 3). */
-    /** Participants' own scores (roadmap R2.1). */
+    /**
+     * Participants' own scores (roadmap R2.1).
+     *
+     * @return HasMany<ForceAssessment, $this>
+     */
     public function individuals(): HasMany
     {
         return $this->hasMany(ForceAssessment::class, 'project_driving_force_id')->where('kind', ForceAssessment::INDIVIDUAL);
     }
 
-    /** The latest AI score suggestion awaiting review (roadmap R2.4). */
+    /**
+     * The latest AI score suggestion awaiting review (roadmap R2.4).
+     *
+     * @return HasOne<ForceAssessment, $this>
+     */
     public function suggestion(): HasOne
     {
         return $this->hasOne(ForceAssessment::class, 'project_driving_force_id')->where('kind', ForceAssessment::AI_SUGGESTION);
     }
 
+    /**
+     * @return HasOne<ForceAssessment, $this>
+     */
     public function consensus(): HasOne
     {
         return $this->hasOne(ForceAssessment::class, 'project_driving_force_id')->where('kind', ForceAssessment::CONSENSUS);

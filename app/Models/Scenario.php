@@ -84,31 +84,49 @@ class Scenario extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function axis_a(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'axis_a_force_id')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function axis_b(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'axis_b_force_id')->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<CriticalUncertainty, $this>
+     */
     public function axis_a_uncertainty(): BelongsTo
     {
         return $this->belongsTo(CriticalUncertainty::class, 'axis_a_uncertainty_id');
     }
 
+    /**
+     * @return BelongsTo<CriticalUncertainty, $this>
+     */
     public function axis_b_uncertainty(): BelongsTo
     {
         return $this->belongsTo(CriticalUncertainty::class, 'axis_b_uncertainty_id');
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function approver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by');
@@ -165,6 +183,9 @@ class Scenario extends Model
         return implode(' · ', $this->poles($position));
     }
 
+    /**
+     * @return HasMany<ScenarioQuadrant, $this>
+     */
     public function quadrants(): HasMany
     {
         return $this->hasMany(ScenarioQuadrant::class)->orderByRaw("CASE position WHEN 'HH' THEN 1 WHEN 'HL' THEN 2 WHEN 'LH' THEN 3 ELSE 4 END");

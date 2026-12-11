@@ -33,7 +33,7 @@ export default function Implications({ auth, title, project, steps, framework, q
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <ScaleIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Langkah 7 · Challenges & Opportunities</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Langkah 7 · Challenges & Opportunities</h1>
                     {ready && <span className={statusBadge({ tone: done === 4 ? "approved" : "pending" })}>{done} dari 4 kuadran lengkap</span>}
                 </div>
             }

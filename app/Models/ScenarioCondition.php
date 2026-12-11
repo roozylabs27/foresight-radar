@@ -69,17 +69,27 @@ class ScenarioCondition extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioQuadrant, $this>
+     */
     public function quadrant(): BelongsTo
     {
         return $this->belongsTo(ScenarioQuadrant::class, 'scenario_quadrant_id');
     }
 
+    /**
+     * @return BelongsTo<ProjectDrivingForce, $this>
+     */
     public function projectForce(): BelongsTo
     {
         return $this->belongsTo(ProjectDrivingForce::class, 'project_driving_force_id');
     }
 
-    /** Strategic responses that rely on this condition (roadmap R2.9). */
+    /**
+     * Strategic responses that rely on this condition (roadmap R2.9).
+     *
+     * @return BelongsToMany<StrategicResponse, $this>
+     */
     public function responses(): BelongsToMany
     {
         return $this->belongsToMany(StrategicResponse::class, 'response_conditions');

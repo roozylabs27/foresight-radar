@@ -33,7 +33,7 @@ export default function Narratives({ auth, title, project, steps, framework, rev
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <ScrollTextIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Langkah 6 · Narratives Imagination</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Langkah 6 · Narratives Imagination</h1>
                     {ready && <span className={statusBadge({ tone: approved === 4 ? "approved" : "pending" })}>{approved} dari 4 narasi disetujui (G6)</span>}
                 </div>
             }

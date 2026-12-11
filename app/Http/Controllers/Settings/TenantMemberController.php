@@ -55,8 +55,9 @@ class TenantMemberController extends Controller
             ->with('roles')
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
-                    $sub->where('name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%");
+                    // whereLike ignores case on every driver (ilike on Postgres), unlike a plain 'like'.
+                    $sub->whereLike('name', "%{$search}%")
+                        ->orWhereLike('email', "%{$search}%");
                 });
             })
             ->orderBy('name');

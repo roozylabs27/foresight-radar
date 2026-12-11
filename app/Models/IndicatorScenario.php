@@ -20,11 +20,17 @@ class IndicatorScenario extends Model
 
     protected $fillable = ['early_warning_indicator_id', 'scenario_quadrant_id', 'expected_direction', 'note'];
 
+    /**
+     * @return BelongsTo<EarlyWarningIndicator, $this>
+     */
     public function indicator(): BelongsTo
     {
         return $this->belongsTo(EarlyWarningIndicator::class, 'early_warning_indicator_id');
     }
 
+    /**
+     * @return BelongsTo<ScenarioQuadrant, $this>
+     */
     public function quadrant(): BelongsTo
     {
         return $this->belongsTo(ScenarioQuadrant::class, 'scenario_quadrant_id');

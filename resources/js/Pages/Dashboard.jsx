@@ -73,7 +73,7 @@ export default function Dashboard({ auth, dimensions = [], scopes = [], scope = 
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <GaugeIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Dashboard</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Dashboard</h1>
                     <span className={cn(statusBadge(), "hidden bg-accent text-primary sm:inline-flex")}>
                         Overview
                     </span>

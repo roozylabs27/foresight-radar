@@ -19,10 +19,10 @@ function GuestLayoutContent({ children }) {
                 >
                     <BrandMark className="size-11" iconClassName="size-6" />
                     <span className="flex flex-col items-center">
-                        <span className="text-[22px] leading-7 font-bold tracking-[-0.01em] text-foreground">
+                        <span className="text-[22px] leading-7 font-semibold tracking-[-0.01em] text-foreground">
                             Foresight Radar
                         </span>
-                        <span className="mt-1 text-[11px] leading-4 font-semibold tracking-[0.08em] text-subtle-foreground uppercase">
+                        <span className="mt-1 text-xs leading-4 font-medium text-subtle-foreground">
                             Strategic Radar Platform
                         </span>
                     </span>
@@ -53,7 +53,7 @@ export default function GuestLayout({ children }) {
 export function GuestHeading({ title, children }) {
     return (
         <div className="mb-6 flex flex-col gap-2">
-            <h1 className="m-0 text-xl font-bold text-foreground">{title}</h1>
+            <h1 className="m-0 text-xl font-semibold text-foreground">{title}</h1>
             {children && <p className="m-0 text-sm text-muted-foreground">{children}</p>}
         </div>
     );

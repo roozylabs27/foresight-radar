@@ -28,7 +28,7 @@ export default function Uncertainties({ auth, title, project, steps, uncertainti
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <SplitIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Langkah 3 · Pilih Dua Critical Uncertainty</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Langkah 3 · Pilih Dua Critical Uncertainty</h1>
                     <span className={statusBadge({ tone: approved.length === 2 ? "approved" : "pending" })}>{approved.length} dari 2 disetujui</span>
                 </div>
             }

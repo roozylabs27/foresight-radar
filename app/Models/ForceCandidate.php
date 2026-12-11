@@ -58,11 +58,17 @@ class ForceCandidate extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<Dimension, $this>
+     */
     public function dimension(): BelongsTo
     {
         return $this->belongsTo(Dimension::class);

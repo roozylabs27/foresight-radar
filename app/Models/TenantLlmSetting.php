@@ -49,6 +49,9 @@ class TenantLlmSetting extends Model
         'api_key',
     ];
 
+    /**
+     * @return BelongsTo<Tenant, $this>
+     */
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);

@@ -22,7 +22,7 @@ export default function Index({ auth, title, projects, canManage, owners }) {
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <TargetIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{title}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{title}</h1>
                 </div>
             }
         >

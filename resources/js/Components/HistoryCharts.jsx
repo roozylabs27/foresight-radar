@@ -14,11 +14,9 @@ import {
     YAxis,
 } from "recharts";
 
-import Panel from "@/Components/Panel";
-import { statusBadge } from "@/Components/StatusBadge";
+import Panel, { PanelMeta } from "@/Components/Panel";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/Components/ui/select";
 import { Skeleton } from "@/Components/ui/skeleton";
-import { cn } from "@/lib/utils";
 
 const AXIS = { fill: "var(--muted-foreground)", fontSize: 11 };
 const TOOLTIP = {
@@ -52,7 +50,7 @@ function Stat({ label, value, hint }) {
     return (
         <div className="flex min-w-0 flex-col gap-0.5 rounded-md bg-muted/50 px-3 py-2">
             <span className="text-[11px] text-muted-foreground">{label}</span>
-            <span className="text-base font-bold whitespace-nowrap text-foreground tabular-nums">{value}</span>
+            <span className="text-base font-semibold whitespace-nowrap text-foreground tabular-nums">{value}</span>
             {hint && <span className="text-[11px] text-muted-foreground">{hint}</span>}
         </div>
     );
@@ -234,7 +232,7 @@ export default function HistoryCharts({ loading = false, historyTrend = null, tr
             <Panel
                 icon={<HistoryIcon className="text-primary" />}
                 title="Tren Skor dari Riwayat Rating"
-                badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Validasi Empiris</span>}
+                badge={<PanelMeta>Validasi Empiris</PanelMeta>}
                 description="Rata-rata impact dan uncertainty di akhir tiap bulan, memakai skor terakhir yang tercatat untuk setiap force."
             >
                 {historyTrend?.enough ? (
@@ -251,7 +249,7 @@ export default function HistoryCharts({ loading = false, historyTrend = null, tr
             <Panel
                 icon={<TimerIcon className="text-primary" />}
                 title="Kecepatan Monitoring → Decided Plan"
-                badge={<span className={cn(statusBadge(), "bg-accent text-primary")}>Validasi Empiris</span>}
+                badge={<PanelMeta>Validasi Empiris</PanelMeta>}
                 description="Berapa hari sebuah force berada di Monitoring sebelum diputuskan menjadi Decided Plan, dari keputusan status aksi dan riwayat rating."
             >
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

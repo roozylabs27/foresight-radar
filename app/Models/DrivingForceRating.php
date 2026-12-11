@@ -67,31 +67,49 @@ class DrivingForceRating extends Model
         ]);
     }
 
+    /**
+     * @return BelongsTo<DrivingForce, $this>
+     */
     public function driving_force(): BelongsTo
     {
         return $this->belongsTo(DrivingForce::class, 'driving_force_id');
     }
 
+    /**
+     * @return BelongsTo<TimeHorizon, $this>
+     */
     public function time_horizon(): BelongsTo
     {
         return $this->belongsTo(TimeHorizon::class, 'time_horizon_id');
     }
 
+    /**
+     * @return BelongsTo<StatusAction, $this>
+     */
     public function status_action(): BelongsTo
     {
         return $this->belongsTo(StatusAction::class, 'status_action_id');
     }
 
+    /**
+     * @return HasMany<ActionReason, $this>
+     */
     public function action_reasons(): HasMany
     {
         return $this->hasMany(ActionReason::class);
     }
 
+    /**
+     * @return BelongsTo<Priority, $this>
+     */
     public function priority(): BelongsTo
     {
         return $this->belongsTo(Priority::class, 'priority_id');
     }
 
+    /**
+     * @return HasMany<DrivingForceRatingHistory, $this>
+     */
     public function histories(): HasMany
     {
         return $this->hasMany(DrivingForceRatingHistory::class)->orderBy('changed_at')->orderBy('id');

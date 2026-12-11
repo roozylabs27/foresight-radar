@@ -42,9 +42,8 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      # Security Policy (production readiness 2026-11-13): blocks on any advisory that is not listed with
-      # a reason under config.audit.ignore in composer.json (the Laravel 11 advisories with no 11.x fix,
-      # docs/production-readiness/known-risks.md R-08). A new advisory fails CI.
+      # Security Policy: blocks on any advisory. An exception needs a reviewed reason under
+      # config.audit.ignore in composer.json and an entry in docs/production-readiness/known-risks.md.
       - name: Composer Security Audit (Block on unlisted advisories)
         run: composer audit
 

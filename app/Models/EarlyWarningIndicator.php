@@ -95,38 +95,61 @@ class EarlyWarningIndicator extends Model
         });
     }
 
-    /** Observations over time, newest first (roadmap R2.3). */
+    /**
+     * Observations over time, newest first (roadmap R2.3).
+     *
+     * @return HasMany<IndicatorObservation, $this>
+     */
     public function observations(): HasMany
     {
         return $this->hasMany(IndicatorObservation::class)->orderByDesc('observed_at')->orderByDesc('id');
     }
 
-    /** Threshold crossings, newest first (audit U4). */
+    /**
+     * Threshold crossings, newest first (audit U4).
+     *
+     * @return HasMany<IndicatorThresholdEvent, $this>
+     */
     public function thresholdEvents(): HasMany
     {
         return $this->hasMany(IndicatorThresholdEvent::class)->orderByDesc('observed_at')->orderByDesc('id');
     }
 
+    /**
+     * @return BelongsTo<ScenarioPlanningProject, $this>
+     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(ScenarioPlanningProject::class, 'project_id');
     }
 
+    /**
+     * @return BelongsTo<CriticalUncertainty, $this>
+     */
     public function uncertainty(): BelongsTo
     {
         return $this->belongsTo(CriticalUncertainty::class, 'critical_uncertainty_id');
     }
 
+    /**
+     * @return BelongsTo<ProjectDrivingForce, $this>
+     */
     public function projectForce(): BelongsTo
     {
         return $this->belongsTo(ProjectDrivingForce::class, 'project_driving_force_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');
     }
 
+    /**
+     * @return HasMany<IndicatorScenario, $this>
+     */
     public function directions(): HasMany
     {
         return $this->hasMany(IndicatorScenario::class);

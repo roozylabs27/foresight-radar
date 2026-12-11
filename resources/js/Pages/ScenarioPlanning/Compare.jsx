@@ -22,7 +22,7 @@ export default function Compare({ auth, title, project, steps, framework, quadra
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <ColumnsIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Bandingkan skenario</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Bandingkan skenario</h1>
                     {framework && <span className={statusBadge({ tone: framework.approved ? "approved" : "pending" })}>{framework.approved ? "Kerangka disetujui" : "Kerangka draf"}</span>}
                 </div>
             }

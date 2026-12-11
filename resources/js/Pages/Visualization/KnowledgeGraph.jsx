@@ -675,7 +675,7 @@ export default function KnowledgeGraph({ auth, title }) {
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <NetworkIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">{title}</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">{title}</h1>
                     <span className={cn(statusBadge(), "hidden bg-accent text-primary sm:inline-flex")}>
                         Topologi Jejaring Sinyal &amp; Driving Force
                     </span>
@@ -816,14 +816,14 @@ export default function KnowledgeGraph({ auth, title }) {
 
                             {/* Floating Inspector HUD (Side or Bottom Card) */}
                             {activeNode && (
-                                <div className="absolute right-3 top-3 z-20 max-w-sm w-full rounded-lg border border-border bg-card/95 p-4 shadow-xl backdrop-blur-md transition-all">
+                                <div className="absolute right-3 top-3 z-20 max-w-sm w-full rounded-lg border border-border bg-card/95 p-4 shadow-xl backdrop-blur-md transition-opacity">
                                     <div className="flex items-start justify-between gap-2 border-b border-border pb-2.5">
                                         <div className="flex items-center gap-2">
                                             <span
                                                 className="size-3.5 shrink-0 rounded-full"
                                                 style={{ backgroundColor: getNodeColor(activeNode, isDark) }}
                                             />
-                                            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                                            <span className="text-xs font-boldr text-muted-foreground">
                                                 {activeNode.type === "driving_force"
                                                     ? "Driving Force"
                                                     : activeNode.type === "source"
@@ -846,7 +846,7 @@ export default function KnowledgeGraph({ auth, title }) {
                                     </div>
 
                                     <div className="mt-3 flex flex-col gap-2.5 text-xs">
-                                        <h4 className="font-bold text-sm text-foreground leading-tight">
+                                        <h4 className="font-semibold text-sm text-foreground leading-tight">
                                             {activeNode.label}
                                         </h4>
 

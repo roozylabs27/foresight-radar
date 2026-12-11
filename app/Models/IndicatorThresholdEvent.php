@@ -41,11 +41,17 @@ class IndicatorThresholdEvent extends Model
         'closed_at' => 'datetime',
     ];
 
+    /**
+     * @return BelongsTo<EarlyWarningIndicator, $this>
+     */
     public function indicator(): BelongsTo
     {
         return $this->belongsTo(EarlyWarningIndicator::class, 'early_warning_indicator_id');
     }
 
+    /**
+     * @return BelongsTo<IndicatorObservation, $this>
+     */
     public function observation(): BelongsTo
     {
         return $this->belongsTo(IndicatorObservation::class, 'indicator_observation_id');

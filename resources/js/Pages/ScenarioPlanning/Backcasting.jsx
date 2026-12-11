@@ -27,7 +27,7 @@ export default function Backcasting({ auth, title, project, steps, frameworkAppr
             header={
                 <div className="flex min-w-0 items-center gap-2.5">
                     <MilestoneIcon aria-hidden="true" className="text-lg text-primary" />
-                    <h1 className="m-0 truncate text-lg font-bold text-foreground">Masa depan pilihan & backcasting</h1>
+                    <h1 className="m-0 truncate text-lg font-semibold text-foreground">Masa depan pilihan & backcasting</h1>
                     {preferred && <span className={statusBadge({ tone: "approved" })}>{preferred.title}</span>}
                 </div>
             }

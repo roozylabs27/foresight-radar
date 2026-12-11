@@ -73,8 +73,8 @@ export default function ComparisonTable({ quadrants, responses, indicators, canR
                         </td>
                         {quadrants.map((quadrant) => (
                             <th key={quadrant.position} scope="col" className="min-w-52 p-3 text-left align-top">
-                                <span className="block text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{quadrant.poles.join(" × ")}</span>
-                                <span className="block text-sm font-bold text-foreground">{quadrant.title ?? quadrant.position}</span>
+                                <span className="block text-xs font-medium text-muted-foreground">{quadrant.poles.join(" × ")}</span>
+                                <span className="block text-sm font-semibold text-foreground">{quadrant.title ?? quadrant.position}</span>
                                 <span className="mt-1 flex flex-wrap gap-1">
                                     {quadrant.review_status && <span className={statusBadge({ tone: REVIEW[quadrant.review_status]?.tone })}>Narasi {REVIEW[quadrant.review_status]?.label.toLowerCase()}</span>}
                                     {quadrant.stale && <span className={cn(statusBadge(), "bg-warning-soft text-warning")}>Perlu ditinjau</span>}

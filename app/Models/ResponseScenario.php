@@ -19,11 +19,17 @@ class ResponseScenario extends Model
 
     protected $fillable = ['strategic_response_id', 'scenario_quadrant_id', 'fit'];
 
+    /**
+     * @return BelongsTo<StrategicResponse, $this>
+     */
     public function response(): BelongsTo
     {
         return $this->belongsTo(StrategicResponse::class, 'strategic_response_id');
     }
 
+    /**
+     * @return BelongsTo<ScenarioQuadrant, $this>
+     */
     public function quadrant(): BelongsTo
     {
         return $this->belongsTo(ScenarioQuadrant::class, 'scenario_quadrant_id');
