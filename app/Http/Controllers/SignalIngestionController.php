@@ -135,9 +135,9 @@ class SignalIngestionController extends Controller
                 ->when($sensing === 'none', fn ($q) => $q->whereNull('horizon')->where('wild_card', false))
                 ->when($search, function ($q) use ($search) {
                     $q->where(function ($sub) use ($search) {
-                        $sub->where('title', 'LIKE', '%'.$search.'%')
-                            ->orWhere('summary', 'LIKE', '%'.$search.'%')
-                            ->orWhere('evidence_quote', 'LIKE', '%'.$search.'%');
+                        $sub->whereLike('title', '%'.$search.'%')
+                            ->orWhereLike('summary', '%'.$search.'%')
+                            ->orWhereLike('evidence_quote', '%'.$search.'%');
                     });
                 })
                 ->tap(fn ($q) => TableSort::apply(
