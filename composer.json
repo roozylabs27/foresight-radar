@@ -84,7 +84,7 @@
         "platform": {
             "php": "8.3.36"
         },
-        "process-timeout": 1200,
+        "process-timeout": 3600,
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
