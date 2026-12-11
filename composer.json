@@ -9,7 +9,7 @@
         "anthropic-ai/sdk": "~0.59.0",
         "guzzlehttp/guzzle": "^7.2",
         "inertiajs/inertia-laravel": "^1.0 || ^2.0",
-        "laravel/framework": "^11.0",
+        "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.9",
         "spatie/laravel-permission": "^6.9",
@@ -30,13 +30,13 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
-        "larastan/larastan": "^2.9",
+        "larastan/larastan": "^3.0",
         "laravel/breeze": "^2.0",
         "laravel/pint": "^1.14",
         "laravel/sail": "^1.26",
         "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^8.1",
-        "phpunit/phpunit": "^10.5",
+        "nunomaduro/collision": "^8.6",
+        "phpunit/phpunit": "^11.5.3",
         "spatie/laravel-ignition": "^2.4"
     },
     "autoload": {
@@ -91,15 +91,6 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
-        },
-        "audit": {
-            "ignore": {
-                "PKSA-d5tc-s1qs-h781": "Laravel 11 has no fix (fixed in 12.69). Debug page only: APP_DEBUG=false in production. docs/production-readiness/known-risks.md R-08",
-                "PKSA-m5cs-t1y6-qpcs": "Laravel 11 has no fix (fixed in 12.61.1). Signed routes (invitations, email verification) also check a token or hash. known-risks.md R-08",
-                "PKSA-3r5d-mb8f-1qw9": "Laravel 11 has no fix (fixed in 12.60). Symfony Mime address validation rejects CRLF before mail headers. known-risks.md R-08",
-                "PKSA-mdq4-51ck-6kdq": "Same advisory as PKSA-3r5d-mb8f-1qw9 (CVE-2026-48019). known-risks.md R-08",
-                "PKSA-yxbx-3c9s-cjt9": "Laravel 11 has no fix (fixed in 12.71). The app never calls the Concurrency facade; the affected invoke-serialized-closure command is CLI-only. Reviewed 2026-11-14, known-risks.md R-08"
-            }
         }
     },
     "minimum-stability": "stable",
