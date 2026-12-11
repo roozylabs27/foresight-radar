@@ -506,6 +506,29 @@
 
 ## Session Log
 
+### 2026-12-11 — Session 104 (UI polish pass: unslop, light slop only)
+
+Completed (frontend only, no behaviour change, uncommitted for review):
+- Sentence case instead of uppercase tracked labels (sidebar groups, brand taglines, settings, scenario planning, report, knowledge graph); sidebar group spacing kept at 12 above / 4 below so the 16-item admin nav fits 900px without scrolling.
+- `font-bold` → `font-semibold` across `resources/js`; italic removed from empty states and notes (kept on verbatim quotes).
+- Dashboard card category pills replaced by quiet `PanelMeta` text (`Components/Panel.jsx`); panel icons muted. "Perlu Mitigasi Segera" stays the one alert pill.
+- Auth side panel: flat `bg-secondary` / `dark:bg-night`; blurred blobs, masked grid and radar core glow removed; radar art kept.
+- Motion: decorative `animate-pulse` removed (cross-impact loop edges, ingestion icon, status-action dot); the running-job bar uses a real indeterminate animation (`.progress-indeterminate` in `app.css`, teal `scan` = live); `transition-all` / `hover:scale-110` replaced by named transitions; SVG glow filter removed from highlighted edges.
+- Off-grid sizes snapped to the 4px scale (`min-w-[150px]`→`min-w-38`, `h-[290px]`→`h-72`, etc.); `tabs` `p-[3px]` kept as an in-control nudge.
+
+Verification:
+- `npm run lint`: 0 errors, 0 warnings.
+- `npm run build`: passed (1 m 11 s).
+- Browser (1440×900, http://localhost:8080 after `docker compose up -d`): login page, Dashboard (light and dark), Foresight Radar, Signal Ingestion and Cross-Impact render correctly; no console errors on signed-in loads; sidebar fits without scrolling (scrollHeight = clientHeight = 836). Scenario Planning quadrant views checked: Develop Scenarios (step 5), Narratives (6), Challenges & Opportunities (7), Compare and Report — pole labels and "Sumbu A/B" read in sentence case, no clipping, no console errors.
+- `bash scripts/e2e/run.sh` (Playwright, workflows A–F, isolated stack): 32 passed in 10.4 m, exit 0.
+- Progress bar checked live on the isolated e2e stack: with the worker stopped and one source held in `processing`, the floating widget shows `.progress-indeterminate` (1.4 s infinite, teal `rgb(11,143,138)`), its transform moving between about −111 px and 332 px; the icon is teal with no pulse. Stack torn down afterwards. (Re-run note: one cold-start `page.goto` timeout in `auth.spec.js` on a fresh stack; 12/12 passed on re-run.)
+- Keyword-extraction wording: `SignalExtractionService::progress()` now returns `uses_ai` (same driver check as `extract()`); the floating widget says "Aturan kata kunci sedang memindai dokumen (tanpa AI)…" for the heuristic driver, the AI text for the LLM driver, and a neutral line for older stored items without the flag. New test `test_progress_says_whether_ai_or_keyword_rules_read_the_document`. `php artisan test tests/Feature/Llm/SignalExtractionRecoveryTest.php`: 13 passed (34 assertions, 534 s); Pint on both PHP files: pass; Larastan on the service: no errors.
+- Tooltip colours: `ui/tooltip.jsx` used the inverted shadcn style (`bg-foreground`), so tooltips looked dark in light mode and titles inside Signals tooltips (`text-foreground`) were dark on dark. Now `bg-popover text-popover-foreground` with a border and shadow. Checked in the browser on /signals: light `rgb(255,255,255)` / `rgb(11,27,51)`, dark `rgb(15,26,45)` / `rgb(233,238,247)`. `npm run lint` 0 problems; `npm run build` passed (2 m 42 s).
+- `docker exec laravel_app composer verify` (2026-12-11): Pint pass (516 files), Larastan no errors, but PHPUnit was cut off by Composer's default 1200 s process timeout after 423 tests (all passing), exit 1 after 2088 s. Re-ran PHPUnit alone without the Composer limit: `docker exec laravel_app php -d memory_limit=1536M artisan test` → 792 passed (8798 assertions), 1193 s, exit 0. The suite now runs very close to the 1200 s Composer limit, so `process-timeout` in `composer.json` was raised from 1200 to 3600 (user decision, 2026-12-11).
+- Not run: `composer verify` / PHPUnit (no PHP changes).
+
+Next: review the diff and commit the polish pass (frontend only).
+
 ### 2026-11-30 — Session 103 (transient AI retry, failed-assist recovery, SSE for extraction and external fetch)
 
 Request (via a peer session for the user): retry transient AI errors only, a recoverable failed state in the UI, and SSE instead of polling for signal extraction and World Bank fetch. The legacy `/scenarios` page is untouched.
