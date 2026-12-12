@@ -89,7 +89,7 @@ Notes from practice:
   - the AI is the scripted test double `E2eScriptedLlmClient`, bound only when `APP_ENV=e2e`;
   - run `bash scripts/e2e/run.sh`. Never point it at the dev stack or production.
 - **Agentic e2e runner:** `e2e` / `@e2e-dev/web` (`e2e.config.ts`) drives the browser through a model; it costs AI tokens and needs `ADMIN_PASSWORD` / `DEV_PASSWORD`.
-- **CI:** `.github/workflows/ci.yml` runs Pint, Larastan and PHPUnit on MySQL, a blocking `composer audit` (reviewed exceptions in `composer.json`), npm audit, ESLint (0 warnings) and build, the agentic login smoke, and the Playwright browser E2E (`browser-e2e`).
+- **CI:** `.github/workflows/ci.yml` runs Pint, Larastan and PHPUnit on MySQL, a blocking `composer audit` (no exceptions; a new one needs a reviewed reason under `config.audit.ignore` in `composer.json` and an entry in `docs/production-readiness/known-risks.md`), npm audit, ESLint (0 warnings) and build, the agentic login smoke, and the Playwright browser E2E (`browser-e2e`).
 - **Deploy:** `.github/workflows/deploy.yml` deploys to production only after CI passed on `main`, and dumps the database before migrating. Pushing to `development` does not deploy. Rollback: `docs/guidelines/deployment-and-rollback.md`.
 
 ---
